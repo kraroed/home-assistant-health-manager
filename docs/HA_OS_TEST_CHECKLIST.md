@@ -68,14 +68,20 @@ Repository URL:
 8. Follow the Marketplace prompt if a restart is required. Otherwise, restart Home Assistant normally before adding the integration.
 9. Wait for startup to finish.
 
-- [ ] Marketplace accepts the custom repository.
-- [ ] Repository is identified as an integration.
-- [ ] Pre-release switch is enabled.
-- [ ] Install dialog offers `0.1.0-beta.15`.
-- [ ] Integration installation completes.
-- [ ] Home Assistant starts normally.
-- [ ] No new import/setup errors for `home_assistant_health_manager` appear.
-- [ ] Marketplace shows the integration as installed.
+- [x] Marketplace accepts the custom repository.
+- [x] Repository is identified as an integration.
+- [ ] Pre-release switch is enabled (not separately recorded).
+- [x] Install dialog offers `0.1.0-beta.15`.
+- [x] Integration installation completes.
+- [x] Home Assistant starts normally.
+- [ ] No new import/setup errors for `home_assistant_health_manager` appear (the narrower text-helper startup check below passed; broader log review remains open).
+- [x] Marketplace shows the integration as installed.
+
+**User-reported live result — 2026-11-26:** Home Assistant Health Manager `0.1.0-beta.15` was installed through Marketplace/HACS and Home Assistant was restarted. The user subsequently reported that the matching empty-text-helper startup errors no longer appeared.
+
+- [x] No matching empty-text-helper startup errors observed after the beta.15 restart.
+
+This records only the installation/restart and the specific startup regression check. It does not mark backup, full log review, diagnostics, report artifacts, classifications, notifications, dashboard behavior, retention, or recovery testing complete.
 
 **Expected:** The existing beta.15 pre-release installs through the current Marketplace UI and imports without startup errors. Record the actual result; this checklist does not claim that the test has already passed. Confirm the release tag and exact commit on GitHub before installation; do not substitute the default-branch update or an older beta tag.
 
