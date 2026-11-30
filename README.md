@@ -11,9 +11,29 @@ A local-first Home Assistant custom integration for scheduled health diagnostics
 - **Sanitized exports:** reports are written locally under `/config/health_manager/reports`.
 - **Retention:** report files older than the configured retention period are removed locally.
 
+## Installation from HACS / Home Assistant Marketplace
+
+Home Assistant Health Manager is distributed as a custom integration through HACS and the Home Assistant Marketplace.
+
+### HACS
+
+1. Open HACS in Home Assistant.
+2. Open the Integrations section and choose the custom-repository option.
+3. Add `https://github.com/kraroed/home-assistant-health-manager` with category **Integration**.
+4. Find **Home Assistant Health Manager** and install it.
+5. Restart Home Assistant, then open **Settings → Devices & services → Add integration** and add Home Assistant Health Manager.
+
+### Home Assistant Marketplace
+
+On Home Assistant versions that provide Marketplace, open **Settings → Marketplace → Add from link**, enter `https://github.com/kraroed/home-assistant-health-manager`, select **Integration** if prompted, and install. Restart Home Assistant before adding the integration.
+
+### Beta releases
+
+The current repository baseline is `0.1.0-beta.15`. Beta versions are pre-releases; enable the repository's **Pre-release** option in HACS/Marketplace to receive them. Back up Home Assistant before installing or updating a beta, restart after installation, and review the startup logs. Live Home Assistant OS testing is still in progress; this is not a stable-release compatibility claim.
+
 ## Development installation
 
-Copy `custom_components/home_assistant_health_manager` into your Home Assistant `custom_components` directory, restart Home Assistant, then add **Home Assistant Health Manager** under Settings → Devices & services.
+For local development or manual troubleshooting, copy `custom_components/home_assistant_health_manager` into your Home Assistant `custom_components` directory, restart Home Assistant, then add **Home Assistant Health Manager** under Settings → Devices & services.
 
 ## Services
 
