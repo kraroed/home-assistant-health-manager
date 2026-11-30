@@ -77,7 +77,7 @@ Repository URL:
 - [ ] No new import/setup errors for `home_assistant_health_manager` appear.
 - [ ] Marketplace shows the integration as installed.
 
-**Expected:** The beta.9 pre-release can be installed through the current Marketplace UI and imported without startup errors. Confirm the release tag and exact commit on GitHub before installation; do not substitute the default-branch update or an older beta tag.
+**Expected:** The existing beta.15 pre-release installs through the current Marketplace UI and imports without startup errors. Record the actual result; this checklist does not claim that the test has already passed. Confirm the release tag and exact commit on GitHub before installation; do not substitute the default-branch update or an older beta tag.
 
 If the pre-release version does not appear immediately after publishing, refresh the repository information or allow time for Marketplace's release metadata to update. Do not install the default-branch commit as a substitute for verifying the tagged beta.
 
@@ -505,9 +505,9 @@ Next action:
 
 The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The card's report verification display is tracked in https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/1.
 
-Before publishing `0.1.0-beta.15`, verify:
+Before preparing a future `0.1.0-beta.16` pre-release, verify:
 
-1. The manifest version is exactly `0.1.0-beta.15` and the Git tag uses the same value.
+1. The manifest version is exactly `0.1.0-beta.16` and the Git tag uses the same value.
 2. The GitHub release is explicitly marked **pre-release**.
 3. The release notes identify this as a feature beta and state that live HA OS validation is outstanding.
 4. The latest GitHub Actions run passes Python syntax and unit tests, hassfest, and HACS validation on the exact tagged commit.
