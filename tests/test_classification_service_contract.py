@@ -128,3 +128,19 @@ def test_service_schema_and_handler_enforce_single_or_bulk_routing():
     assert "_validate_classification_target" in source
     assert "validate_classification_target(data)" in source
     assert "vol.All(" in source
+
+def test_review_confirmation_refreshes_coordinator_snapshot_after_persisting():
+    source = (INTEGRATION / "coordinator.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    method = _function(tree, "async_review_entity_classifications")
+    method_source = ast.get_source_segment(source, method)
+    assert "async with self._state_lock" in method_source
+    assert method_source.index("await self.classification_store.async_save(updated)") < method_source.index(
+        "self.entity_classifications = updated"
+    )
+    assert method_source.index("self.async_update_listeners()") < method_source.index(
+        "await self.async_notify_classification_reviews()"
+    )
+    assert method_source.index("await self.async_notify_classification_reviews()") < method_source.index(
+        "await self.async_request_refresh()"
+    )
