@@ -196,6 +196,7 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                 self.entity_classifications = updated
         self.async_update_listeners()
         await self.async_notify_classification_reviews()
+        await self.async_request_refresh()
 
     async def async_update_availability_observations(self, states):
         """Persist unavailable durations and distinguish missing from recovered."""
