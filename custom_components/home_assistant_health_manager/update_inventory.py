@@ -23,9 +23,11 @@ def collect_platform_updates(states):
         for key in PLATFORMS
     }
     for state in states:
-        if getattr(state, "domain", None) != "update":
-            continue
         entity_id = getattr(state, "entity_id", "")
+        # Derive the domain from the canonical entity ID instead of relying on
+        # a convenience property that may not exist on every State-like object.
+        if not isinstance(entity_id, str) or entity_id.partition(".")[0] != "update":
+            continue
         attributes = getattr(state, "attributes", {}) or {}
         identity = " ".join((
             entity_id.replace(".", " ").replace("_", " "),

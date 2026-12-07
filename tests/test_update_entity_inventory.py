@@ -73,3 +73,13 @@ def test_ignores_non_update_entities():
     result = INVENTORY.collect_update_entity_inventory([state], Registry({}), ConfigEntries({}))
     assert result["update_entity_count"] == 0
     assert result["update_entities"] == []
+
+
+def test_includes_update_entities_without_domain_property():
+    state = SimpleNamespace(
+        entity_id="update.core", state="off",
+        attributes={"title": "Home Assistant Core", "installed_version": "2026.12.0"},
+    )
+    result = INVENTORY.collect_update_entity_inventory([state], Registry({}), ConfigEntries({}))
+    assert result["update_entity_count"] == 1
+    assert result["update_entities"][0]["installed_version"] == "2026.12.0"

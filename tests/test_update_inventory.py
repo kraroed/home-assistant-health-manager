@@ -36,6 +36,19 @@ def test_collects_operating_system_update():
     assert result["operating_system"]["update_available"] is True
 
 
+def test_collects_official_updates_without_domain_property():
+    states = [
+        SimpleNamespace(entity_id="update.core", state="off", attributes={"title": "Home Assistant Core", "installed_version": "2026.12.0"}),
+        SimpleNamespace(entity_id="update.supervisor", state="off", attributes={"title": "Home Assistant Supervisor", "installed_version": "2026.12.0"}),
+        SimpleNamespace(entity_id="update.os", state="off", attributes={"title": "Home Assistant Operating System", "installed_version": "18.5"}),
+    ]
+    result = INVENTORY.collect_platform_updates(states)
+    assert result["core"]["installed_version"] == "2026.12.0"
+    assert result["supervisor"]["installed_version"] == "2026.12.0"
+    assert result["operating_system"]["installed_version"] == "18.5"
+    assert all(result[key]["entity_present"] for key in ("core", "supervisor", "operating_system"))
+
+
 def test_ignores_unrelated_update_entities():
     result = INVENTORY.collect_platform_updates([
         _state("update.router_firmware", "Router firmware", "on"),

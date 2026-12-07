@@ -12,13 +12,14 @@ def collect_update_entity_inventory(states, entity_registry, config_entries):
     records = []
     total = 0
     for state in states:
-        if getattr(state, "domain", None) != "update":
+        entity_id = getattr(state, "entity_id", None)
+        # Use the entity ID as the source of truth for domain membership.
+        if not isinstance(entity_id, str) or entity_id.partition(".")[0] != "update":
             continue
         total += 1
         if len(records) >= MAX_UPDATE_ENTITIES:
             continue
-        entity_id = getattr(state, "entity_id", None)
-        registry_entry = entity_registry.async_get(entity_id) if entity_id else None
+        registry_entry = entity_registry.async_get(entity_id)
         provider_domain = getattr(registry_entry, "platform", None)
         config_entry_domain = None
         config_entry_id = getattr(registry_entry, "config_entry_id", None)
