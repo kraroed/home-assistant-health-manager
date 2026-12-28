@@ -282,3 +282,10 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Source review confirms `sensor.repair_investigations` reports the investigation count as its state and exposes `investigations`, `status_counts`, and `retained_limit` attributes; the retained limit is 50. The dashboard history template reads the `investigations` attribute, matching the source contract.
 - Source review confirms `select.classification_review_interval` offers `manual`, `30`, `60`, and `90`, with the saved review interval defaulting to `90` when no value is stored. The dashboard presents this selector as the cadence control.
 - These are source-derived expectations, not live-state observations. Phone-based validation of the sensor's actual attributes and the selector's displayed options/current value remains open.
+
+
+## Live dashboard contract confirmation — 2026-12-28
+- User inspected `sensor.repair_investigations` in live Home Assistant Developer Tools → States. The `investigations`, `status_counts`, and `retained_limit` attributes are present; two records are exposed, counts show one `in_progress` and one `prompt_generated`, and `retained_limit` is 50. Both displayed prompt-verification records report `verified`, `exists: true`, and `readable: true`.
+- User inspected `select.classification_review_interval` in live Home Assistant. Current state is `90`; options are `manual`, `30`, `60`, and `90`. This matches the source contract and expected default value; the live state does not establish whether 90 was explicitly selected or supplied as the default.
+- These checks confirm live entity attributes/options and values. They do not yet prove the Lovelace dashboard renders correctly or that classification review actions behave correctly.
+- PR #24 remains open and unmerged at head `7b3bc347d37efe69ed787351a54711f53a3362ea`. Exact-head push run `52331491861` and pull_request run `52331494668` both completed successfully; all six jobs and their steps passed (Python syntax/unit tests, Home Assistant hassfest, and HACS validation).
