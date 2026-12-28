@@ -24,7 +24,7 @@ The integration stores issue lifecycle records and up to 90 aggregate report-tim
 
 ## Persisted-state recovery
 
-The coordinator validates the shape of its local schedule store during setup before registering its periodic callback. If the top-level stored value is not a dictionary, it starts from safe defaults. Invalid history containers and malformed history records are discarded individually, while valid records and unknown forward-compatible keys are preserved. Invalid cached repair-plan/compatibility objects and invalid report counters are reset to safe defaults. This is a recovery boundary for malformed local state, not a backup or migration mechanism; users should still keep normal Home Assistant backups.
+The coordinator validates the shape of its local schedule store during setup before registering its periodic callback. If the top-level stored value is not a dictionary, it starts from safe defaults. Invalid history containers and malformed history records are discarded individually, while valid records and unknown forward-compatible keys are preserved. Invalid cached repair-plan/compatibility objects and invalid report counters are reset to safe defaults. This is a recovery boundary for malformed local state, not a backup or migration mechanism; users should still keep normal Home Assistant backups. Availability-event normalization scans newest-to-oldest, skips malformed records, retains up to the 1,000 newest valid events, and restores chronological append order. Invalid tail entries therefore cannot displace valid events from the retained window.
 
 
 ## Report publication recovery
