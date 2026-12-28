@@ -32,7 +32,7 @@ def test_schedule_normalization_repairs_malformed_fields_and_preserves_valid_his
     source = {
         "issue_history": {"mqtt": valid_issue, "broken": "not-a-record"},
         "change_history": None,
-        "trend_history": [{"sample": 1}, "corrupt-record"],
+        "trend_history": [{"timestamp": "2026-12-01T00:00:00+00:00", "sample": 1}, "corrupt-record"],
         "integration_trend_history": {},
         "investigation_history": [valid_investigation, None],
         "last_repair_plan": None,
@@ -43,7 +43,7 @@ def test_schedule_normalization_repairs_malformed_fields_and_preserves_valid_his
     result = STORAGE.normalize_schedule_data(source)
     assert result["issue_history"] == {"mqtt": valid_issue}
     assert result["change_history"] == []
-    assert result["trend_history"] == [{"sample": 1}]
+    assert result["trend_history"] == [{"timestamp": "2026-12-01T00:00:00+00:00", "sample": 1}]
     assert result["integration_trend_history"] == []
     assert result["investigation_history"] == [valid_investigation]
     assert result["last_repair_plan"] == {}
