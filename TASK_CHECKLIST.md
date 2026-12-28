@@ -112,3 +112,9 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Add failure-path regression tests for Store-save failure plus startup reconciliation, write failure after marker creation, and commit-marker cleanup failure. Existing retention tests already cover preservation of Store-referenced prompts and pending transactions. Added in commit `1885804a26b29cbe64f3443649b5ff26ec613812`; exact-head CI pending. These were coverage gaps, not confirmed runtime defects.
 - [ ] Run the focused and full integration test suites on the resulting exact code head, then record exact-head push and pull_request CI separately.
 - [ ] Validate focused-prompt generation, history update, file verification, and restart recovery in a controlled HA OS test before claiming live behavior. Do not use destructive/fault-injection tests on production.
+
+
+## Follow-up gates — 2026-12-28
+- [ ] Diagnose PR #24 pull_request HACS-only failure on merge commit `6b68f14097a4ad00f0e3134de9eefef7ecdc63dc` (run `52317977291`). Push run `52317972893` passed. The HACS job reports `hacsjson` invalid although `hacs.json` is identical across branch, main, and merge commit and the same action image passed the prior PR run. Do not alter `hacs.json` or bypass HACS validation without identifying the cause.
+- [ ] Add manual unavailable-investigation text/button boundary tests: entity becomes available after text entry but before press; coordinator revalidates and refuses the stale selection; Store-save failure leaves durable in-memory state unchanged and does not publish a success event/record.
+- [ ] Re-run exact-head push and pull_request CI after any handbook/test updates; keep live HA validation as a separate gate.
