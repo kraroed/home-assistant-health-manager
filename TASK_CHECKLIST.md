@@ -185,3 +185,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Replace the old `sensor.home_assistant_health_manager_selected_investigation` dashboard entity and template references with `sensor.selected_investigation` in `docs/DASHBOARD.md`.
 - [ ] Continue verifying other legacy-prefixed dashboard IDs individually; do not infer or rename them from source names.
 - [ ] Re-run exact-head push and pull_request CI after the dashboard/status/checklist documentation updates.
+
+
+## Focused prompt selector registry confirmation — 2026-12-28
+- [x] User confirmed the live entity ID is `select.generate_focused_repair_prompt`; integration source confirms the Generate Focused Repair Prompt selector.
+- [x] Updated the dashboard example to use the confirmed entity ID.
+- [ ] Verify remaining legacy-prefixed dashboard IDs individually; do not infer entity-registry IDs from source names.
+- [ ] Re-run exact-head push and pull_request CI after these documentation updates.
