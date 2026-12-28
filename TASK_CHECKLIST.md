@@ -8,7 +8,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Record current repositories, installed versions, known state, and active PR in `CURRENT_STATUS.md`.
 - [x] Establish roadmap and development workflow.
 - [x] Refresh integration README's release/status references: beta.18 is the latest published and last user-reported installed baseline; beta.15 results remain historical. Updated on the documentation branch; exact head/CI recorded in `CURRENT_STATUS.md`.
-- [x] Refresh `docs/HA_OS_TEST_CHECKLIST.md`: beta.15 installation evidence is explicitly historical; beta.18 is the current reported baseline; entity inventory now distinguishes 59 static sensors from dynamic detail-page sensors. A fresh beta.18 live regression pass remains open.
+- [x] Refresh `docs/HA_OS_TEST_CHECKLIST.md`: beta.15 installation evidence is explicitly historical; beta.18 is the current reported baseline; entity inventory now distinguishes 60 static sensors from dynamic detail-page sensors. A fresh beta.18 live regression pass remains open.
 - [ ] Add a clear handbook index to both repository READMEs and cross-link the repositories.
 - [ ] Reconcile current integration tests/CI/release tags and update exact references. The beta.18 tag/manifest mismatch is confirmed; future tag guard PR #25 is open and both CI runs passed on head `75fee6a2e71811a48793dbd89958aa36283c6580`.
 
