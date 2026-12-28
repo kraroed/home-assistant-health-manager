@@ -410,3 +410,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Record sensor.diagnostic_report_verification as explicitly observed live on 2026-12-05 and reconfirmed on 2026-12-28.
 - [ ] Confirm sensor.unavailable_entity_history_events and remaining focused-investigation/classification control IDs in the live entity registry before treating dashboard examples or card defaults as installation-specific facts.
 - [ ] Correct only the documented sample IDs that are demonstrably wrong; never rename existing user entities merely to match examples.
+
+
+## Persistent-notification restart recovery — 2026-12-28
+- [x] Confirmed source-level restart mismatch: Home Assistant's persistent-notification collection is runtime memory, while Health Manager delivery fingerprints persist in local Store.
+- [x] Add independent startup-reconciliation flags for classification-review and unavailable-investigation notifications.
+- [x] Recreate due notifications on first startup refresh even when fingerprints match.
+- [x] Create with stable notification IDs before saving delivery metadata; retain retry eligibility if creation or Store persistence fails.
+- [x] Document at-least-once delivery and startup reconciliation behavior in `docs/ARCHITECTURE.md`.
+- [x] Add architecture regression assertions for startup flags and notification-before-Store-save ordering.
+- [ ] Run exact-head integration CI and inspect all jobs.
+- [ ] Add/complete runtime-level coordinator tests for notification creation and Store-save failure paths if current test infrastructure supports them.
+- [ ] Validate restart recreation in live HA OS; no runtime restart or configuration changes have been performed as part of this source change.
