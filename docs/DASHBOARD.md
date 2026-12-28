@@ -31,10 +31,13 @@ cards:
       **Diagnostic coverage:** {{ states('sensor.diagnostic_coverage') }}%
       **Compatibility:** {{ states('sensor.compatibility_status') | replace('_', ' ') | title }}
 
+      {% set unavailable_details_state = states('sensor.unavailable_details') %}
       {% set unavailable_details_overflow = state_attr('sensor.unavailable_details', 'recorder_attribute_overflow') %}
       {% set groups = state_attr('sensor.unavailable_details', 'unavailable_investigation_groups') or [] %}
       **Unavailable entity groups needing review**
-      {% if unavailable_details_overflow %}
+      {% if unavailable_details_state in ['unknown', 'unavailable'] %}
+      - The Unavailable Details sensor is not available. Verify its entity ID in the Home Assistant entity registry before concluding there are no groups.
+      {% elif unavailable_details_overflow %}
       - Group details exceed the Recorder attribute budget. Check report-verification status and the diagnostic report before concluding there are no groups.
       {% else %}
       {% for group in groups[:8] %}
@@ -45,11 +48,14 @@ cards:
       {% endfor %}
       {% endif %}
 
+      {% set integration_details_state = states('sensor.integration_details') %}
       {% set integration_details_overflow = state_attr('sensor.integration_details', 'recorder_attribute_overflow') %}
       {% set integration_inventory = state_attr('sensor.integration_details', 'integration_inventory') or {} %}
       {% set attention = integration_inventory.get('attention_domains', []) %}
       **Integration attention areas**
-      {% if integration_details_overflow %}
+      {% if integration_details_state in ['unknown', 'unavailable'] %}
+      - The Integration Details sensor is not available. Verify its entity ID in the Home Assistant entity registry before concluding there are no attention areas.
+      {% elif integration_details_overflow %}
       - Integration detail records exceed the Recorder attribute budget. Check report-verification status and the diagnostic report before concluding there are no attention areas.
       {% else %}
       {% for item in attention[:5] %}
