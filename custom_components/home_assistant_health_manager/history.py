@@ -6,11 +6,21 @@ MAX_HISTORY_ITEMS = 100
 NON_ISSUE_IDS = {"no_rule_triggered"}
 
 
+def _occurrence_count(value):
+    """Normalize a persisted occurrence counter without failing recovery."""
+    if isinstance(value, bool):
+        return 0
+    try:
+        return min(2_147_483_647, max(0, int(value)))
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
 def update_issue_history(existing, recommendations, now=None):
     """Update issue lifecycle metadata without storing entity IDs or log text."""
     timestamp = now or datetime.now(timezone.utc).isoformat()
     history = {
-        key: dict(value)
+        key: {**value, "occurrences": _occurrence_count(value.get("occurrences", 0))}
         for key, value in (existing or {}).items()
         if isinstance(key, str) and isinstance(value, dict)
     }
@@ -31,7 +41,7 @@ def update_issue_history(existing, recommendations, now=None):
             "last_seen": timestamp,
             "last_resolved_at": previous.get("last_resolved_at") or previous.get("resolved_at"),
             "resolved_at": None,
-            "occurrences": max(0, int(previous.get("occurrences", 0))) + (1 if not previous or was_resolved else 0),
+            "occurrences": _occurrence_count(previous.get("occurrences", 0)) + (1 if not previous or was_resolved else 0),
         }
 
     for issue_id, item in history.items():
