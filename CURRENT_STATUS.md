@@ -165,3 +165,15 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Card PR #23 remains at `14f644132e37e41213efcebdbee406ac4570a2cd`; push `52322778107` and pull_request `52322791558` passed. Its PR body contains stale historical validation references and should be reconciled before merge.
 - Integration PR #26 remains at `fcc762136c9dc6d04ffb716b354c0793bea0f561`; push `52233441492` and pull_request `52233455493` passed. It remains draft and is the source correction dependency ahead of PR #24.
 - All PRs remain open and unmerged. Passing CI does not complete live HA OS/mobile acceptance. Issue #7 remains open.
+
+
+## Live entity-registry confirmations and exact-head CI — 2026-12-28 continuation
+- The user confirmed in the live Home Assistant entity registry that **Unavailable Entity History Events** is exactly `sensor.unavailable_entity_history_events`. This matches the companion card README/configuration default; no override or rename is required for this entity. This closes only the registry-ID check, not live History loading, pagination, expansion, or redraw behavior.
+- The user previously confirmed **Diagnostic Report Verification** as exactly `sensor.diagnostic_report_verification`. This closes only that entity's registry-ID check; report-card state rendering and other legacy-prefixed IDs remain separate checks.
+- Integration PR #24 is open, not draft, mergeable, and unmerged. Branch `docs/project-handbook`; exact head `eca4bb742b4858fd7761b9f454290ecc23c33a18`.
+- Exact-head push workflow run `52325582594` passed: Python syntax/unit tests, Home Assistant hassfest, and HACS validation (all three jobs successful).
+- Exact-head pull_request workflow run `52325593528` passed: HACS validation, Python syntax/unit tests, and Home Assistant hassfest (all three jobs successful). This supersedes earlier pending/queued notes for this head.
+- Card PR #22 remains open, not draft, mergeable, unmerged at `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`; historical exact-head push/pull_request runs `52243548129` and `52243557420` passed. Live History tap-to-expand remains untested.
+- Card PR #23 remains open, not draft, mergeable, unmerged at `14f644132e37e41213efcebdbee406ac4570a2cd`. Its PR body contains an obsolete follow-up head reference (`e7cc4dbc808cdf6fc65f9519d2c90e09d97c55a5)); use live PR metadata as the source of truth and reconcile the description before any merge.
+- Integration PR #26 remains open, draft, mergeable, unmerged at `fcc762136c9dc6d04ffb716b354c0793bea0f561`; previous exact-head CI passed. No merge or release authorization has been given.
+- The card README's published beta.27 defaults confirm the two entity IDs above. The current dashboard examples still contain other legacy-prefixed IDs; the user has not yet verified those IDs in the live registry. Do not rename or alter the examples based on assumptions.
