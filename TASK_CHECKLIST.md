@@ -289,3 +289,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - Source review confirms `sensor.repair_investigations` reports the investigation count as its state and exposes `investigations`, `status_counts`, and `retained_limit` attributes; the retained limit is 50. The dashboard history template reads the `investigations` attribute, matching the source contract.
 - Source review confirms `select.classification_review_interval` offers `manual`, `30`, `60`, and `90`, with the saved review interval defaulting to `90` when no value is stored. The dashboard presents this selector as the cadence control.
 - These are source-derived expectations, not live-state observations. Phone-based validation of the sensor's actual attributes and the selector's displayed options/current value remains open.
+
+
+## Live dashboard contract confirmation — 2026-12-28
+- [x] User confirmed live `sensor.repair_investigations` attributes: `investigations`, `status_counts`, `retained_limit`; two investigation records; status counts `in_progress: 1` and `prompt_generated: 1`; retained limit 50. Both records shown report prompt verification as verified, existing, and readable.
+- [x] User confirmed live `select.classification_review_interval` state `90` and options `manual`, `30`, `60`, `90`. This matches the source contract; whether 90 is explicitly stored or the default is not established.
+- [ ] Validate the actual Lovelace dashboard rendering on the phone; Developer Tools state inspection is not a dashboard rendering test.
+- [ ] Validate classification review workflow behavior separately; selector state/options confirmation does not test review actions.
+- [x] Recheck PR #24 exact-head push and pull_request CI at `7b3bc347d37efe69ed787351a54711f53a3362ea`: runs `52331491861` and `52331494668` both passed all three jobs and all steps.
+- [ ] Keep PR #24 open and unmerged absent separate explicit approval.
