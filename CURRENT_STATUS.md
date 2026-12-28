@@ -191,3 +191,10 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - The user found the live entity ID `select.generate_focused_repair_prompt` in Home Assistant. This matches the integration's **Generate Focused Repair Prompt** selector; its source unique ID is entry-scoped with suffix `_focused_repair_prompt`.
 - Updated `docs/DASHBOARD.md` to use the exact live entity ID in the Current diagnostics entity list. This selector is an explicit user-triggered local Markdown prompt action; it does not perform repairs or change HA configuration.
 - The similarly named legacy-prefixed selector reference is no longer used in the dashboard example. Other legacy-prefixed dashboard IDs remain unverified and must be checked individually.
+
+
+## Investigation selector entity-registry confirmation — 2026-12-28
+- The user confirmed the live Home Assistant entity ID for **Investigation to Update** is `select.investigation_to_update`.
+- Updated the dashboard example to use the exact registry-confirmed ID instead of the legacy-prefixed `select.home_assistant_health_manager_investigation_to_update` example. This closes only this selector's entity-ID check; other legacy-prefixed controls remain unverified.
+- No Home Assistant entity rename, configuration change, or runtime behavior change was made.
+- PR #24 head `7f794e5505e74c0ea117e7736400dda48f853134` passed exact-head push run `52327469589` and pull_request run `52327479212`; the dashboard correction and status/checklist update now require fresh exact-head CI.
