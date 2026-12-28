@@ -1118,3 +1118,65 @@ def test_classification_coordinator_persists_before_committing_live_state():
         and node.func.id == "validate_bulk_classification_targets"
         for node in ast.walk(method)
     )
+
+
+def test_report_and_repair_prompt_receive_redacted_serialization_inputs():
+    tree = _parse(INTEGRATION / "coordinator.py")
+    coordinator = next(
+        node for node in tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "HealthManagerCoordinator"
+    )
+    method = next(
+        node for node in coordinator.body
+        if isinstance(node, ast.AsyncFunctionDef)
+        and node.name == "_async_generate_report_locked"
+    )
+    calls = [
+        node for node in ast.walk(method)
+        if isinstance(node, ast.Call)
+    ]
+    prompt_call = next(
+        node for node in calls
+        if isinstance(node.func, ast.Name) and node.func.id == "build_repair_prompt"
+    )
+    prompt_args = [
+        argument.id if isinstance(argument, ast.Name) else None
+        for argument in prompt_call.args
+    ]
+    assert prompt_args[:3] == [
+        "safe_snapshot", "safe_analysis", "safe_recommendations"
+    ]
+
+    report_call = next(
+        node for node in calls
+        if isinstance(node.func, ast.Name) and node.func.id == "write_report"
+    )
+    report_args = [
+        argument.id if isinstance(argument, ast.Name) else None
+        for argument in report_call.args
+    ]
+    assert report_args == [
+        None, "safe_snapshot", "safe_analysis", "sanitized_log", None,
+        "safe_recommendations", "safe_issue_history", "safe_issue_summary",
+        "repair_prompt", "safe_compatibility", "safe_change_summary",
+    ]
+
+    safe_values = {
+        target.id
+        for node in method.body
+        if isinstance(node, ast.Assign)
+        for assigned_target in node.targets
+        for target in ast.walk(assigned_target)
+        if isinstance(target, ast.Name)
+    }
+    assert {
+        "safe_snapshot", "safe_analysis", "safe_recommendations",
+        "safe_issue_history", "safe_issue_summary", "safe_compatibility",
+        "safe_change_summary",
+    } <= safe_values
+    redaction_calls = {
+        node.func.id
+        for node in calls
+        if isinstance(node.func, ast.Name)
+    }
+    assert "redact_object" in redaction_calls

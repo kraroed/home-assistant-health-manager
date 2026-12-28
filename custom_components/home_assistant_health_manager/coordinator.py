@@ -477,9 +477,12 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
         )
         schedule["last_repair_plan"] = snapshot["repair_plan"]
         safe_snapshot, snapshot_counts = redact_object(snapshot)
-        safe_compatibility, _ = redact_object(compatibility)
-        safe_recommendations, _ = redact_object(recommendations)
-        safe_analysis, _ = redact_object(analysis)
+        safe_compatibility, compatibility_counts = redact_object(compatibility)
+        safe_recommendations, recommendation_counts = redact_object(recommendations)
+        safe_analysis, analysis_counts = redact_object(analysis)
+        safe_issue_history, issue_history_counts = redact_object(schedule["issue_history"])
+        safe_issue_summary, issue_summary_counts = redact_object(history_summary)
+        safe_change_summary, change_history_counts = redact_object(change_summary)
         safe_snapshot['compatibility_assessment'] = safe_compatibility
         repair_context = {
             'generated_at': now.isoformat(),
@@ -488,11 +491,24 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
             'recommendations': safe_recommendations,
             'repair_plan': safe_snapshot.get('repair_plan', {}),
         }
-        repair_prompt = build_repair_prompt(safe_snapshot, analysis, safe_recommendations, now.isoformat(), safe_compatibility)
+        repair_prompt = build_repair_prompt(
+            safe_snapshot, safe_analysis, safe_recommendations,
+            now.isoformat(), safe_compatibility,
+        )
         path = await write_report(
-            self.hass, safe_snapshot, analysis, sanitized_log,
-            {"core_log": log_counts, "snapshot": snapshot_counts},
-            recommendations, schedule["issue_history"], history_summary, repair_prompt, safe_compatibility, change_summary,
+            self.hass, safe_snapshot, safe_analysis, sanitized_log,
+            {
+                "core_log": log_counts,
+                "snapshot": snapshot_counts,
+                "analysis": analysis_counts,
+                "recommendations": recommendation_counts,
+                "compatibility": compatibility_counts,
+                "issue_history": issue_history_counts,
+                "issue_history_summary": issue_summary_counts,
+                "change_history": change_history_counts,
+            },
+            safe_recommendations, safe_issue_history, safe_issue_summary,
+            repair_prompt, safe_compatibility, safe_change_summary,
         )
         schedule["last_compatibility"] = safe_compatibility
         schedule["last_assessment"] = now.isoformat()
