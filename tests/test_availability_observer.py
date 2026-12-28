@@ -1,3 +1,5 @@
+import sys
+import types
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
@@ -7,12 +9,45 @@ MODULE_PATH = (
     / "home_assistant_health_manager"
     / "availability_observer.py"
 )
-SPEC = spec_from_file_location("health_manager_availability_observer", MODULE_PATH)
-OBSERVER = module_from_spec(SPEC)
-SPEC.loader.exec_module(OBSERVER)
+PACKAGE_NAME = "health_manager_availability_test"
+PACKAGE = types.ModuleType(PACKAGE_NAME)
+PACKAGE.__path__ = [str(MODULE_PATH.parent)]
+sys.modules.setdefault(PACKAGE_NAME, PACKAGE)
+
+
+def _load_module(name):
+    path = MODULE_PATH.parent / f"{name}.py"
+    spec = spec_from_file_location(f"{PACKAGE_NAME}.{name}", path)
+    module = module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+STORAGE = _load_module("availability_storage")
+OBSERVER = _load_module("availability_observer")
 
 
 NOW = "2026-11-23T12:00:00+00:00"
+
+
+def test_observer_uses_the_shared_storage_event_retention_limit():
+    assert OBSERVER.MAX_EVENTS == STORAGE.MAX_EVENTS == 1000
+    data = {
+        "events": [
+            {
+                "occurred_at": NOW,
+                "action": "became_unavailable",
+                "entity_ids": [f"sensor.item_{index}"],
+            }
+            for index in range(STORAGE.MAX_EVENTS + 1)
+        ]
+    }
+
+    result = OBSERVER.observe_unavailable_entities(data, [], NOW)
+
+    assert len(result["events"]) == STORAGE.MAX_EVENTS
+    assert result["events"][0]["entity_ids"] == ["sensor.item_1"]
 
 
 def test_first_unavailable_observation_starts_duration_and_records_event():

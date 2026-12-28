@@ -136,6 +136,28 @@ def test_storage_is_bounded_and_deduplicates_entity_ids():
         "sensor.one", "binary_sensor.two"
     ]
 
+def test_malformed_tail_does_not_evict_valid_events_from_the_retained_window():
+    valid_events = [
+        {
+            "occurred_at": "2026-11-20T11:00:00+00:00",
+            "action": f"event_{index}",
+            "entity_ids": [f"sensor.item_{index}"],
+        }
+        for index in range(STORAGE.MAX_EVENTS)
+    ]
+    malformed_tail = [
+        None,
+        {"occurred_at": "invalid", "action": "bad_timestamp", "entity_ids": []},
+        {"occurred_at": "2026-11-20T11:00:00+00:00", "action": " ", "entity_ids": []},
+        {"occurred_at": "2026-11-20T11:00:00+00:00", "action": "bad_ids", "entity_ids": "not-a-list"},
+    ]
+
+    result = STORAGE.normalize_availability_data({"events": valid_events + malformed_tail})
+
+    assert len(result["events"]) == STORAGE.MAX_EVENTS
+    assert result["events"][0]["action"] == "event_0"
+    assert result["events"][-1]["action"] == f"event_{STORAGE.MAX_EVENTS - 1}"
+
 
 def test_malformed_unhashable_investigation_status_is_discarded():
     result = STORAGE.normalize_availability_data({

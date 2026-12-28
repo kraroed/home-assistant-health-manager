@@ -8,6 +8,7 @@ from datetime import datetime
 STORE_VERSION = 1
 MAX_OBSERVATIONS = 2000
 MAX_INVESTIGATIONS = 500
+EVENT_LIST_LIMIT = 100
 MAX_EVENTS = 1000
 
 INVESTIGATION_STATUSES = {
@@ -161,7 +162,10 @@ def normalize_availability_data(data):
     events = []
     raw_events = data.get("events", [])
     if isinstance(raw_events, list):
-        for event in raw_events[-MAX_EVENTS:]:
+        # Normalize newest-first so malformed tail records cannot evict older
+        # valid events from the retained window. Reverse once at the end to
+        # preserve the original chronological append order.
+        for event in reversed(raw_events):
             if not isinstance(event, dict):
                 continue
             occurred_at = _valid_timestamp(event.get("occurred_at"))
@@ -180,6 +184,9 @@ def normalize_availability_data(data):
                 "action": action,
                 "entity_ids": clean_ids[:MAX_OBSERVATIONS],
             })
+            if len(events) >= MAX_EVENTS:
+                break
+        events.reverse()
 
     result = {
         "schema_version": STORE_VERSION,
