@@ -145,7 +145,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Confirm no preservation claim is made from a stored path alone; report verification must be successful.
 - [x] Add a phone-friendly dashboard status card showing verification state, path, size, UTC modification time, error, and archive-member checks; only verified + exists + readable is presented as confirmed.
 - [ ] Validate the new dashboard template on live Home Assistant OS/mobile UI, including missing/unreadable report states and Recorder-overflow warning.
-- [ ] Re-run exact-head push and pull_request CI after the dashboard documentation update.
+- [x] Re-run exact-head push and pull_request CI after the dashboard documentation update: PR #24 head `77f1692e9d98be5b04ea4e9dfedc618e5bc56eea`, push `52325256658` and pull_request `52325262726` both passed all three jobs (Python syntax/unit tests, hassfest, HACS).
 - [ ] Keep issue #7 open until live acceptance criteria are confirmed.
 
 
@@ -159,3 +159,13 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Complete live HA OS/mobile acceptance: entity-registry IDs, report-verification panel, Recorder overflow, History tap-to-expand, classification and unavailable-investigation controls, focused-prompt generation/restart recovery, and beta.18 regression.
 - [ ] Keep issue #7 open until its live acceptance criteria are verified.
 - [ ] Do not merge or publish without separate explicit user approval.
+
+
+## Exact-head continuation validation — 2026-12-28 (latest)
+- [x] Verify integration PR #24 exact head `77f1692e9d98be5b04ea4e9dfedc618e5bc56eea`: push `52325256658` and pull_request `52325262726` passed; inspected all six jobs across both runs.
+- [x] Reconfirm the user's live entity-registry result for `sensor.diagnostic_report_verification`; this single entity check is complete.
+- [x] Reconcile current PR #26, #22, and #23 metadata and exact-head CI; all remain open/unmerged and their previously recorded exact-head workflows passed.
+- [ ] Validate the Diagnostic Report Verification dashboard card on the live phone UI, including missing/unreadable and Recorder-overflow states.
+- [ ] Verify the remaining legacy-prefixed dashboard entity IDs and the History sensor ID against the live entity registry.
+- [ ] Keep issue #7 open until its live acceptance criteria are met.
+- [ ] Obtain separate explicit approval before any merge or release.
