@@ -49,7 +49,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 
 ## Card consistency audit
 - [x] Correct card README explanation of supporting detail/page entities and 100-visible/1,000-retained event window; distinguish beta.27's absent-sensor fallback from PR #22's proposed empty-array fallback/expandable behavior. README commit `018225d270b9ecb58103447d8c56543008ea1fad` passed push run `52238019661` and pull_request run `52238028235`.
-- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, initially collapsed markup, expansion/collapse state across redraws, one-at-a-time grouping, absent/empty sensor fallback, malformed events, unknown actions, stable event identity, empty-state alternate-source guidance, total-retained versus visible-window wording, and actual paginated detail-page sensor fallback. Latest head `5a45a014a91a5be085307b3ae0d4ecb77efda9ac`; push run `52238335364` and pull_request run `52238340066` passed.
+- [x] Update PR #22 fixture to use `became_unavailable`; cover all six availability-transition explanations and all six investigation start/status explanations, initially collapsed markup, expansion/collapse state across redraws, one-at-a-time grouping, absent/empty sensor fallback, malformed events, unknown actions, stable event identity, empty-state alternate-source guidance, total-retained versus visible-window wording, and actual paginated detail-page sensor fallback. Latest head `339651028c5bd6c409cfbd244ecf8628cd42afcf`; push run `52238666195` and pull_request run `52238671930` passed.
 - [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
 - [ ] If approved, merge integration PR #26 before integration handbook PR #24: PR #24 documents `sensor.diagnostic_report_verification` as the Health Overview detail entity, and PR #26 makes the source match that confirmed entity-registry ID. Then merge integration PR #24 before card handbook PR #23 because PR #23 links to the integration handbook. Merge card PR #22 before card handbook PR #23 so the README's empty-array fallback and expandable History behavior are implemented before the documentation describes them as available. Obtain explicit approval for each merge; this is a dependency order, not authorization.
 
@@ -57,7 +57,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Six-view card installed and user-tested at beta.27.
 - [x] Previous card scrolling regression fixed and user-confirmed.
 - [x] Beta.27 validation workflow passed for release commit `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- [x] PR #22 latest-head validation: push run `52238335364` and pull_request run `52238340066` passed on `5a45a014a91a5be085307b3ae0d4ecb77efda9ac`.
+- [x] PR #22 latest-head validation: push run `52238666195` and pull_request run `52238671930` passed on `339651028c5bd6c409cfbd244ecf8628cd42afcf`, including availability and investigation action explanations.
 - [x] Review PR #22 event field handling against the integration's current `became_unavailable`, `recovered`, `availability_changed_to_unknown`, `entity_missing`, `entity_returned`, and `source_changed` actions; the PR uses the current event schema. Live representative-event validation remains open.
 - [ ] Obtain explicit user approval before merging PR #22.
 - [ ] After merge, decide separately whether to publish next beta.
