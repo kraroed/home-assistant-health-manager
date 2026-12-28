@@ -177,3 +177,11 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Card PR #23 remains open, not draft, mergeable, unmerged at `14f644132e37e41213efcebdbee406ac4570a2cd`. Its PR body contains an obsolete follow-up head reference (`e7cc4dbc808cdf6fc65f9519d2c90e09d97c55a5)); use live PR metadata as the source of truth and reconcile the description before any merge.
 - Integration PR #26 remains open, draft, mergeable, unmerged at `fcc762136c9dc6d04ffb716b354c0793bea0f561`; previous exact-head CI passed. No merge or release authorization has been given.
 - The card README's published beta.27 defaults confirm the two entity IDs above. The current dashboard examples still contain other legacy-prefixed IDs; the user has not yet verified those IDs in the live registry. Do not rename or alter the examples based on assumptions.
+
+
+## Selected Investigation entity-registry confirmation — 2026-12-28
+- The user confirmed the live Home Assistant entity ID for **Selected Investigation** is `sensor.selected_investigation`.
+- The PR #24 branch source defines the sensor with unique ID `selected_investigation` and friendly name **Selected Investigation**, confirming this is the intended entity. It is distinct from **Selected Unavailable Investigation**.
+- Updated `docs/DASHBOARD.md` to use `sensor.selected_investigation` in the Current diagnostics entity list and all Selected Investigation detail-card template references. No Home Assistant entity rename or runtime configuration change was made.
+- Other legacy-prefixed dashboard entity IDs remain separate live registry checks; this confirmation closes only the Selected Investigation reference.
+- PR #24 head `aa5c95f3d4941112ac94545406d2bf5030612d74` passed exact-head push run `52326190304` and pull_request run `52326197874`. All six jobs passed: Python syntax/unit tests, HACS validation, and Home Assistant hassfest on both events. The new documentation commit requires fresh exact-head CI.
