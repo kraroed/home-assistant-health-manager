@@ -169,3 +169,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Verify the remaining legacy-prefixed dashboard entity IDs and the History sensor ID against the live entity registry.
 - [ ] Keep issue #7 open until its live acceptance criteria are met.
 - [ ] Obtain separate explicit approval before any merge or release.
+
+
+## Live entity-registry validation — 2026-12-28
+- [x] User confirmed **Diagnostic Report Verification** is `sensor.diagnostic_report_verification` in the live HA entity registry. This closes only that entity-ID check.
+- [x] User confirmed **Unavailable Entity History Events** is `sensor.unavailable_entity_history_events` in the live HA entity registry. This matches the card's default `history_entity`; no override or rename is needed. Live History rendering, pagination, tap-to-expand, and redraw behavior remain untested.
+- [x] Integration PR #24 exact head `eca4bb742b4858fd7761b9f454290ecc23c33a18`: push run `52325582594` and pull_request run `52325593528` both passed all three jobs (Python syntax/unit tests, Home Assistant hassfest, HACS validation).
+- [ ] Verify remaining legacy-prefixed dashboard entity IDs against the live entity registry; do not rename any registry IDs or dashboard references without confirming actual IDs.
+- [ ] Validate the report-verification card on phone for verified, missing, unreadable, corrupt/incomplete, and Recorder-overflow states.
+- [ ] Validate card PR #22 History loading, pagination, tap-to-expand, and stable expansion after redraw on the installed card after a separately approved release.
