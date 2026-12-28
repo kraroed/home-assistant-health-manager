@@ -44,7 +44,7 @@ For every new test, record the exact commit and installed version. Recheck the A
 - [ ] Repeat the report, entity inventory, report-verification, privacy, classification, investigation, and ordinary-restart checks in sections 3–12 and 14.
 - [ ] Confirm the actual report-verification entity remains `sensor.diagnostic_report_verification`.
 - [ ] Record the exact results in section 16; leave any untested item unchecked.
-- [ ] Separately confirm the installed companion card remains `0.1.0-beta.27` and its six views still render. The proposed expandable-history change in card PR #22 is not released or live-tested.
+- [ ] Separately confirm the installed companion card remains `0.1.0-beta.28` and its seven views render. The user confirmed beta.28 installation and live Repair History rendering on 2026-12-28. Expandable Availability History changes present on card `main` remain unreleased and require separate release approval and live validation. The proposed expandable-history change in card PR #22 is not released or live-tested.
 
 **Status:** No fresh beta.18 regression pass has been recorded yet. CI results and the user's prior installed-version report do not substitute for this pass.
 
@@ -249,7 +249,7 @@ This beta splits detailed diagnostic collections into dynamically registered det
 - [ ] Confirm the Health Status and Health Overview entities remain compact.
 - [ ] Confirm detail-page entities appear for collections with records.
 - [ ] Confirm page numbers are contiguous for each collection and record counts match the source detail data.
-- [ ] Confirm the card's six views still show the complete merged collections.
+- [ ] Confirm the card's seven views still show the complete merged collections. Record the exact installed card version; beta.28 Repair History rendering was live-confirmed on 2026-12-28.
 - [ ] If an overflow notice appears, confirm `details_preserved_in_report` is true only when `sensor.diagnostic_report_verification` is `verified`.
 - [ ] If a report exists but is unreadable, corrupt, or incomplete, the card clearly says preservation is unconfirmed rather than claiming the report is missing.
 - [ ] The card Overview displays report status, existence, readability/completeness, size, last-modified time, and path.
@@ -550,7 +550,7 @@ Next action:
 
 ## Beta testing release gate
 
-The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The companion card's report-verification display is included in published card beta.27. The integration Health Overview detail-entity reference correction is tracked separately in integration PR #26; its push and pull_request CI runs passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`.
+The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The companion card's report-verification display is included in published card beta.28. Repair History is also present in beta.28 and was live-confirmed on 2026-12-28. The integration Health Overview detail-entity reference correction is tracked separately in integration PR #26; its push and pull_request CI runs passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`.
 
 Before preparing any future beta pre-release, verify:
 
@@ -593,10 +593,10 @@ Only IDs explicitly observed in the running Home Assistant installation are mark
 - 2026-11-19: select.investigation_status (Developer Tools → States; state observed as in_progress).
 - 2026-11-25 and reconfirmed 2026-12-28: sensor.repair_investigations. On 2026-12-28 its two retained records, status counts, and prompt-verification attributes were also inspected live.
 - 2026-12-05 and reconfirmed 2026-12-28: sensor.diagnostic_report_verification.
+- 2026-12-28: sensor.unavailable_entity_history_events.
 
 ### Still source-derived or awaiting exact live registry confirmation
 - sensor.selected_investigation
-- sensor.unavailable_entity_history_events
 - select.generate_focused_repair_prompt
 - select.investigation_to_update
 - select.unknown_entity_to_classify
