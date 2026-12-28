@@ -206,7 +206,7 @@ cards:
         name: Apply selected classification
       - entity: button.remove_entity_classification
         name: Remove selected classification
-      - entity: select.home_assistant_health_manager_classification_review_interval
+      - entity: select.classification_review_interval
         name: Classification review interval
       - entity: sensor.diagnostic_coverage
         name: Diagnostic coverage
@@ -263,7 +263,7 @@ cards:
   - type: markdown
     title: Repair investigation history
     content: |
-      {% set investigations = state_attr('sensor.home_assistant_health_manager_repair_investigations', 'investigations') or [] %}
+      {% set investigations = state_attr('sensor.repair_investigations', 'investigations') or [] %}
       {% if investigations %}
       {% for item in investigations %}
       **{{ item.title }}** ({{ item.severity | upper }}) — `{{ item.status }}`
