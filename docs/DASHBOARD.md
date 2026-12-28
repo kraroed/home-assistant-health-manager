@@ -198,7 +198,7 @@ cards:
         name: Confirm selected classification review
       - entity: select.entity_classification_value
         name: Classification value to apply
-      - entity: text.home_assistant_health_manager_entity_classification_target
+      - entity: text.entity_id_to_classify
         name: Entity IDs to classify (comma-separated)
       - entity: text.home_assistant_health_manager_entity_classification_reason
         name: Explanation for classification
