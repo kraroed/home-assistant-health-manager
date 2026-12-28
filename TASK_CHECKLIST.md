@@ -95,3 +95,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Update `docs/DASHBOARD.md` to distinguish editing one existing classification from create-only bulk classification.
 - [x] Confirm all required CI jobs pass on exact PR #29 head `08e480ef9e504a668adef3a7a6226d37b33eb1c1`: push run `52247778353` passed Python syntax/unit tests, Home Assistant hassfest, and HACS validation.
 - [ ] After separately approved installation/release, verify on the live HA dashboard that a saved classification can be edited and that switching from a previous bulk target list affects only the newly selected entity.
+
+
+## Unavailable-investigation control audit
+- [x] Trace persistent-group selection through current-group revalidation, coordinator persistence, and refresh.
+- [x] Trace manual entity input and confirm current `unavailable` state is checked both when entered and again when the action runs; distinguish the one-entity dashboard control from the multi-entity service.
+- [x] Trace status validation, note handoff, persistence, history events, waiting reminders, and resolved/expected semantics.
+- [x] Correct dashboard documentation labels to match the source entity names: **Unavailable Group to Investigate**, **Start Unavailable Investigation**, **Unavailable Entity to Investigate**, and **Start Manual Unavailable Investigation**.
+- [ ] Add focused tests for the manual text control and button path, including a state transition between entry and press and persistence failure behavior.
+- [ ] Verify the group/manual/status workflows in live Home Assistant after separately approved installation/release.
