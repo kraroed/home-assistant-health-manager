@@ -22,6 +22,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 ## Additional consistency corrections
 - [x] Update `docs/ARCHITECTURE.md` to describe the narrowly bounded update-entity attribute allowlist, registry association, and 100-entity cap.
 - [x] Align the integration README privacy wording with the architecture and collector: no wholesale entity-attribute collection, but a bounded allowlist of update-entity metadata fields is read from at most 100 update entities.
+- [x] Correct AI prompt privacy wording against `repair_prompt.py` and `tests/test_repair_prompt.py`: config-entry titles are excluded, while bounded update-entity titles, release summaries, and finding titles may be included after best-effort redaction. README now accurately identifies those fields and retains the manual-review warning.
 - [x] Align `AGENTS.md` with the approved allowlist: prohibit raw entity-attribute values while permitting documentation of field names and bounded collection rules; clarify that Recorder database/history queries are outside the integration's collection scope.
 - [x] Clarify the read-only boundary: diagnostic collection does not alter Home Assistant configuration/entities/devices, while explicit user actions may write the integration's own local reports, observation/history, classification/investigation metadata, and focused prompt files.
 - [x] Apply the same precise system-boundary wording to the HA OS test checklist; avoid the ambiguous blanket claim that the integration is entirely read-only.
