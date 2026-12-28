@@ -22,7 +22,7 @@ These rules apply to the Home Assistant Health Manager integration and its compa
 - Diagnostics are read-only. Never introduce automatic repair, configuration mutation, device control, restarts, deletion, or dismissal.
 - Any future repair execution requires a separate design review, explicit user approval for each action, evidence, impact/risk explanation, and rollback plan.
 - Redaction is best-effort; never describe generated reports as guaranteed anonymous or safe to publish.
-- Do not expose secrets, tokens, raw logs, entity attributes, or sensitive configuration in documentation or test fixtures.
+- Do not expose secrets, tokens, raw logs, raw entity-attribute values, or sensitive configuration in documentation or test fixtures. Document field names and bounded collection rules when needed to explain the approved metadata allowlist, but never include live attribute contents.
 
 ## User workflow
 - The user primarily works from an iPhone and does not use Terminal. Prefer GitHub-hosted changes, Marketplace/HACS workflows, and one small actionable user step at a time.
