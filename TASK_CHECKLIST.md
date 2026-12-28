@@ -26,6 +26,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Add card Marketplace installation instructions and clarify supporting entity/page data and History fallback in the card README.
 - [x] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27 head `490ba87c42b90481ea81453a0ac2df904f05faa4`; push run `52233785696` and pull_request run `52233791252` passed; merge approval remains separate).
 - [x] Extract the release tag/manifest comparison into `scripts/check_release_version.py` and add unit tests for exact match, mismatches, missing tag/version, and leading-`v` mismatch (PR #25 head `5fbed3f35984f1d9933947678376b76bdfed2bd4`; push run `52236046150` and pull_request run `52236053241` passed).
+- [x] Clarify availability-history limits: the local store retains up to 1,000 events while the dedicated sensor and Health Overview expose the latest 100; PR #28 adds explicit limit metadata and regression coverage (head `547df6546f56a1538fa0bfe941daaada837bfecd`; push run `52236744797` and pull_request run `52236868766` passed).
 - [x] Recount the sensor platform from the current source: 50 fixed sensor tuples plus 10 generated repair-plan page sensors = 60 fixed sensor entities; additional paginated detail-page sensors are dynamic. The HA OS checklist now states this source-derived count.
 - [ ] Verify the native dashboard sample entity IDs against the actual HA entity registry before renaming them. Current source friendly names do not derive several legacy-prefixed IDs used by `docs/DASHBOARD.md` (selected investigation, repair investigations, classification selects, classification text helpers, and classification buttons). Keep the examples unchanged until the user's live registry is checked.
 - [ ] Reconcile integration issue #7 after the next beta.18 live report-verification pass. Current main includes physical ZIP verification and the phone-friendly verification sensor, but the issue remains open; do not close it until its acceptance criteria are confirmed in the live installation.
@@ -42,15 +43,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Continue safe HA OS regression coverage; do not run destructive/fault-injection tests on production.
 
 ## Card consistency audit
-- [x] Correct card README explanation of supporting detail/page entities and History fallback (PR #23 README commit `4798e2485845fb65bd5bd64353ae65e2c62f5a8b`; push run `52235436334` and pull_request run `52235441636` passed).
-- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, and the empty-state alternate-source guidance. Latest head `2af810171f964fb17142ac00c942e34f779cb138`; push run `52235462372` and pull_request run `52235467765` both passed.
+- [x] Correct card README explanation of supporting detail/page entities, History fallback, and the 100-visible/1,000-retained event window (PR #23 README commit `c60c82439521e8188fb2013c6ba9a203e507d089`; push run `52236836405` and pull_request run `52236844104` passed).
+- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, empty-state alternate-source guidance, and total-retained versus visible-window wording. Latest head `f1ca70c71ffaf09660b76a58ebb350793f3e51bd`; push run `52236824273` and pull_request run `52236832161` both passed.
 - [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
 
 ## Lovelace card
 - [x] Six-view card installed and user-tested at beta.27.
 - [x] Previous card scrolling regression fixed and user-confirmed.
 - [x] Beta.27 validation workflow passed for release commit `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- [x] PR #22 latest-head validation: push run `52235462372` and pull_request run `52235467765` passed on `2af810171f964fb17142ac00c942e34f779cb138`.
+- [x] PR #22 latest-head validation: push run `52236824273` and pull_request run `52236832161` passed on `f1ca70c71ffaf09660b76a58ebb350793f3e51bd`.
 - [x] Review PR #22 event field handling against the integration's current `became_unavailable`, `recovered`, `availability_changed_to_unknown`, `entity_missing`, `entity_returned`, and `source_changed` actions; the PR uses the current event schema. Live representative-event validation remains open.
 - [ ] Obtain explicit user approval before merging PR #22.
 - [ ] After merge, decide separately whether to publish next beta.
