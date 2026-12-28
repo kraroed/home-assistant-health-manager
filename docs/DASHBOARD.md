@@ -2,7 +2,7 @@
 
 This is an optional Lovelace dashboard built entirely from Home Assistant's native Markdown, Entities, and History Graph cards. It does not require a frontend resource, JavaScript module, external service, or additional HACS repository.
 
-Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs.
+Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs. Some examples retain the `home_assistant_health_manager_` prefix from earlier entity-registry naming; Home Assistant can preserve existing entity IDs across upgrades even when the current friendly name no longer derives that same ID. Do not rename registry entries just to match this example—replace the YAML references with the IDs actually shown in your entity picker.
 
 ```yaml
 type: vertical-stack
