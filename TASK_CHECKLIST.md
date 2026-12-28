@@ -346,3 +346,16 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Obtain separate explicit approval before publishing a card release containing expandable availability History.
 - [ ] After an approved release is installed, obtain live phone confirmation of tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws.
 - [x] Confirm no Home Assistant configuration/runtime changes were made during the merge sequence.
+
+
+## Final live merge-state reconciliation — 2026-12-28
+- [x] Integration PR #28 merged as `2da4fad88214ef27cba3ded306dd369c5becd494`; exact-head push and pull_request workflows passed.
+- [x] Integration PR #29 merged as `38c0942622ae128373990135f94480b385c48858`.
+- [x] Integration status PR #31 merged as `06d8948bc408be96e42697aaf88c76e726404513`; exact-head push `52351130140` and pull_request `52351163187` passed.
+- [x] Integration main post-merge push `52351740915` passed. The earlier PR #28 post-merge HACS-only failure `52351484943` did not reproduce on this later main run; no manifest changes or validation bypasses were made.
+- [x] Card status PR #25 merged as `ff0984bb35f2ad2d7889f87cf55c318956f24d21`; push `52351137458` and pull_request `52351169873` passed, with the PR-context HACS job succeeding on retry.
+- [x] Card main post-merge push `52351582711` passed.
+- [ ] Keep integration PR #25 and #27 open/draft until their readiness, dependencies, and separate merge authorization are established.
+- [ ] Obtain separate approval before publishing a release containing expandable availability History.
+- [ ] After approved release installation, validate expandable History on the user's phone.
+- [x] No Home Assistant configuration/runtime changes were made.
