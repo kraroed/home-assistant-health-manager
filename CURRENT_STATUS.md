@@ -233,3 +233,10 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Updated `docs/DASHBOARD.md` to use this exact registry-confirmed ID instead of the legacy-prefixed example. This closes only this selector's entity-ID check; other legacy-prefixed controls remain unverified.
 - No Home Assistant entity rename, configuration change, or runtime behavior change was made.
 - Exact-head push and pull_request CI must be checked after this dashboard/status/checklist documentation update.
+
+
+## Entity IDs to Classify text entity-registry confirmation — 2026-12-28
+- The user confirmed the live Home Assistant entity ID for **Entity IDs to Classify** (comma-separated text field) is `text.entity_id_to_classify`.
+- Updated `docs/DASHBOARD.md` to use this exact registry-confirmed ID instead of `text.home_assistant_health_manager_entity_classification_target`. This closes only this text field's entity-ID check; remaining legacy-prefixed dashboard IDs still require individual confirmation.
+- No Home Assistant entity rename, configuration change, or runtime behavior change was made.
+- Exact-head push and pull_request CI must be checked after this dashboard/status/checklist documentation update.
