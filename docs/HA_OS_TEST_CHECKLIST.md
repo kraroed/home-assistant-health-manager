@@ -164,13 +164,35 @@ Sensor names to look for include:
 - Compatibility Status; Diagnostic Change Events; Diagnostic Coverage
 - Diagnostic Trend; Generated Reports; Diagnostic Report Verification
 
-Select entities:
+Select entities (11 total):
 
 - Generate Focused Repair Prompt
 - Investigation to Update
 - Investigation Status
+- Unavailable Group to Investigate
+- Unavailable Investigation to Update
+- Unavailable Investigation Status
+- Unknown Entity to Classify
+- Entity Classification to Review
+- Entity Classification Value
+- Classification Review Interval
+- Confirm Entity Classification Review
 
-- [ ] Expected sensor entities are created.
+Text entities (4 total):
+
+- Entity Classification Reason
+- Entity IDs to Classify (comma-separated)
+- Unavailable Entity to Investigate
+- Unavailable Investigation Note
+
+Button entities (4 total):
+
+- Apply Entity Classification
+- Remove Entity Classification
+- Start Unavailable Investigation
+- Start Manual Unavailable Investigation
+
+- [ ] All 60 statically declared sensor entities are created, plus dynamic detail-page sensors where applicable.
 - [ ] All 11 select entities are created.
 - [ ] All four text entities are created (two classification helpers and two unavailable-investigation helpers).
 - [ ] All four action buttons are created (apply/remove classification and start grouped/manual unavailable investigations).
@@ -476,7 +498,7 @@ INSTALLATION
 [ ] Options flow successful
 
 DIAGNOSTICS
-[ ] Expected sensors created
+[ ] 60 statically declared sensors and applicable dynamic detail-page sensors created
 [ ] Eleven select entities created
 [ ] Four text entities created
 [ ] Four button entities created
