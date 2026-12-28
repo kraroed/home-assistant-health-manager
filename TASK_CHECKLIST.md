@@ -372,3 +372,22 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Obtain separate approval before publishing a card release containing expandable availability History.
 - [ ] After approved release installation, validate expandable History on the user's phone.
 - [x] No Home Assistant configuration/runtime changes were made.
+
+## Authoritative post-merge checklist — 2026-12-28
+
+### Merge and CI state
+- [x] All previously open integration PRs are merged; live GitHub reports zero open PRs.
+- [x] Integration PR #25, #27, #28, and #29 merged; their exact-head push and pull_request workflows passed.
+- [x] Integration PR #31 and #32 merged; PR #33 merged as 630fda813414bf1906730dcc25cd4689c08c7389 after exact-head push/pull_request runs 52352578695 / 52352589186 passed.
+- [x] Integration main push run 52352724878 passed Python syntax/unit tests, hassfest, and HACS validation.
+- [x] All previously open card PRs are merged; live GitHub reports zero open PRs.
+- [x] Card PR #22 expandable History and PR #23 documentation merged; card PR #24 Repair History, #25 status, and #26 reconciliation merged.
+- [x] Card main push run 52352271147 passed JavaScript syntax, all 63 Node tests, HACS metadata JSON, and HACS plugin validation.
+
+### Remaining release/live gates
+- [x] User confirmed beta.28 Repair History tab, both records, and correct statuses.
+- [ ] Do not publish an expandable-History card release without separate explicit approval.
+- [ ] After an approved release is installed, ask the user to validate tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws on their phone.
+- [ ] Perform a fresh integration beta.18 regression pass in live HA OS before the next integration release; last reported installed version is beta.18.
+- [ ] Continue the deep source/contract/privacy/persistence consistency audit and document any correction with tests and exact-head CI.
+- [x] No Home Assistant configuration/runtime changes were made.
