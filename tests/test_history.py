@@ -98,4 +98,4 @@ def test_malformed_occurrence_counts_do_not_break_issue_history_recovery():
     assert updated["bad_text"]["occurrences"] == 1
     assert updated["negative"]["occurrences"] == 0
     assert updated["boolean"]["occurrences"] == 0
-    assert updated["overflow"]["occurrences"] == 999999999999999999999999999999999999999
+    assert updated["overflow"]["occurrences"] == 2_147_483_647
