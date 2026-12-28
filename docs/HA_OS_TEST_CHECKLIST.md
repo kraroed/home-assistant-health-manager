@@ -255,6 +255,8 @@ This beta splits detailed diagnostic collections into dynamically registered det
 - [ ] The card Overview displays report status, existence, readability/completeness, size, last-modified time, and path.
 - [ ] Confirm Recorder history stores the attributes after the next assessment and a normal restart.
 
+**Availability-history window:** The local store retains up to 1,000 events. The dedicated `sensor.unavailable_entity_history_events` sensor and Health Overview fallback expose only the 100 most recent events; the sensor state reports the total retained count and can exceed the number of rows in its `events` attribute. In the beta.18 baseline, `retained_limit: 100` describes the exposed event-list window, not the local storage cap. Integration PR #28 adds explicit `event_list_limit` and `storage_retention_limit` metadata while preserving the old attribute as an alias; do not expect those new attributes until that change is separately approved, merged, and released.
+
 **Expected:** No Health Manager Recorder size warnings; complete detail collections remain available through page sensors and the card. Record any overflow case separately rather than treating a report pointer as equivalent to visible pagination.
 
 ## 6. Privacy and redaction review
