@@ -44,7 +44,7 @@ For every new test, record the exact commit and installed version. Recheck the A
 - [ ] Repeat the report, entity inventory, report-verification, privacy, classification, investigation, and ordinary-restart checks in sections 3–12 and 14.
 - [ ] Confirm the actual report-verification entity remains `sensor.diagnostic_report_verification`.
 - [ ] Record the exact results in section 16; leave any untested item unchecked.
-- [ ] Separately confirm the installed companion card remains `0.1.0-beta.28` and its seven views render. The user confirmed beta.28 installation and live Repair History rendering on 2026-12-28. Expandable Availability History changes present on card `main` remain unreleased and require separate release approval and live validation. The proposed expandable-history change in card PR #22 is not released or live-tested.
+- [ ] Separately confirm the installed companion card remains `0.1.0-beta.28` and its seven views render. The user confirmed beta.28 installation and live Repair History rendering on 2026-12-28. Expandable Availability History was merged into card `main` through card PR #22, but remains unreleased and requires separate release approval and live phone validation.
 
 **Status:** No fresh beta.18 regression pass has been recorded yet. CI results and the user's prior installed-version report do not substitute for this pass.
 
