@@ -182,7 +182,7 @@ cards:
         name: Focused repair investigations
       - entity: sensor.selected_investigation
         name: Selected investigation details
-      - entity: select.home_assistant_health_manager_generate_focused_repair_prompt
+      - entity: select.generate_focused_repair_prompt
         name: Generate focused AI investigation prompt
       - entity: select.home_assistant_health_manager_investigation_to_update
         name: Investigation to update
