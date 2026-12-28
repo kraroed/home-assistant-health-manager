@@ -4,17 +4,17 @@
 
 ## Evidence and safety rules
 - Repository code, automated tests, exact-commit CI, published releases, installed versions, and user-confirmed live behavior are separate evidence sources.
-- All active PRs remain open and unmerged. No release has been published as part of this audit. Do not merge or release without the user's explicit approval.
+- Outstanding PRs listed below remain open and unmerged; integration PR #30 and card PR #24 have merged. The card's `v0.1.0-beta.28` release was published on 2026-12-28 and explicitly approved. No new integration release was published. Do not merge or release without the user's explicit approval.
 - Preserve local-only diagnostics, read-only collection, best-effort redaction, and explicit approval gates. No telemetry, cloud processing, automatic repair, configuration mutation, restart, entity deletion, device control, or automatic dismissal/reclassification.
 
 ## User-confirmed live environment
 - Home Assistant OS installation.
 - Last reported Core and Supervisor: `2026.12.0`; OS: `18.5`.
 - Integration `0.1.0-beta.18` installed (last user-reported version).
-- Lovelace card `0.1.0-beta.27` installed through Marketplace (last user-reported version).
+- Lovelace card `0.1.0-beta.28` installed through Marketplace (user-confirmed on 2026-12-28).
 - User previously confirmed all six card views render and the prior scroll bounce-to-top issue is fixed.
 - Overview showed Core, Supervisor, and OS up to date.
-- History displayed availability events; tapping an event did not yet expand it in the installed beta.27.
+- The availability History view continues to display events; expandable event details and empty-array fallback remain pending card PR #22. The separate Repair History view was added in beta.28 and has passed targeted live dashboard validation (see below).
 - Report verification and Recorder-overflow preservation were previously exercised in the live installation. A new beta.18 regression pass has not been recorded.
 - Last historical report snapshot: `health_report_20261205T230028641376Z.zip`, 43,674 bytes, verified. At that snapshot: 120 active issues; 97 unavailable; 187 unknown (23 actionable); 87 config entries; 100% coverage; stable trend; 20 reviews due. These counts are historical and must be refreshed before relying on them.
 - At that snapshot, `diagnostic_details` was 22,148 bytes against a 12,000-byte Recorder attribute budget. Full details were reported preserved in the verified ZIP archive. Existing classifications were expected 12, actionable 1, seasonal 10, setup_in_progress 2; do not reinterpret user classifications without approval.
@@ -30,9 +30,9 @@
 
 ## Card repository
 - Repository: https://github.com/kraroed/lovelace-home-assistant-health-manager-card
-- Main HEAD: `518078d05f508bfd091e2de52394844aa8c4fcc3`.
+- Main HEAD: `1ffb3c03597022bcc3b67be4b64804d665d3f373` (beta.28 feature merge and release commit).
 - Main-branch push CI run `47759869142` passed on that exact commit. Run `52230321746` was a push on `docs/project-handbook-links` at the same base commit, not a main-branch run.
-- Published release: `0.1.0-beta.27`, published 2026-12-07; tag points to `518078d05f508bfd091e2de52394844aa8c4fcc3`.
+- Published release: `v0.1.0-beta.28`, published 2026-12-28; tag points to `1ffb3c03597022bcc3b67be4b64804d665d3f373`.
 - The card's main README remains older until PR #23 is merged. Its handbook branch now documents Marketplace/HACS installation, Health Overview supporting detail/page data, and History event fallback in both the view summary and detailed notes.
 
 ## Active pull requests — live reconciliation
@@ -289,3 +289,11 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - User inspected `select.classification_review_interval` in live Home Assistant. Current state is `90`; options are `manual`, `30`, `60`, and `90`. This matches the source contract and expected default value; the live state does not establish whether 90 was explicitly selected or supplied as the default.
 - These checks confirm live entity attributes/options and values. They do not yet prove the Lovelace dashboard renders correctly or that classification review actions behave correctly.
 - PR #24 remains open and unmerged at head `7b3bc347d37efe69ed787351a54711f53a3362ea`. Exact-head push run `52331491861` and pull_request run `52331494668` both completed successfully; all six jobs and their steps passed (Python syntax/unit tests, Home Assistant hassfest, and HACS validation).
+
+
+## Repair History release and live validation — 2026-12-28
+- Card PR #24 added the dedicated Repair History tab, reading the live `sensor.repair_investigations` entity by default. It displays focused repair investigation records separately from the availability-event History view.
+- Card PR #24 merged as `1ffb3c03597022bcc3b67be4b64804d665d3f373`. The approved card release `v0.1.0-beta.28` was published at https://github.com/kraroed/lovelace-home-assistant-health-manager-card/releases/tag/v0.1.0-beta.28.
+- Exact release-commit validation run `52338073808` passed (JavaScript syntax, card Node tests, HACS metadata, and HACS plugin validation).
+- User confirmed the installed card version is `0.1.0-beta.28`, the Repair History tab is present, both live records are visible (`integration_idaho_falls_snow` and `integration_home_assistant_health_manager`), and their displayed statuses are correct (`prompt_generated` and `in_progress`). This is targeted live dashboard validation for Repair History; it does not validate all error/empty states or the separate expandable availability History behavior.
+- The integration sensor's live attributes had separately been confirmed: two records, status counts one `prompt_generated` and one `in_progress`, both prompt files verified/existing/readable, and retention limit 50.
