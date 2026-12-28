@@ -62,7 +62,7 @@ Waiting schedules a reminder. Resolved and Expected are user tracking decisions 
 
 ## Availability history
 
-The integration stores up to 1,000 availability-history events locally. The `sensor.unavailable_entity_history_events` sensor exposes the 100 most recent events in its `events` attribute; its state reports the total retained-event count and can therefore be greater than the number of events in that attribute. The Health Overview also exposes the most recent 100 availability observations for the card's fallback source. A missing entity is recorded as missing, not as recovered; a transition to `unknown` is also distinct from confirmed recovery.
+The integration stores up to 1,000 availability-history events locally. Events include availability transitions, missing/returned entities, source changes, and user-started or status-updated unavailable investigations. The `sensor.unavailable_entity_history_events` sensor exposes the 100 most recent events in its `events` attribute; its state reports the total retained-event count and can therefore be greater than the number of events in that attribute. The Health Overview also exposes the most recent 100 availability observations through its paginated detail-page sensors for the card's fallback source. A missing entity is recorded as missing, not as recovered; a transition to `unknown` is also distinct from confirmed recovery.
 
 ## AI repair and validation prompt
 
