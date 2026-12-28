@@ -60,6 +60,10 @@ The native controls support both persistent-group tracking and immediate manual 
 
 Waiting schedules a reminder. Resolved and Expected are user tracking decisions only; they do not prove a technical fix, change entity state, suppress diagnostic counts, or modify entity classifications. See [docs/DASHBOARD.md](docs/DASHBOARD.md) for the optional native dashboard layout.
 
+## Availability history
+
+The integration stores up to 1,000 availability-history events locally. The `sensor.unavailable_entity_history_events` sensor exposes the 100 most recent events in its `events` attribute; its state reports the total retained-event count and can therefore be greater than the number of events in that attribute. The Health Overview also exposes the most recent 100 availability observations for the card's fallback source. A missing entity is recorded as missing, not as recovered; a transition to `unknown` is also distinct from confirmed recovery.
+
 ## AI repair and validation prompt
 
 Every generated report includes a standalone `*_ai_repair_prompt.md` file, also bundled in the report ZIP. The `generate_ai_repair_prompt` service creates a fresh report and fires the `home_assistant_health_manager_ai_repair_prompt_created` event with the report and prompt file paths. The prompt is copy-ready for an AI assistant or agent and includes a bounded, redacted diagnostic summary, platform versions/update state, configured integration-domain inventory, and the integration's findings. It asks the AI to verify the live installation, research current official documentation and release notes, cite version-specific sources, explain risks and rollback, guide one repair at a time, and validate each approved change. It explicitly forbids changes without the user's separate approval.
