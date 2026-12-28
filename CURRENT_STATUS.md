@@ -70,7 +70,8 @@ If all three active changes are approved, merge integration PR #24 before card P
 
 ## Remaining work and gates
 1. Reconcile PR #24 CI after this status-only update; PR #23 and PR #22 exact-head CI pass, and PR #28 has both workflows passing. Never infer a pass from an earlier head.
-2. Continue cross-repository schema and UI consistency review, including real event examples and the card's live History interaction after a separately approved release.
-3. Complete a fresh beta.18 HA OS regression pass with a current backup, platform versions, startup-log review, report verification, privacy review, classification/investigation workflows, and ordinary restart checks.
-4. Correct the manifest version in a future release candidate only after explicit approval; keep published beta.18 immutable.
-5. Obtain separate explicit approval before any merge and before any release/publication.
+2. If approved, merge integration PR #26 before PR #24 so the source `detail_entities` reference matches the entity ID documented by PR #24; then merge PR #24 before card handbook PR #23. Merge card History PR #22 before PR #23 so the README describes implemented rather than pending behavior. This is dependency guidance only, not authorization.
+3. Continue cross-repository schema and UI consistency review, including real event examples and the card's live History interaction after a separately approved release.
+4. Complete a fresh beta.18 HA OS regression pass with a current backup, platform versions, startup-log review, report verification, privacy review, classification/investigation workflows, and ordinary restart checks.
+5. Correct the manifest version in a future release candidate only after explicit approval; keep published beta.18 immutable.
+6. Obtain separate explicit approval before any merge and before any release/publication.
