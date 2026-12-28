@@ -104,3 +104,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Correct dashboard documentation labels to match the source entity names: **Unavailable Group to Investigate**, **Start Unavailable Investigation**, **Unavailable Entity to Investigate**, and **Start Manual Unavailable Investigation**.
 - [ ] Add focused tests for the manual text control and button path, including a state transition between entry and press and persistence failure behavior.
 - [ ] Verify the group/manual/status workflows in live Home Assistant after separately approved installation/release.
+
+
+## Focused repair-prompt lifecycle audit
+- [x] Trace focused prompt selection and latest-report plan-ID validation at both selector and coordinator/helper layers.
+- [x] Trace prompt path sanitization, pending-marker/write/Store-save/finalize sequence, cancellation cleanup, startup reconciliation, retained-history preservation, and report-directory path verification. No confirmed defect found in the inspected path on PR #24 head `1fc798f1d9c4efe81e33c535496d411d8b42ac6d`.
+- [ ] Add failure-path regression tests for Store-save failure plus startup reconciliation, write failure after marker creation, commit-marker cleanup failure, and repeated-generation/retention preservation. Treat these as coverage gaps, not established bugs.
+- [ ] Run the focused and full integration test suites on the resulting exact code head, then record exact-head push and pull_request CI separately.
+- [ ] Validate focused-prompt generation, history update, file verification, and restart recovery in a controlled HA OS test before claiming live behavior. Do not use destructive/fault-injection tests on production.
