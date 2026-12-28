@@ -122,3 +122,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Run the new manual unavailable-investigation boundary tests on exact-head push and pull_request CI. Both workflows passed; the test harness compiles production coordinator methods from AST and stubs Home Assistant platform classes, validating those method boundaries but not full HA runtime integration.
 
 - [x] Confirm latest manual unavailable-control tests pass after correcting the entity-registry stub and listener-update expectations. Prior attempts failed only in the new test harness; production code was not changed. Both exact-head workflows passed after the final handbook update.
+
+
+## Exact-head continuation reconciliation — 2026-12-28
+- [x] Recheck integration handbook PR #24 exact head `6159719255cfaa6d30585763ece41eae3b3f3d54`: push `52320112425` and pull_request `52320125980` passed. A subsequent status/checklist documentation commit requires fresh exact-head CI.
+- [x] Recheck card handbook PR #23 exact head `991ab942f6089f399f9e4d74d9dcfd2344470add`: push `52321853656` and pull_request `52321867315` passed. This supersedes earlier PR #23 head/run entries; PR remains open and unmerged.
+- [x] Reconfirm card History PR #22 exact head `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`: push `52243548129` and pull_request `52243557420` passed; actual phone expansion behavior remains untested.
+- [ ] After the latest handbook reconciliation commit, rerun exact-head push and pull_request CI for integration PR #24. Do not reuse the successful runs above for a new commit.
+- [ ] Continue to defer dashboard entity-ID changes until the actual HA entity registry is checked; entity-registry preservation can retain legacy IDs despite current source names/unique IDs.
