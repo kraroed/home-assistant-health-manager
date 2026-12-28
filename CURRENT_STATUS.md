@@ -22,7 +22,7 @@
 ## Integration repository
 - Repository: https://github.com/kraroed/home-assistant-health-manager
 - Main HEAD: `ed2d3f928cd795ff337ff548910085b809487631`.
-- Main push CI run `52230239879` passed on that exact commit.
+- Main-branch push CI run `47755712309` passed on that exact commit. Run `52230239879` was a push on `docs/project-handbook` at the same base commit, not a main-branch run.
 - Published release: `0.1.0-beta.18`, published 2026-12-07. Tag `0.1.0-beta.18` points directly to `ed2d3f928cd795ff337ff548910085b809487631`.
 - **Release inconsistency:** that tag's `custom_components/home_assistant_health_manager/manifest.json` declares `0.1.0-beta.16`. Do not rewrite the published tag. Correct the manifest in the next separately approved release.
 - Historical beta tags beta.15, beta.16, and beta.17 used a leading `v`; beta.18 does not. PR #25 adds an exact tag-name/manifest-version check for future tag pushes, thereby standardizing future tags to the manifest version without a prefix.
@@ -31,7 +31,7 @@
 ## Card repository
 - Repository: https://github.com/kraroed/lovelace-home-assistant-health-manager-card
 - Main HEAD: `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- Main push CI run `52230321746` passed on that exact commit.
+- Main-branch push CI run `47759869142` passed on that exact commit. Run `52230321746` was a push on `docs/project-handbook-links` at the same base commit, not a main-branch run.
 - Published release: `0.1.0-beta.27`, published 2026-12-07; tag points to `518078d05f508bfd091e2de52394844aa8c4fcc3`.
 - The card's main README remains older until PR #23 is merged. Its handbook branch now documents Marketplace/HACS installation, Health Overview supporting detail/page data, and History event fallback in both the view summary and detailed notes.
 
