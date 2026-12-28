@@ -1118,3 +1118,43 @@ def test_classification_coordinator_persists_before_committing_live_state():
         and node.func.id == "validate_bulk_classification_targets"
         for node in ast.walk(method)
     )
+
+
+def test_persistent_notifications_reconcile_after_restart_and_save_after_create():
+    coordinator = (INTEGRATION / "coordinator.py").read_text(encoding="utf-8")
+    tree = _parse(INTEGRATION / "coordinator.py")
+    manager = next(
+        node for node in tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "HealthManagerCoordinator"
+    )
+    initializer = next(
+        node for node in manager.body
+        if isinstance(node, ast.FunctionDef) and node.name == "__init__"
+    )
+    init_text = ast.get_source_segment(coordinator, initializer)
+    assert "_classification_notification_reconcile_pending = True" in init_text
+    assert "_availability_notification_reconcile_pending = True" in init_text
+
+    for method_name, flag, store_name in (
+        ("async_notify_classification_reviews", "_classification_notification_reconcile_pending", "classification_store"),
+        ("async_notify_unavailable_investigations", "_availability_notification_reconcile_pending", "availability_store"),
+    ):
+        method = next(
+            node for node in manager.body
+            if isinstance(node, ast.AsyncFunctionDef) and node.name == method_name
+        )
+        calls = [
+            node for node in ast.walk(method)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+        ]
+        create = next(node for node in calls if node.func.attr == "async_create")
+        save = next(
+            node for node in calls
+            if node.func.attr == "async_save"
+            and isinstance(node.func.value, ast.Attribute)
+            and node.func.value.attr == store_name
+        )
+        assert create.lineno < save.lineno
+        method_text = ast.get_source_segment(coordinator, method)
+        assert flag in method_text
+        assert "self." + flag + " = False" in method_text
