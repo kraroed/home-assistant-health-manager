@@ -214,7 +214,7 @@ def test_manual_button_rechecks_state_after_text_entry(harness):
     assert coordinator.availability_data == {"investigations": {}, "events": []}
     assert coordinator.availability_store.saved == []
     assert coordinator.selected_unavailable_investigation_id is None
-    assert coordinator.listener_updates == 0
+    assert coordinator.listener_updates == 1  # text selection only
     assert coordinator.refreshes == 0
 
 
@@ -228,7 +228,7 @@ def test_manual_investigation_store_failure_does_not_publish_partial_state(harne
 
     assert coordinator.availability_data == {"investigations": {}, "events": []}
     assert coordinator.selected_unavailable_investigation_id is None
-    assert coordinator.listener_updates == 0
+    assert coordinator.listener_updates == 1  # text selection only
     assert coordinator.refreshes == 0
 
 
@@ -246,5 +246,5 @@ def test_manual_investigation_commits_record_and_event_after_store_save(harness)
     assert record["status"] == "investigating"
     assert record["cause_confirmed"] is False
     assert coordinator.selected_unavailable_investigation_id == record["investigation_id"]
-    assert coordinator.listener_updates == 1
+    assert coordinator.listener_updates == 2  # text selection plus committed action
     assert coordinator.refreshes == 1
