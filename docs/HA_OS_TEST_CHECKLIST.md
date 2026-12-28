@@ -11,7 +11,7 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 - Normal installation, configuration, diagnostics, report inspection, prompt generation, dashboard setup, and ordinary restart checks can be performed on a backed-up Home Assistant installation.
 - Do not perform destructive tests, forced process termination, filesystem fault injection, manual transaction-marker manipulation, or simulated power loss on a production instance.
 - Perform fault injection and forced retention-expiry tests only in a disposable HA OS test instance or isolated test environment.
-- This integration is read-only. It creates local reports and tracking records; it does not apply repairs, update Home Assistant, restart services, or modify device configuration.
+- Diagnostics and recommendations are read-only with respect to Home Assistant configuration, entities, integrations, and devices. Explicit user actions may write the integration's own local reports, persisted observation/history, classification/investigation metadata, and focused prompt files. The integration does not apply repairs, update Home Assistant, restart services, delete entities, or control devices.
 - Review every report before sharing. Redaction is best-effort and is not a guarantee that all secrets or identifying information have been removed.
 
 ## Repository and CI evidence
