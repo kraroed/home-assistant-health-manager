@@ -382,7 +382,7 @@ Use **Unavailable Investigation to Update** to inspect saved records, then **Una
 
 ## Unavailable entity investigations
 
-Automatic unavailable-entity groups appear only after the configured persistence threshold. Select a group in **Persistent Unavailable Group to Investigate**, then press **Start Selected Group Investigation**. For an outage that needs attention before the threshold, enter one currently unavailable entity ID in **Entity ID for Immediate Manual Investigation** and press **Start Immediate Manual Investigation**. The equivalent service supports multiple entity IDs:
+Automatic unavailable-entity groups appear only after the configured persistence threshold. Select a group in **Unavailable Group to Investigate**, then press **Start Unavailable Investigation**. For an outage that needs attention before the threshold, enter one currently unavailable entity ID in **Unavailable Entity to Investigate** and press **Start Manual Unavailable Investigation**. The equivalent service supports multiple entity IDs:
 
 ```yaml
 action: home_assistant_health_manager.start_unavailable_investigation
