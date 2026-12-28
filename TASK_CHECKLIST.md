@@ -178,3 +178,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Verify remaining legacy-prefixed dashboard entity IDs against the live entity registry; do not rename any registry IDs or dashboard references without confirming actual IDs.
 - [ ] Validate the report-verification card on phone for verified, missing, unreadable, corrupt/incomplete, and Recorder-overflow states.
 - [ ] Validate card PR #22 History loading, pagination, tap-to-expand, and stable expansion after redraw on the installed card after a separately approved release.
+
+
+## Selected Investigation registry confirmation — 2026-12-28
+- [x] User confirmed the live entity-registry ID for **Selected Investigation** is `sensor.selected_investigation`; the integration source unique ID and friendly name match.
+- [x] Replace the old `sensor.home_assistant_health_manager_selected_investigation` dashboard entity and template references with `sensor.selected_investigation` in `docs/DASHBOARD.md`.
+- [ ] Continue verifying other legacy-prefixed dashboard IDs individually; do not infer or rename them from source names.
+- [ ] Re-run exact-head push and pull_request CI after the dashboard/status/checklist documentation updates.
