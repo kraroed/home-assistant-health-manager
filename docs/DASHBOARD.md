@@ -190,7 +190,7 @@ cards:
         name: Investigation status
       - entity: sensor.classification_reviews_due
         name: Entity classifications needing review
-      - entity: select.home_assistant_health_manager_unknown_entity_to_classify
+      - entity: select.unknown_entity_to_classify
         name: Choose an unknown entity to classify
       - entity: select.home_assistant_health_manager_entity_classification_to_review
         name: Entity classification to review
