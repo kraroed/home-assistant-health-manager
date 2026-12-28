@@ -106,3 +106,26 @@ def test_apply_button_keeps_multi_entity_operation_on_protected_bulk_path(button
     assert coordinator.bulk_updates == [
         (entity_ids, "expected", "Intentionally disabled.")
     ]
+
+
+def test_remove_button_clears_stale_bulk_selection(button_module):
+    coordinator = FakeCoordinator(["sensor.old_one", "sensor.old_two"])
+    coordinator.removed = []
+    coordinator.listener_updates = 0
+
+    async def remove(entity_id):
+        coordinator.removed.append(entity_id)
+
+    def update_listeners():
+        coordinator.listener_updates += 1
+
+    coordinator.async_remove_entity_classification = remove
+    coordinator.async_update_listeners = update_listeners
+    button = button_module.RemoveEntityClassificationButton(coordinator, FakeEntry())
+
+    asyncio.run(button.async_press())
+
+    assert coordinator.removed == ["sensor.old_one"]
+    assert coordinator.selected_entity_classification_ids == []
+    assert coordinator.selected_entity_classification_id is None
+    assert coordinator.listener_updates == 1
