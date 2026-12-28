@@ -60,6 +60,9 @@ If both handbook PRs are approved, merge integration PR #24 before card PR #23 b
 - Card README explains the History source preference/fallback consistently in its six-view summary and detailed notes.
 - PR #22 History UI helper now describes the dedicated history sensor as an alternate source when no Health Overview events are available; a matching empty-state test was added.
 - HA OS checklist's future release gate is no longer hard-coded to beta.16; it now requires exact manifest/tag equality and refers to the current card report-verification release rather than obsolete card PR #1. PR #25 now tests the release guard helper in ordinary PR CI.
+- Source-derived sensor count: 50 fixed sensor tuples plus 10 generated repair-plan page sensors = 60 fixed sensor entities; additional paginated detail-page sensors are created dynamically. The HA OS checklist records 60.
+- New dashboard documentation audit finding: `docs/DASHBOARD.md` uses several legacy-prefixed entity IDs (`sensor.home_assistant_health_manager_selected_investigation`, `sensor.home_assistant_health_manager_repair_investigations`, several prefixed select IDs, and prefixed classification text/button IDs) that do not derive from current source friendly names. These may be preserved entity-registry IDs from earlier releases; do not rename the examples until the live HA entity registry is checked.
+- Integration issue #7 (report-file verification) remains open even though main contains ZIP integrity/member/schema verification and the `Diagnostic Report Verification` sensor. Treat its remaining status as live acceptance validation; do not close until the beta.18 regression pass confirms path, size, modification time, existence/readability, and truthful overflow status in the user's installation.
 - Task checklist now distinguishes completed code/docs/test work from pending exact-head CI and live HA OS/card validation.
 
 ## Remaining work and gates
