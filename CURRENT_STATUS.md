@@ -38,14 +38,14 @@
 ## Active pull requests — live reconciliation
 
 ### Integration
-- PR #24 — [Add living project handbook and continuation workflow](https://github.com/kraroed/home-assistant-health-manager/pull/24), branch `docs/project-handbook`, open/unmerged/not draft. The latest content head before this status refresh was `fc3110537844c20247dd6b07294ebb9b0a32d9d3`; push run `52235697453` was queued and no pull_request run had appeared. This status-file commit creates a new PR #24 head; recheck live CI for the exact current head.
-- PR #25 — [Validate release tag against integration manifest version](https://github.com/kraroed/home-assistant-health-manager/pull/25), branch `chore/release-tag-version-guard`, open/draft/unmerged. Head `75fee6a2e71811a48793dbd89958aa36283c6580`; push run `52233205108` and pull_request run `52233211027` passed.
+- PR #24 — [Add living project handbook and continuation workflow](https://github.com/kraroed/home-assistant-health-manager/pull/24), branch `docs/project-handbook`, open/unmerged/not draft. The latest content head before this status refresh was `405a10eccd80664dc38d7b0a2c5abfc60ea14423`; push run `52236286813` was in progress and pull_request run `52236293078` was queued. This status-file commit creates a new PR #24 head; recheck live CI for the exact current head.
+- PR #25 — [Validate release tag against integration manifest version](https://github.com/kraroed/home-assistant-health-manager/pull/25), branch `chore/release-tag-version-guard`, open/draft/unmerged. Head `5fbed3f35984f1d9933947678376b76bdfed2bd4`; push run `52236046150` and pull_request run `52236053241` passed. The comparison is extracted into a unit-tested helper; tests cover exact matches, mismatches, missing values, and leading-`v` mismatch.
 - PR #26 — [Align Health Overview report verification detail entity ID](https://github.com/kraroed/home-assistant-health-manager/pull/26), branch `fix/report-verification-detail-entity-id`, open/draft/unmerged. Head `fcc762136c9dc6d04ffb716b354c0793bea0f561`; push run `52233441492` and pull_request run `52233455493` passed.
 - PR #27 — [Clarify bulk classification service description](https://github.com/kraroed/home-assistant-health-manager/pull/27), branch `docs/multi-entity-service-description`, open/draft/unmerged. Head `490ba87c42b90481ea81453a0ac2df904f05faa4`; push run `52233785696` and pull_request run `52233791252` passed.
 
 ### Card
 - PR #22 — [Make availability history events expandable](https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/22), branch `fix/expand-availability-history-events`, open/unmerged/not draft. Head `2af810171f964fb17142ac00c942e34f779cb138`; push run `52235462372` and pull_request run `52235467765` passed. The PR now uses `became_unavailable`, handles malformed event records, falls back to paginated Health Overview events when the dedicated sensor is absent/empty, preserves expansion by event identity across redraws, and explains the dedicated sensor as an alternate source in the empty state. Live phone behavior is not yet tested.
-- PR #23 — [Add card project status and development documentation](https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23), branch `docs/project-handbook-links`, open/unmerged/not draft. Head before this status-file refresh: `cf806cb2e0df9566ca08124d79bafc839db02969`; push run `52235685099` and pull_request run `52235689616` were in progress. This status-file update creates a new PR #23 head; recheck live CI for the exact current head.
+- PR #23 — [Add card project status and development documentation](https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23), branch `docs/project-handbook-links`, open/unmerged/not draft. Head `cf806cb2e0df9566ca08124d79bafc839db02969`; push run `52235685099` and pull_request run `52235689616` both passed.
 
 If both handbook PRs are approved, merge integration PR #24 before card PR #23 because PR #23 links to files introduced by PR #24 on integration `main`. This dependency does not authorize either merge.
 
@@ -59,11 +59,11 @@ If both handbook PRs are approved, merge integration PR #24 before card PR #23 b
 - Removed unrelated ArcGIS wording accidentally carried into the Home Assistant project scope.
 - Card README explains the History source preference/fallback consistently in its six-view summary and detailed notes.
 - PR #22 History UI helper now describes the dedicated history sensor as an alternate source when no Health Overview events are available; a matching empty-state test was added.
-- HA OS checklist's future release gate is no longer hard-coded to beta.16; it now requires exact manifest/tag equality and refers to the current card report-verification release rather than obsolete card PR #1.
+- HA OS checklist's future release gate is no longer hard-coded to beta.16; it now requires exact manifest/tag equality and refers to the current card report-verification release rather than obsolete card PR #1. PR #25 now tests the release guard helper in ordinary PR CI.
 - Task checklist now distinguishes completed code/docs/test work from pending exact-head CI and live HA OS/card validation.
 
 ## Remaining work and gates
-1. Reconcile the new PR #24 and PR #23 CI runs after the status-only updates; never infer a pass from an earlier head.
+1. Reconcile the new PR #24 CI runs after this status-only update; PR #23 and PR #22 exact-head CI now pass. Never infer a pass from an earlier head.
 2. Continue cross-repository schema and UI consistency review, including real event examples and the card's live History interaction after a separately approved release.
 3. Complete a fresh beta.18 HA OS regression pass with a current backup, platform versions, startup-log review, report verification, privacy review, classification/investigation workflows, and ordinary restart checks.
 4. Correct the manifest version in a future release candidate only after explicit approval; keep published beta.18 immutable.
