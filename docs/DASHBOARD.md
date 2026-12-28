@@ -128,6 +128,32 @@ cards:
         name: Classifications needing review
       - entity: sensor.diagnostic_coverage
         name: Diagnostic coverage
+  - type: markdown
+    title: Diagnostic report verification
+    content: |
+      {% set verification_entity = 'sensor.diagnostic_report_verification' %}
+      {% set verification_status = states(verification_entity) %}
+      {% set verification_exists = state_attr(verification_entity, 'exists') %}
+      {% set verification_readable = state_attr(verification_entity, 'readable') %}
+      **Status:** {{ verification_status | replace('_', ' ') | title }}
+
+      {% if verification_status in ['unknown', 'unavailable'] %}
+      **Warning:** The report-verification sensor is unavailable. Confirm its entity ID in the entity registry; preservation cannot currently be confirmed.
+      {% elif verification_status == 'verified' and verification_exists and verification_readable %}
+      The referenced report exists and passed the archive/content verification checks.
+      {% else %}
+      **Warning:** Report preservation is not verified. Do not assume the full diagnostic details are available.
+      {% endif %}
+
+      **Report path:** {{ state_attr(verification_entity, 'path') or 'Not available' }}
+      **File size:** {{ state_attr(verification_entity, 'size_bytes') if state_attr(verification_entity, 'size_bytes') is not none else 'Not available' }} bytes
+      **Last modified (UTC):** {{ state_attr(verification_entity, 'modified_at') or 'Not available' }}
+      {% if state_attr(verification_entity, 'error') %}
+      **Verification detail:** {{ state_attr(verification_entity, 'error') }}
+      {% endif %}
+      **Verified archive members:** {{ (state_attr(verification_entity, 'verified_members') or []) | join(', ') or 'None' }}
+      **Missing archive members:** {{ (state_attr(verification_entity, 'missing_members') or []) | join(', ') or 'None' }}
+
   - type: entities
     title: Current diagnostics
     show_header_toggle: false
@@ -283,6 +309,9 @@ cards:
 - A low or partial coverage result means some sources were unavailable. It must not be interpreted as proof of a healthy system.
 
 The diagnostic sensors are read-only. The focused-prompt select is an explicit user-triggered action that only writes a local Markdown prompt and fires an event; it does not invoke repair, update, restart, or configuration changes.
+
+The **Diagnostic report verification** card reads the dedicated `sensor.diagnostic_report_verification` entity. On a phone, inspect its status, report path, size, UTC modification time, and any verification error directly in the dashboard. Only a `verified` state with both `exists: true` and `readable: true` confirms that the referenced ZIP and its required contents passed verification. Missing, invalid-path, corrupt, incomplete, or unreadable states are warnings; a stored path by itself is not proof that details were preserved. If the sensor is unknown or unavailable, confirm the actual entity ID in the Home Assistant entity registry.
+
 
 The **Health Overview** sensor is a consolidated, read-only summary. Its state mirrors the overall health status (`healthy` or `attention`), and its attributes contain the current issue counts, raw and actionable unknown/unavailable counts, integration status, platform update states, classification review queue, diagnostic coverage, compatibility, trends, and report metadata. Use the individual sensors for history graphs and focused inspection; the overview sensor is intended for one-place dashboards and automations.
 
