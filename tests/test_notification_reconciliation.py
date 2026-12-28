@@ -101,6 +101,7 @@ def _load_methods(monkeypatch):
     monkeypatch.setitem(sys.modules, entity_module.__name__, entity_module)
 
     namespace = {
+        "__package__": "notification_reconciliation_test",
         "DOMAIN": "home_assistant_health_manager",
         "deepcopy": deepcopy,
         "hashlib": hashlib,
