@@ -688,3 +688,92 @@ def test_store_save_failure_retains_pending_marker_when_cleanup_is_incomplete(tm
     assert (tmp_path / f"{base}.txt").exists()
     assert (tmp_path / f".{base}.pending").exists()
     assert not (tmp_path / f".{base}.complete").exists()
+
+
+class _FailingFocusedPromptStore:
+    async def async_save(self, _schedule):
+        raise OSError("simulated focused-prompt Store save failure")
+
+
+def test_focused_prompt_store_save_failure_is_recovered_on_startup(tmp_path):
+    prompt = "focused_repair_mqtt_20261115T120000000000Z.md"
+    prompt_path = tmp_path / prompt
+    prompt_path.write_text("uncommitted prompt", encoding="utf-8")
+    (tmp_path / f".{prompt}.pending").touch()
+
+    async def run():
+        try:
+            await _FailingFocusedPromptStore().async_save({
+                "investigation_history": [{"plan_id": "integration_mqtt", "prompt_path": str(prompt_path)}]
+            })
+        except OSError as err:
+            assert "focused-prompt Store save failure" in str(err)
+        else:
+            raise AssertionError("expected focused-prompt Store save failure")
+
+    asyncio.run(run())
+    REPORT._reconcile_focused_prompt_transactions_sync(tmp_path, set())
+
+    assert not prompt_path.exists()
+    assert not (tmp_path / f".{prompt}.pending").exists()
+
+
+def test_focused_prompt_write_failure_leaves_recoverable_marker(tmp_path, monkeypatch):
+    original_write_text = Path.write_text
+
+    def fail_focused_prompt(path, data, *args, **kwargs):
+        if path.name.startswith("focused_repair_"):
+            raise OSError("simulated focused prompt write failure")
+        return original_write_text(path, data, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", fail_focused_prompt)
+
+    try:
+        REPORT._write_focused_prompt_sync(
+            tmp_path, "mqtt", "20261115T120000000000Z", "prompt", 90, set()
+        )
+    except OSError as err:
+        assert "focused prompt write failure" in str(err)
+    else:
+        raise AssertionError("expected focused prompt write failure")
+
+    markers = list(tmp_path.glob(".focused_repair_*.md.pending"))
+    assert len(markers) == 1
+    assert not list(tmp_path.glob("focused_repair_*.md"))
+
+    monkeypatch.setattr(Path, "write_text", original_write_text)
+    REPORT._reconcile_focused_prompt_transactions_sync(tmp_path, set())
+    assert not markers[0].exists()
+
+
+def test_focused_prompt_commit_marker_failure_is_recovered_without_losing_committed_file(tmp_path, monkeypatch):
+    prompt = "focused_repair_mqtt_20261115T120000000000Z.md"
+    prompt_path = tmp_path / prompt
+    prompt_path.write_text("durably recorded prompt", encoding="utf-8")
+    marker = tmp_path / f".{prompt}.pending"
+    marker.touch()
+    original_unlink = Path.unlink
+
+    def fail_marker(path, *args, **kwargs):
+        if path.name == marker.name:
+            raise OSError("simulated marker cleanup failure")
+        return original_unlink(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", fail_marker)
+
+    async def run():
+        try:
+            await REPORT.async_commit_focused_prompt(_fake_hass(tmp_path), str(prompt_path))
+        except OSError as err:
+            assert "marker cleanup failure" in str(err)
+        else:
+            raise AssertionError("expected marker cleanup failure")
+
+    asyncio.run(run())
+    assert prompt_path.exists()
+    assert marker.exists()
+
+    monkeypatch.setattr(Path, "unlink", original_unlink)
+    REPORT._reconcile_focused_prompt_transactions_sync(tmp_path, {prompt})
+    assert prompt_path.read_text(encoding="utf-8") == "durably recorded prompt"
+    assert not marker.exists()

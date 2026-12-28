@@ -1,6 +1,8 @@
-# Controlled Home Assistant OS installation test
+# Home Assistant OS installation and regression checklist
 
 This checklist validates Home Assistant Health Manager on a running Home Assistant OS installation. Automated CI checks are not a substitute for a live runtime test.
+
+> **Current release baseline (2026-12-27):** The latest published integration release and the user's last reported installed version are `0.1.0-beta.18`, tag commit `ed2d3f928cd795ff337ff548910085b809487631`. The beta.15 installation record later in this document is historical evidence from 2026-11-26, not the current test candidate. A fresh beta.18 regression pass has not been recorded here. Note: the beta.18 tag's `manifest.json` currently declares beta.16; this release metadata inconsistency is tracked for correction in the next separately approved release. Do not rewrite the published tag.
 
 > **Runtime status:** The integration has passed the repository's Python syntax/unit tests, Home Assistant hassfest validation, and HACS validation in GitHub Actions. These checks do not establish that the integration has been tested on a live Home Assistant OS instance. Record the tested commit and actual HA OS results before declaring runtime validation complete.
 
@@ -9,7 +11,7 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 - Normal installation, configuration, diagnostics, report inspection, prompt generation, dashboard setup, and ordinary restart checks can be performed on a backed-up Home Assistant installation.
 - Do not perform destructive tests, forced process termination, filesystem fault injection, manual transaction-marker manipulation, or simulated power loss on a production instance.
 - Perform fault injection and forced retention-expiry tests only in a disposable HA OS test instance or isolated test environment.
-- This integration is read-only. It creates local reports and tracking records; it does not apply repairs, update Home Assistant, restart services, or modify device configuration.
+- Diagnostics and recommendations are read-only with respect to Home Assistant configuration, entities, integrations, and devices. Explicit user actions may write the integration's own local reports, persisted observation/history, classification/investigation metadata, and focused prompt files. The integration does not apply repairs, update Home Assistant, restart services, delete entities, or control devices.
 - Review every report before sharing. Redaction is best-effort and is not a guarantee that all secrets or identifying information have been removed.
 
 ## Repository and CI evidence
@@ -26,10 +28,25 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 - Report implementation: https://github.com/kraroed/home-assistant-health-manager/blob/main/custom_components/home_assistant_health_manager/report.py
 - Dashboard: https://github.com/kraroed/home-assistant-health-manager/blob/main/docs/DASHBOARD.md
 - Report transaction tests: https://github.com/kraroed/home-assistant-health-manager/blob/main/tests/test_report_transactions.py
-- Latest main-branch CI run: https://github.com/kraroed/home-assistant-health-manager/actions/runs/45895890388
-- Current beta.15 commit: `77d3b332f2dff1de881c2788cd07864bf08086b7`. Recheck the run and exact commit before release; a passing earlier commit does not validate later changes.
+- Latest verified main-branch CI for the current baseline: push run `47755712309` passed on main/tag commit `ed2d3f928cd795ff337ff548910085b809487631` (https://github.com/kraroed/home-assistant-health-manager/actions/runs/47755712309). Run `52230239879` was a push on the `docs/project-handbook` branch at the same base commit, not a main-branch run.
+- Historical beta.15 test commit: `77d3b332f2dff1de881c2788cd07864bf08086b7`. The linked historical push run validates that exact commit only. This is retained as evidence for the beta.15 installation record below; it does not validate beta.18 or any later revision.
 
-Record the exact commit tested. The current beta.15 tag resolves to `77d3b332f2dff1de881c2788cd07864bf08086b7`; the linked push run validates that exact commit. Recheck the Actions page if testing a later revision; do not assume the linked run validates a different commit.
+For every new test, record the exact commit and installed version. Recheck the Actions page and confirm that the workflow run validates that exact commit; do not infer validation from a passing earlier run.
+
+## Current beta.18 regression pass — pending
+
+**Candidate:** Integration `0.1.0-beta.18`, tag commit `ed2d3f928cd795ff337ff548910085b809487631`. The user last reported this version installed. The beta.18 tag's manifest still declares beta.16; this metadata issue is tracked separately and does not change the recorded tag target. Do not treat the historical beta.15 checkmarks below as beta.18 test evidence.
+
+- [ ] Confirm Marketplace displays integration `0.1.0-beta.18` as installed.
+- [ ] Create and verify a current Home Assistant backup before regression testing.
+- [ ] Record current Core, Supervisor, and OS versions and the test date.
+- [ ] Review startup logs for new integration import/setup errors.
+- [ ] Repeat the report, entity inventory, report-verification, privacy, classification, investigation, and ordinary-restart checks in sections 3–12 and 14.
+- [ ] Confirm the actual report-verification entity remains `sensor.diagnostic_report_verification`.
+- [ ] Record the exact results in section 16; leave any untested item unchecked.
+- [ ] Separately confirm the installed companion card remains `0.1.0-beta.27` and its six views still render. The proposed expandable-history change in card PR #22 is not released or live-tested.
+
+**Status:** No fresh beta.18 regression pass has been recorded yet. CI results and the user's prior installed-version report do not substitute for this pass.
 
 ## 1. Pre-install backup and prerequisites
 
@@ -46,9 +63,9 @@ Record the exact commit tested. The current beta.15 tag resolves to `77d3b332f2d
 
 Stop if backup creation fails or you cannot restore the system.
 
-## 2. Install from the Home Assistant Marketplace and restart
+## Historical test record: beta.15 Marketplace installation and restart
 
-> **Release gate:** The existing `0.1.0-beta.15` pre-release is the controlled HA OS test candidate. Its tag points to the recorded commit below. This checklist is for testing that already-published beta; do not create or publish a release as part of the test. Confirm the exact Marketplace version and tagged commit before installing. Do not substitute an untagged main-branch build or a different beta tag for this controlled test.
+> **Historical record — 2026-11-26:** The following steps and checked results document the beta.15 installation test. They are not current beta.18 validation evidence. For a new beta.18 regression pass, record the actual installed version and exact tested commit in a separate dated entry; do not overwrite these historical results.
 
 **Test type:** Safe on production with the backup above.
 
@@ -83,7 +100,7 @@ Repository URL:
 
 This records only the installation/restart and the specific startup regression check. It does not mark backup, full log review, diagnostics, report artifacts, classifications, notifications, dashboard behavior, retention, or recovery testing complete.
 
-**Expected:** The existing beta.15 pre-release installs through the current Marketplace UI and imports without startup errors. Record the actual result; this checklist does not claim that the test has already passed. Confirm the release tag and exact commit on GitHub before installation; do not substitute the default-branch update or an older beta tag.
+**Historical outcome:** The user-reported beta.15 Marketplace installation and ordinary restart completed successfully, and the matching empty-text-helper startup errors were no longer observed. The pre-release toggle itself was not separately recorded, and the broader startup-log review remains incomplete. This is historical beta.15 evidence only; it does not validate beta.18 or later code. For any future installation, confirm the release tag and exact commit on GitHub before proceeding; do not substitute the default-branch update or an older beta tag.
 
 If the pre-release version does not appear immediately after publishing, refresh the repository information or allow time for Marketplace's release metadata to update. Do not install the default-branch commit as a substitute for verifying the tagged beta.
 
@@ -132,7 +149,7 @@ data:
 
 The other diagnostic entry point is `home_assistant_health_manager.run_diagnostics`. The service definitions are in `services.yaml`.
 
-Search Developer Tools → States for entities belonging to the integration. The current code defines 31 sensors, 7 select entities, 2 text entities, and 2 button entities. Verify the actual entities created by Home Assistant rather than assuming IDs. Entity IDs may be prefixed differently by Home Assistant; verify actual IDs rather than assuming dashboard examples are exact.
+Search Developer Tools → States for entities belonging to the integration. The current source declares 50 literal named sensor tuples (including Health Status and Health Overview) plus 10 generated repair-plan page sensors (60 fixed sensor entities total, or 59 supporting sensors if Health Overview is counted separately), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 60 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
 
 Sensor names to look for include:
 
@@ -147,16 +164,38 @@ Sensor names to look for include:
 - Compatibility Status; Diagnostic Change Events; Diagnostic Coverage
 - Diagnostic Trend; Generated Reports; Diagnostic Report Verification
 
-Select entities:
+Select entities (11 total):
 
 - Generate Focused Repair Prompt
 - Investigation to Update
 - Investigation Status
+- Unavailable Group to Investigate
+- Unavailable Investigation to Update
+- Unavailable Investigation Status
+- Unknown Entity to Classify
+- Entity Classification to Review
+- Entity Classification Value
+- Classification Review Interval
+- Confirm Entity Classification Review
 
-- [ ] Expected sensor entities are created.
-- [ ] All seven select entities are created.
-- [ ] Both classification text entities are created.
-- [ ] Both classification action buttons are created.
+Text entities (4 total):
+
+- Entity Classification Reason
+- Entity IDs to Classify (comma-separated)
+- Unavailable Entity to Investigate
+- Unavailable Investigation Note
+
+Button entities (4 total):
+
+- Apply Entity Classification
+- Remove Entity Classification
+- Start Unavailable Investigation
+- Start Manual Unavailable Investigation
+
+- [ ] All 60 fixed sensor entities are created (50 literal named sensors plus 10 generated repair-plan page sensors), plus dynamic detail-page sensors where applicable.
+- [ ] All 11 select entities are created.
+- [ ] All four text entities are created (two classification helpers and two unavailable-investigation helpers).
+- [ ] All four action buttons are created (apply/remove classification and start grouped/manual unavailable investigations).
 - [ ] `sensor.health_overview` is created and mirrors the current overall health state.
 - [ ] Numeric sensors expose sensible numeric values.
 - [ ] Text sensors expose understandable states.
@@ -183,12 +222,12 @@ For a generated report, inspect:
 - `health_report_*_ai_repair_prompt.md`
 - `health_report_*.zip`
 
-The ZIP is expected to contain `health_report.json`, `summary.txt`, `ai_repair_prompt.md`, and a sanitized Core log when one was collected. The new `sensor.report_verification` performs this verification in Home Assistant without requiring Terminal or manual ZIP extraction.
+The ZIP is expected to contain `health_report.json`, `summary.txt`, `ai_repair_prompt.md`, and a sanitized Core log when one was collected. The new `sensor.diagnostic_report_verification` performs this verification in Home Assistant without requiring Terminal or manual ZIP extraction.
 
 - [ ] JSON exists and parses.
 - [ ] TXT summary is readable.
 - [ ] AI prompt Markdown exists and is readable.
-- [ ] `sensor.report_verification` state is `verified`.
+- [ ] `sensor.diagnostic_report_verification` state is `verified`.
 - [ ] Its attributes show `exists: true`, `readable: true`, a non-zero `size_bytes`, a `modified_at` timestamp, and all required members verified.
 - [ ] The report path is under `/config/health_manager/reports`.
 - [ ] The sensor reports a clear error and non-verified state if a report is missing, corrupt, unreadable, or incomplete (exercise these fault cases in unit tests or a disposable instance, not by damaging the production report).
@@ -211,10 +250,12 @@ This beta splits detailed diagnostic collections into dynamically registered det
 - [ ] Confirm detail-page entities appear for collections with records.
 - [ ] Confirm page numbers are contiguous for each collection and record counts match the source detail data.
 - [ ] Confirm the card's six views still show the complete merged collections.
-- [ ] If an overflow notice appears, confirm `details_preserved_in_report` is true only when `sensor.report_verification` is `verified`.
+- [ ] If an overflow notice appears, confirm `details_preserved_in_report` is true only when `sensor.diagnostic_report_verification` is `verified`.
 - [ ] If a report exists but is unreadable, corrupt, or incomplete, the card clearly says preservation is unconfirmed rather than claiming the report is missing.
 - [ ] The card Overview displays report status, existence, readability/completeness, size, last-modified time, and path.
 - [ ] Confirm Recorder history stores the attributes after the next assessment and a normal restart.
+
+**Availability-history window:** The local store retains up to 1,000 events. The dedicated `sensor.unavailable_entity_history_events` sensor and Health Overview fallback expose only the 100 most recent events; the sensor state reports the total retained count and can exceed the number of rows in its `events` attribute. In the beta.18 baseline, `retained_limit: 100` describes the exposed event-list window, not the local storage cap. Integration PR #28 adds explicit `event_list_limit` and `storage_retention_limit` metadata while preserving the old attribute as an alias; do not expect those new attributes until that change is separately approved, merged, and released.
 
 **Expected:** No Health Manager Recorder size warnings; complete detail collections remain available through page sensors and the card. Record any overflow case separately rather than treating a report pointer as equivalent to visible pagination.
 
@@ -459,10 +500,10 @@ INSTALLATION
 [ ] Options flow successful
 
 DIAGNOSTICS
-[ ] Expected sensors created
-[ ] Seven select entities created
-[ ] Two text entities created
-[ ] Two button entities created
+[ ] 60 fixed sensor entities and applicable dynamic detail-page sensors created
+[ ] Eleven select entities created
+[ ] Four text entities created
+[ ] Four button entities created
 [ ] Health Overview sensor verified
 [ ] First report generated
 [ ] JSON inspected
@@ -509,13 +550,13 @@ Next action:
 
 ## Beta testing release gate
 
-The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The card's report verification display is tracked in https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/1.
+The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The companion card's report-verification display is included in published card beta.27. The integration Health Overview detail-entity reference correction is tracked separately in integration PR #26; its push and pull_request CI runs passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`.
 
-Before preparing a future `0.1.0-beta.16` pre-release, verify:
+Before preparing any future beta pre-release, verify:
 
-1. The manifest version is exactly `0.1.0-beta.16` and the Git tag uses the same value.
+1. The manifest version and Git tag name are exactly identical. Use the exact no-prefix tag format expected by the release-version CI guard; do not add a leading `v`.
 2. The GitHub release is explicitly marked **pre-release**.
-3. The release notes identify this as a feature beta and state that live HA OS validation is outstanding.
+3. The release notes identify the exact beta version, summarize user-visible changes and fixes, and state which live HA OS validation remains outstanding.
 4. The latest GitHub Actions run passes Python syntax and unit tests, hassfest, and HACS validation on the exact tagged commit.
 5. The HACS brand icon, README, license, manifest, and `hacs.json` are present.
 6. The repository contains this installation checklist; create a full HA OS backup before installing the beta.
