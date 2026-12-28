@@ -26,6 +26,9 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Add card Marketplace installation instructions and clarify supporting entity/page data and History fallback in the card README.
 - [x] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27 head `490ba87c42b90481ea81453a0ac2df904f05faa4`; push run `52233785696` and pull_request run `52233791252` passed; merge approval remains separate).
 - [x] Extract the release tag/manifest comparison into `scripts/check_release_version.py` and add unit tests for exact match, mismatches, missing tag/version, and leading-`v` mismatch (PR #25 head `5fbed3f35984f1d9933947678376b76bdfed2bd4`; push run `52236046150` and pull_request run `52236053241` passed).
+- [x] Recount the sensor platform from the current source: 50 fixed sensor tuples plus 10 generated repair-plan page sensors = 60 fixed sensor entities; additional paginated detail-page sensors are dynamic. The HA OS checklist now states this source-derived count.
+- [ ] Verify the native dashboard sample entity IDs against the actual HA entity registry before renaming them. Current source friendly names do not derive several legacy-prefixed IDs used by `docs/DASHBOARD.md` (selected investigation, repair investigations, classification selects, classification text helpers, and classification buttons). Keep the examples unchanged until the user's live registry is checked.
+- [ ] Reconcile integration issue #7 after the next beta.18 live report-verification pass. Current main includes physical ZIP verification and the phone-friendly verification sensor, but the issue remains open; do not close it until its acceptance criteria are confirmed in the live installation.
 
 ## Integration health and diagnostics
 - [x] Local-only, read-only diagnostics and privacy boundary documented.
