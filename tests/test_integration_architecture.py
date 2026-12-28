@@ -1148,13 +1148,14 @@ def test_persistent_notifications_reconcile_after_restart_and_save_after_create(
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
         ]
         create = next(node for node in calls if node.func.attr == "async_create")
-        save = next(
+        saves = [
             node for node in calls
             if node.func.attr == "async_save"
             and isinstance(node.func.value, ast.Attribute)
             and node.func.value.attr == store_name
-        )
-        assert create.lineno < save.lineno
+            and node.lineno > create.lineno
+        ]
+        assert saves, f"{method_name} must persist delivery state after notification creation"
         method_text = ast.get_source_segment(coordinator, method)
         assert flag in method_text
         assert "self." + flag + " = False" in method_text
