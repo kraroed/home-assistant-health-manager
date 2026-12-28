@@ -51,3 +51,8 @@ Entity IDs in examples are defaults, not proof of the IDs assigned in an existin
 
 
 The Recorder-size guard can replace an oversized detail sensor's normal attributes with an explicit overflow marker and preservation metadata. Consumers must distinguish that marker from an empty collection: an overflowed detail sensor does not mean that no groups or attention records exist. The optional dashboard checks the overflow marker and directs the user to report verification rather than displaying a false empty state. Dynamic detail-page sensors expose paginated records for consumers that implement page aggregation.
+
+
+## Persistent-notification restart recovery
+
+Home Assistant persistent notifications are held in an in-memory collection and are not restored from the Health Manager's local Store after a restart. The coordinator therefore marks both notification paths for one startup reconciliation. When a due classification-review or unavailable-investigation notification exists, it is recreated even if its persisted fingerprint matches the previous delivery. Notification creation occurs before the delivery fingerprint and timestamp are saved. If notification creation or Store persistence fails, reconciliation remains pending and the next refresh retries using the same stable notification ID, updating rather than duplicating the notification. Disabled or no-longer-due notifications are dismissed and their delivery metadata is cleared. This provides retryable at-least-once delivery; it does not guarantee delivery if Home Assistant itself remains unavailable.
