@@ -192,3 +192,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Updated the dashboard example to use the confirmed entity ID.
 - [ ] Verify remaining legacy-prefixed dashboard IDs individually; do not infer entity-registry IDs from source names.
 - [ ] Re-run exact-head push and pull_request CI after these documentation updates.
+
+
+## Investigation selector registry confirmation — 2026-12-28
+- [x] User confirmed **Investigation to Update** is `select.investigation_to_update` in the live Home Assistant entity registry.
+- [x] Updated `docs/DASHBOARD.md` to use the confirmed ID instead of the legacy-prefixed example.
+- [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
+- [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
