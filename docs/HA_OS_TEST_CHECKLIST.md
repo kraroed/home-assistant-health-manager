@@ -149,7 +149,7 @@ data:
 
 The other diagnostic entry point is `home_assistant_health_manager.run_diagnostics`. The service definitions are in `services.yaml`.
 
-Search Developer Tools → States for entities belonging to the integration. The current source declares 50 literal named sensor tuples (including Health Status and Health Overview) plus 10 generated repair-plan page sensors (60 fixed sensor entities total), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 60 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
+Search Developer Tools → States for entities belonging to the integration. The current source declares 50 literal named sensor tuples (including Health Status and Health Overview) plus 10 generated repair-plan page sensors (60 fixed sensor entities total, or 59 supporting sensors if Health Overview is counted separately), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 60 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
 
 Sensor names to look for include:
 
