@@ -202,7 +202,7 @@ cards:
         name: Entity IDs to classify (comma-separated)
       - entity: text.entity_classification_reason
         name: Explanation for classification
-      - entity: button.home_assistant_health_manager_apply_entity_classification
+      - entity: button.apply_entity_classification
         name: Apply selected classification
       - entity: button.home_assistant_health_manager_remove_entity_classification
         name: Remove selected classification
