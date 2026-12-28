@@ -28,7 +28,7 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 - Report implementation: https://github.com/kraroed/home-assistant-health-manager/blob/main/custom_components/home_assistant_health_manager/report.py
 - Dashboard: https://github.com/kraroed/home-assistant-health-manager/blob/main/docs/DASHBOARD.md
 - Report transaction tests: https://github.com/kraroed/home-assistant-health-manager/blob/main/tests/test_report_transactions.py
-- Latest main-branch CI run: https://github.com/kraroed/home-assistant-health-manager/actions/runs/45895890388
+- Latest verified main-branch CI for the current baseline: push run `52230239879` passed on main/tag commit `ed2d3f928cd795ff337ff548910085b809487631` (https://github.com/kraroed/home-assistant-health-manager/actions/runs/52230239879).
 - Historical beta.15 test commit: `77d3b332f2dff1de881c2788cd07864bf08086b7`. The linked historical push run validates that exact commit only. This is retained as evidence for the beta.15 installation record below; it does not validate beta.18 or any later revision.
 
 For every new test, record the exact commit and installed version. Recheck the Actions page and confirm that the workflow run validates that exact commit; do not infer validation from a passing earlier run.
