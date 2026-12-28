@@ -152,6 +152,7 @@ def test_history_sensor_distinguishes_exposed_list_limit_from_storage_retention(
     assert len(attributes["events"]) == 100
     assert "most recent 100 events" in attributes["note"]
     assert "retains up to 1000 events" in attributes["note"]
+    assert "availability transitions and user-investigation status changes" in attributes["note"]
     assert "legacy alias" in attributes["note"]
 
 
