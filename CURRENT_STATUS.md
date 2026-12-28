@@ -42,7 +42,7 @@
 - Classification counts at that snapshot: expected 12, actionable 1, seasonal 10, setup_in_progress 2. Preserve classifications; do not reinterpret without user approval.
 
 ## Documentation PRs opened 2026-12-28
-- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; docs branch head `46708a9ffa4e30af0245f8ad8c61747cf021a8d9`. Pull-request workflow run `52230378969` completed successfully.
+- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; docs branch head `48dccb7c835cd2c124635a7f35b25f9f49b739c0`. Latest push workflow run `52230902434` completed successfully on this exact head.
 - Card handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; docs branch head `3f02297471d47ee33cf77501d9762a5e485cb159`. Pull-request workflow run `52230361913` completed successfully.
 
 ## Current next action
