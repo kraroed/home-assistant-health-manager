@@ -2,7 +2,7 @@
 
 This is an optional Lovelace dashboard built entirely from Home Assistant's native Markdown, Entities, and History Graph cards. It does not require a frontend resource, JavaScript module, external service, or additional HACS repository.
 
-Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs. Some examples retain the `home_assistant_health_manager_` prefix from earlier entity-registry naming; Home Assistant can preserve existing entity IDs across upgrades even when the current friendly name no longer derives that same ID. The live registry-confirmed Selected Investigation entity is `sensor.selected_investigation`. Do not rename registry entries just to match this example—replace the YAML references with the IDs actually shown in your entity picker.
+Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs.
 
 ```yaml
 type: vertical-stack
@@ -31,39 +31,22 @@ cards:
       **Diagnostic coverage:** {{ states('sensor.diagnostic_coverage') }}%
       **Compatibility:** {{ states('sensor.compatibility_status') | replace('_', ' ') | title }}
 
-      {% set unavailable_details_state = states('sensor.unavailable_details') %}
-      {% set unavailable_details_overflow = state_attr('sensor.unavailable_details', 'recorder_attribute_overflow') %}
-      {% set groups = state_attr('sensor.unavailable_details', 'unavailable_investigation_groups') or [] %}
+      {% set groups = state_attr('sensor.health_overview', 'unavailable_investigation_groups') or [] %}
       **Unavailable entity groups needing review**
-      {% if unavailable_details_state in ['unknown', 'unavailable'] %}
-      - The Unavailable Details sensor is not available. Verify its entity ID in the Home Assistant entity registry before concluding there are no groups.
-      {% elif unavailable_details_overflow %}
-      - Group details exceed the Recorder attribute budget. Check report-verification status and the diagnostic report before concluding there are no groups.
-      {% else %}
       {% for group in groups[:8] %}
       - **{{ group.title }}** ({{ group.confidence }}) — {{ group.entity_ids | join(', ') }}
         - Evidence: {{ group.evidence | join('; ') }}
       {% else %}
       - No unavailable entity groups currently meet the grouping criteria
       {% endfor %}
-      {% endif %}
 
-      {% set integration_details_state = states('sensor.integration_details') %}
-      {% set integration_details_overflow = state_attr('sensor.integration_details', 'recorder_attribute_overflow') %}
-      {% set integration_inventory = state_attr('sensor.integration_details', 'integration_inventory') or {} %}
-      {% set attention = integration_inventory.get('attention_domains', []) %}
+      {% set attention = state_attr('sensor.health_status', 'integration_attention_domains') or [] %}
       **Integration attention areas**
-      {% if integration_details_state in ['unknown', 'unavailable'] %}
-      - The Integration Details sensor is not available. Verify its entity ID in the Home Assistant entity registry before concluding there are no attention areas.
-      {% elif integration_details_overflow %}
-      - Integration detail records exceed the Recorder attribute budget. Check report-verification status and the diagnostic report before concluding there are no attention areas.
-      {% else %}
       {% for item in attention[:5] %}
       - **{{ item.domain }}** ({{ item.severity | upper }}) — {{ item.unavailable_entity_count }} unavailable, {{ item.actionable_unknown_entity_count }} actionable unknown
       {% else %}
       - No integration attention areas were reported
       {% endfor %}
-      {% endif %}
 
       _Raw unknown counts include stateless buttons. Actionable unknown counts exclude buttons. Coverage describes collected diagnostic sources; it is not a health score._
   - type: entities
@@ -128,32 +111,6 @@ cards:
         name: Classifications needing review
       - entity: sensor.diagnostic_coverage
         name: Diagnostic coverage
-  - type: markdown
-    title: Diagnostic report verification
-    content: |
-      {% set verification_entity = 'sensor.diagnostic_report_verification' %}
-      {% set verification_status = states(verification_entity) %}
-      {% set verification_exists = state_attr(verification_entity, 'exists') %}
-      {% set verification_readable = state_attr(verification_entity, 'readable') %}
-      **Status:** {{ verification_status | replace('_', ' ') | title }}
-
-      {% if verification_status in ['unknown', 'unavailable'] %}
-      **Warning:** The report-verification sensor is unavailable. Confirm its entity ID in the entity registry; preservation cannot currently be confirmed.
-      {% elif verification_status == 'verified' and verification_exists and verification_readable %}
-      The referenced report exists and passed the archive/content verification checks.
-      {% else %}
-      **Warning:** Report preservation is not verified. Do not assume the full diagnostic details are available.
-      {% endif %}
-
-      **Report path:** {{ state_attr(verification_entity, 'path') or 'Not available' }}
-      **File size:** {{ state_attr(verification_entity, 'size_bytes') if state_attr(verification_entity, 'size_bytes') is not none else 'Not available' }} bytes
-      **Last modified (UTC):** {{ state_attr(verification_entity, 'modified_at') or 'Not available' }}
-      {% if state_attr(verification_entity, 'error') %}
-      **Verification detail:** {{ state_attr(verification_entity, 'error') }}
-      {% endif %}
-      **Verified archive members:** {{ (state_attr(verification_entity, 'verified_members') or []) | join(', ') or 'None' }}
-      **Missing archive members:** {{ (state_attr(verification_entity, 'missing_members') or []) | join(', ') or 'None' }}
-
   - type: entities
     title: Current diagnostics
     show_header_toggle: false
@@ -180,33 +137,33 @@ cards:
         name: Prioritized repair plan items
       - entity: sensor.repair_investigations
         name: Focused repair investigations
-      - entity: sensor.selected_investigation
+      - entity: sensor.home_assistant_health_manager_selected_investigation
         name: Selected investigation details
-      - entity: select.generate_focused_repair_prompt
+      - entity: select.home_assistant_health_manager_generate_focused_repair_prompt
         name: Generate focused AI investigation prompt
-      - entity: select.investigation_to_update
+      - entity: select.home_assistant_health_manager_investigation_to_update
         name: Investigation to update
-      - entity: select.investigation_status
+      - entity: select.home_assistant_health_manager_investigation_status
         name: Investigation status
       - entity: sensor.classification_reviews_due
         name: Entity classifications needing review
-      - entity: select.unknown_entity_to_classify
+      - entity: select.home_assistant_health_manager_unknown_entity_to_classify
         name: Choose an unknown entity to classify
-      - entity: select.entity_classification_to_review
+      - entity: select.home_assistant_health_manager_entity_classification_to_review
         name: Entity classification to review
-      - entity: select.confirm_entity_classification_review
+      - entity: select.home_assistant_health_manager_confirm_entity_classification_review
         name: Confirm selected classification review
-      - entity: select.entity_classification_value
+      - entity: select.home_assistant_health_manager_entity_classification_value
         name: Classification value to apply
-      - entity: text.entity_id_to_classify
+      - entity: text.home_assistant_health_manager_entity_classification_target
         name: Entity IDs to classify (comma-separated)
-      - entity: text.entity_classification_reason
+      - entity: text.home_assistant_health_manager_entity_classification_reason
         name: Explanation for classification
-      - entity: button.apply_entity_classification
+      - entity: button.home_assistant_health_manager_apply_entity_classification
         name: Apply selected classification
-      - entity: button.remove_entity_classification
+      - entity: button.home_assistant_health_manager_remove_entity_classification
         name: Remove selected classification
-      - entity: select.classification_review_interval
+      - entity: select.home_assistant_health_manager_classification_review_interval
         name: Classification review interval
       - entity: sensor.diagnostic_coverage
         name: Diagnostic coverage
@@ -217,8 +174,8 @@ cards:
   - type: markdown
     title: Selected investigation details
     content: |
-      {% set selected = state_attr('sensor.selected_investigation', 'selected') %}
-      {% set finding = state_attr('sensor.selected_investigation', 'finding') %}
+      {% set selected = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selected') %}
+      {% set finding = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'finding') %}
       {% if selected %}
       ## {{ selected.title }}
 
@@ -254,15 +211,28 @@ cards:
       The investigation is in history, but its finding is not in the latest repair plan. The history and prompt file remain available.
       {% endif %}
       {% else %}
-      {% if state_attr('sensor.selected_investigation', 'selection_stale') %}
+      {% if state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selection_stale') %}
       The previously selected investigation is no longer in the retained history. Choose a current investigation in the **Investigation to Update** dropdown.
       {% else %}
       Choose an investigation in the **Investigation to Update** dropdown to see its details here.
       {% endif %}
       {% endif %}
-  # Focused repair-prompt investigations are displayed in the custom
-  # Home Assistant Health Manager Lovelace card's Repair History view.
-  # No separate Markdown card is required.
+  - type: markdown
+    title: Repair investigation history
+    content: |
+      {% set investigations = state_attr('sensor.home_assistant_health_manager_repair_investigations', 'investigations') or [] %}
+      {% if investigations %}
+      {% for item in investigations %}
+      **{{ item.title }}** ({{ item.severity | upper }}) — `{{ item.status }}`
+
+      - Last prompt: {{ as_timestamp(item.last_generated_at) | timestamp_custom('%Y-%m-%d %H:%M', true) if item.last_generated_at else 'Unknown' }}
+      - Prompt generations: {{ item.generation_count }}
+      - File: `{{ item.prompt_path }}`
+
+      {% endfor %}
+      {% else %}
+      No focused investigations have been generated yet.
+      {% endif %}
   - type: history-graph
     title: Issue counts
     hours_to_show: 168
@@ -296,9 +266,6 @@ cards:
 - A low or partial coverage result means some sources were unavailable. It must not be interpreted as proof of a healthy system.
 
 The diagnostic sensors are read-only. The focused-prompt select is an explicit user-triggered action that only writes a local Markdown prompt and fires an event; it does not invoke repair, update, restart, or configuration changes.
-
-The **Diagnostic report verification** card reads the dedicated `sensor.diagnostic_report_verification` entity. On a phone, inspect its status, report path, size, UTC modification time, and any verification error directly in the dashboard. Only a `verified` state with both `exists: true` and `readable: true` confirms that the referenced ZIP and its required contents passed verification. Missing, invalid-path, corrupt, incomplete, or unreadable states are warnings; a stored path by itself is not proof that details were preserved. If the sensor is unknown or unavailable, confirm the actual entity ID in the Home Assistant entity registry.
-
 
 The **Health Overview** sensor is a consolidated, read-only summary. Its state mirrors the overall health status (`healthy` or `attention`), and its attributes contain the current issue counts, raw and actionable unknown/unavailable counts, integration status, platform update states, classification review queue, diagnostic coverage, compatibility, trends, and report metadata. Use the individual sensors for history graphs and focused inspection; the overview sensor is intended for one-place dashboards and automations.
 
@@ -376,7 +343,7 @@ The Health Manager stores classifications separately from diagnostic history. Ra
 
 Use the **Entity Classification to Review** selector to inspect a saved record. Its attributes show the entity ID, classification, reason, source integration, observed availability, and why review was triggered. Select **Confirm selected classification review** only after checking the record; this updates its review timestamp and clears the current review flag without changing the classification or reason. For bulk confirmation, call `home_assistant_health_manager.review_entity_classifications` with `entity_ids` containing the exact entity IDs you reviewed.
 
-To classify an unknown entity from the dashboard, choose it in **Unknown Entity to Classify**; the dropdown is populated from entities currently in the `unknown` state and excludes stateless button entities. Choose the value in **Classification Value**, enter a meaningful explanation in **Entity Classification Reason**, then press **Apply Entity Classification**. To classify related entities together, enter their exact entity IDs separated by commas in **Entity IDs to Classify**; the same selected classification and reason are applied to the entire set in one saved operation. The reason is required. The saved classifications and summary counts refresh immediately after the save. To remove only the saved classification, select the entity and press **Remove Entity Classification**. This removes only the saved metadata; it does not delete or alter the Home Assistant entity. The equivalent explicit services remain available: `home_assistant_health_manager.set_entity_classification` and `home_assistant_health_manager.remove_entity_classification`. A classification is never changed automatically.
+To classify an unknown entity from the dashboard, choose it in **Unknown Entity to Classify**; the dropdown is populated from entities currently in the `unknown` state and excludes stateless button entities. Choose the value in **Classification Value**, enter a meaningful explanation in **Entity Classification Reason**, then press **Apply Entity Classification**. To change an existing classification, select it in **Entity Classification to Review**, adjust the value or reason, and press **Apply Entity Classification**; a one-entity selection uses the explicit single-entity update path. To classify new entities together, enter their exact entity IDs separated by commas in **Entity IDs to Classify**; the same selected classification and reason are applied to the entire set in one saved operation. Bulk classification remains create-only and rejects any target that already has a saved classification, protecting existing records from accidental overwrite. The reason is required. The saved classifications and summary counts refresh immediately after the save. To remove only the saved classification, select the entity and press **Remove Entity Classification**. This removes only the saved metadata; it does not delete or alter the Home Assistant entity. The equivalent explicit services remain available: `home_assistant_health_manager.set_entity_classification` and `home_assistant_health_manager.remove_entity_classification`. A classification is never changed automatically.
 
 Scheduled review cadence is configured with the **Classification Review Interval** selector (`30`, `60`, `90`, or `manual`); the equivalent service is `home_assistant_health_manager.set_classification_review_interval`. Manual disables calendar-based reviews but event-triggered reviews remain active. Optional persistent notifications are disabled by default; enable **Entity classification review notifications** in the integration options to receive one notification when the set of due entities changes. The notification is updated rather than repeated for an unchanged set and is dismissed when no reviews remain due.
 
@@ -398,7 +365,7 @@ Use **Unavailable Investigation to Update** to inspect saved records, then **Una
 
 ## Unavailable entity investigations
 
-Automatic unavailable-entity groups appear only after the configured persistence threshold. Select a group in **Unavailable Group to Investigate**, then press **Start Unavailable Investigation**. For an outage that needs attention before the threshold, enter one currently unavailable entity ID in **Unavailable Entity to Investigate** and press **Start Manual Unavailable Investigation**. The equivalent service supports multiple entity IDs:
+Automatic unavailable-entity groups appear only after the configured persistence threshold. Select a group in **Persistent Unavailable Group to Investigate**, then press **Start Selected Group Investigation**. For an outage that needs attention before the threshold, enter one currently unavailable entity ID in **Entity ID for Immediate Manual Investigation** and press **Start Immediate Manual Investigation**. The equivalent service supports multiple entity IDs:
 
 ```yaml
 action: home_assistant_health_manager.start_unavailable_investigation

@@ -443,6 +443,7 @@ class EntityClassificationReviewSelect(CoordinatorEntity, SelectEntity):
         entity_id = self._option_to_entity_id.get(option)
         if entity_id is None:
             raise ValueError("That classification is no longer available.")
+        self.coordinator.selected_entity_classification_ids = [entity_id]
         self.coordinator.selected_entity_classification_id = entity_id
         record = self.coordinator.entity_classifications.get("entities", {}).get(entity_id, {})
         self.coordinator.selected_entity_classification = record.get("classification", "actionable")
