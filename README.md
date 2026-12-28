@@ -29,7 +29,7 @@ On Home Assistant versions that provide Marketplace, open **Settings → Marketp
 
 ### Beta releases
 
-The latest published integration release is `0.1.0-beta.18` (2026-12-27). It is a pre-release; enable the repository's **Pre-release** option in HACS/Marketplace to receive it. Back up Home Assistant before installing or updating a beta, restart after installation, and review the startup logs. The user's last reported installed version is beta.18. This is not a stable-release compatibility claim; consult the HA OS checklist for the exact live-validation evidence and remaining checks.
+The latest published integration release is `0.1.0-beta.18` (published 2026-12-07; current status checked 2026-12-27). It is a pre-release; enable the repository's **Pre-release** option in HACS/Marketplace to receive it. Back up Home Assistant before installing or updating a beta, restart after installation, and review the startup logs. The user's last reported installed version is beta.18. This is not a stable-release compatibility claim; consult the HA OS checklist for the exact live-validation evidence and remaining checks.
 
 ## Development installation
 
