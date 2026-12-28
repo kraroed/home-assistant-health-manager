@@ -86,6 +86,8 @@ def _load_platform_modules(monkeypatch):
     button = types.ModuleType("homeassistant.components.button")
     button.ButtonEntity = FakeButtonEntity
     helpers = types.ModuleType("homeassistant.helpers")
+    entity_registry = types.ModuleType("homeassistant.helpers.entity_registry")
+    helpers.entity_registry = entity_registry
     update_coordinator = types.ModuleType("homeassistant.helpers.update_coordinator")
     update_coordinator.CoordinatorEntity = FakeCoordinatorEntity
     for name, module in (
@@ -94,6 +96,7 @@ def _load_platform_modules(monkeypatch):
         ("homeassistant.components.text", text),
         ("homeassistant.components.button", button),
         ("homeassistant.helpers", helpers),
+        ("homeassistant.helpers.entity_registry", entity_registry),
         ("homeassistant.helpers.update_coordinator", update_coordinator),
     ):
         monkeypatch.setitem(sys.modules, name, module)
