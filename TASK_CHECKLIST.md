@@ -57,7 +57,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Six-view card installed and user-tested at beta.27.
 - [x] Previous card scrolling regression fixed and user-confirmed.
 - [x] Beta.27 validation workflow passed for release commit `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- [x] PR #22 latest-head validation: push run `52237098203` and pull_request run `52237104177` passed on `c32999298107d8df1142eba781d603128480bc0f`.
+- [x] PR #22 latest-head validation: push run `52238335364` and pull_request run `52238340066` passed on `5a45a014a91a5be085307b3ae0d4ecb77efda9ac`.
 - [x] Review PR #22 event field handling against the integration's current `became_unavailable`, `recovered`, `availability_changed_to_unknown`, `entity_missing`, `entity_returned`, and `source_changed` actions; the PR uses the current event schema. Live representative-event validation remains open.
 - [ ] Obtain explicit user approval before merging PR #22.
 - [ ] After merge, decide separately whether to publish next beta.
