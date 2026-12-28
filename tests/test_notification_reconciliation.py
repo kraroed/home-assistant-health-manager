@@ -139,6 +139,7 @@ def _coordinator(monkeypatch, *, classification_options=None,
     coordinator = coordinator_type()
     coordinator.hass = object()
     coordinator.entry = types.SimpleNamespace(options={
+        "classification_review_notifications": True,
         **(classification_options or {}),
         **(availability_options or {}),
     })
@@ -252,7 +253,9 @@ def test_availability_store_failure_retries_with_stable_notification_id(monkeypa
         asyncio.run(coordinator.async_notify_unavailable_investigations([_group()]))
     assert len(notifications.created) == 1
     assert coordinator._availability_notification_reconcile_pending is True
-    assert "last_notification_fingerprint" not in coordinator.availability_data
+    # Failed persistence leaves the in-memory copy unchanged; the update
+    # was prepared on a deep copy and is published only after Store succeeds.
+    assert coordinator.availability_data["last_notification_fingerprint"] == "previous"
 
     asyncio.run(coordinator.async_notify_unavailable_investigations([_group()]))
     assert len(notifications.created) == 2
