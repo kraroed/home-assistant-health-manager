@@ -31,7 +31,7 @@ cards:
       **Diagnostic coverage:** {{ states('sensor.diagnostic_coverage') }}%
       **Compatibility:** {{ states('sensor.compatibility_status') | replace('_', ' ') | title }}
 
-      {% set groups = state_attr('sensor.health_overview', 'unavailable_investigation_groups') or [] %}
+      {% set groups = state_attr('sensor.unavailable_details', 'unavailable_investigation_groups') or [] %}
       **Unavailable entity groups needing review**
       {% for group in groups[:8] %}
       - **{{ group.title }}** ({{ group.confidence }}) — {{ group.entity_ids | join(', ') }}
@@ -40,7 +40,7 @@ cards:
       - No unavailable entity groups currently meet the grouping criteria
       {% endfor %}
 
-      {% set attention = state_attr('sensor.health_status', 'integration_attention_domains') or [] %}
+      {% set attention = state_attr('sensor.integration_details', 'integration_attention_domains') or [] %}
       **Integration attention areas**
       {% for item in attention[:5] %}
       - **{{ item.domain }}** ({{ item.severity | upper }}) — {{ item.unavailable_entity_count }} unavailable, {{ item.actionable_unknown_entity_count }} actionable unknown
@@ -217,22 +217,9 @@ cards:
       Choose an investigation in the **Investigation to Update** dropdown to see its details here.
       {% endif %}
       {% endif %}
-  - type: markdown
-    title: Repair investigation history
-    content: |
-      {% set investigations = state_attr('sensor.home_assistant_health_manager_repair_investigations', 'investigations') or [] %}
-      {% if investigations %}
-      {% for item in investigations %}
-      **{{ item.title }}** ({{ item.severity | upper }}) — `{{ item.status }}`
-
-      - Last prompt: {{ as_timestamp(item.last_generated_at) | timestamp_custom('%Y-%m-%d %H:%M', true) if item.last_generated_at else 'Unknown' }}
-      - Prompt generations: {{ item.generation_count }}
-      - File: `{{ item.prompt_path }}`
-
-      {% endfor %}
-      {% else %}
-      No focused investigations have been generated yet.
-      {% endif %}
+  # Focused repair-prompt investigations are displayed in the custom
+  # Home Assistant Health Manager Lovelace card's Repair History view.
+  # No separate Markdown card is required.
   - type: history-graph
     title: Issue counts
     hours_to_show: 168
