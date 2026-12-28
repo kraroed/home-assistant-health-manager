@@ -185,12 +185,12 @@ For a generated report, inspect:
 - `health_report_*_ai_repair_prompt.md`
 - `health_report_*.zip`
 
-The ZIP is expected to contain `health_report.json`, `summary.txt`, `ai_repair_prompt.md`, and a sanitized Core log when one was collected. The new `sensor.report_verification` performs this verification in Home Assistant without requiring Terminal or manual ZIP extraction.
+The ZIP is expected to contain `health_report.json`, `summary.txt`, `ai_repair_prompt.md`, and a sanitized Core log when one was collected. The new `sensor.diagnostic_report_verification` performs this verification in Home Assistant without requiring Terminal or manual ZIP extraction.
 
 - [ ] JSON exists and parses.
 - [ ] TXT summary is readable.
 - [ ] AI prompt Markdown exists and is readable.
-- [ ] `sensor.report_verification` state is `verified`.
+- [ ] `sensor.diagnostic_report_verification` state is `verified`.
 - [ ] Its attributes show `exists: true`, `readable: true`, a non-zero `size_bytes`, a `modified_at` timestamp, and all required members verified.
 - [ ] The report path is under `/config/health_manager/reports`.
 - [ ] The sensor reports a clear error and non-verified state if a report is missing, corrupt, unreadable, or incomplete (exercise these fault cases in unit tests or a disposable instance, not by damaging the production report).
@@ -213,7 +213,7 @@ This beta splits detailed diagnostic collections into dynamically registered det
 - [ ] Confirm detail-page entities appear for collections with records.
 - [ ] Confirm page numbers are contiguous for each collection and record counts match the source detail data.
 - [ ] Confirm the card's six views still show the complete merged collections.
-- [ ] If an overflow notice appears, confirm `details_preserved_in_report` is true only when `sensor.report_verification` is `verified`.
+- [ ] If an overflow notice appears, confirm `details_preserved_in_report` is true only when `sensor.diagnostic_report_verification` is `verified`.
 - [ ] If a report exists but is unreadable, corrupt, or incomplete, the card clearly says preservation is unconfirmed rather than claiming the report is missing.
 - [ ] The card Overview displays report status, existence, readability/completeness, size, last-modified time, and path.
 - [ ] Confirm Recorder history stores the attributes after the next assessment and a normal restart.
