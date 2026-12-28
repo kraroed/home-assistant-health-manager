@@ -28,7 +28,7 @@ The integration owns collection, analysis, persistence, report generation, event
 - Copy-ready AI repair/validation prompts generated locally, with no automatic sending and no execution without user approval.
 
 ## Card scope
-- Six current views: Overview, Unavailable, Unknown, Integrations, Investigations, History.
+- Seven current views: Overview, Unavailable, Unknown, Integrations, Investigations, History, and Repair History. History is the availability-event timeline; Repair History is the focused repair-prompt investigation record view.
 - Display consolidated health information and report-verification state.
 - User-selected classification and review workflows; no automatic classification.
 - Investigation tracking and retained availability history.
