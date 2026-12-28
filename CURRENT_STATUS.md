@@ -297,3 +297,9 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Exact release-commit validation run `52338073808` passed (JavaScript syntax, card Node tests, HACS metadata, and HACS plugin validation).
 - User confirmed the installed card version is `0.1.0-beta.28`, the Repair History tab is present, both live records are visible (`integration_idaho_falls_snow` and `integration_home_assistant_health_manager`), and their displayed statuses are correct (`prompt_generated` and `in_progress`). This is targeted live dashboard validation for Repair History; it does not validate all error/empty states or the separate expandable availability History behavior.
 - The integration sensor's live attributes had separately been confirmed: two records, status counts one `prompt_generated` and one `in_progress`, both prompt files verified/existing/readable, and retention limit 50.
+
+
+## Documentation-branch exact-head CI and synchronization — 2026-12-28
+- Updated handbook branch `docs/project-handbook` head: `96ed6af627c93278bd43c4303577de2fe759e41c`.
+- Exact-head push workflow run `52346121088` completed successfully. All three jobs passed: Python syntax/unit tests, Home Assistant hassfest, and HACS validation. No new pull_request-event run was returned for this exact head; the earlier PR-event pass applies to its earlier commit only.
+- Live GitHub reports integration PR #24 open and not draft. Compared with current `main` at `c4fd6b441e313e03c36b9519fb0952804c61ef52`, the branch is one commit behind and diverged; PR metadata reports `mergeable_state: dirty`. Reconcile the merged PR #30 dashboard documentation change with this branch and recheck mergeability before any merge request. Do not merge without explicit approval.
