@@ -138,3 +138,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Verify Health Overview report-verification detail reference correction is isolated in integration PR #26, with regression test; retain dependency #26 before #24.
 - [ ] Verify legacy dashboard entity IDs against the user's live HA entity registry; source inspection cannot establish preserved registry IDs.
 - [ ] Re-run exact-head push and pull_request CI after this documentation update.
+
+
+## Report verification phone-dashboard acceptance — 2026-12-28
+- [x] Trace report verification through verifier, coordinator refresh, dedicated sensor, Recorder overflow fallback, and focused tests.
+- [x] Confirm no preservation claim is made from a stored path alone; report verification must be successful.
+- [x] Add a phone-friendly dashboard status card showing verification state, path, size, UTC modification time, error, and archive-member checks; only verified + exists + readable is presented as confirmed.
+- [ ] Validate the new dashboard template on live Home Assistant OS/mobile UI, including missing/unreadable report states and Recorder-overflow warning.
+- [ ] Re-run exact-head push and pull_request CI after the dashboard documentation update.
+- [ ] Keep issue #7 open until live acceptance criteria are confirmed.
