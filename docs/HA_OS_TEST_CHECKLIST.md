@@ -192,7 +192,7 @@ Button entities (4 total):
 - Start Unavailable Investigation
 - Start Manual Unavailable Investigation
 
-- [ ] All 60 statically declared sensor entities are created, plus dynamic detail-page sensors where applicable.
+- [ ] All 60 fixed sensor entities are created (50 literal named sensors plus 10 generated repair-plan page sensors), plus dynamic detail-page sensors where applicable.
 - [ ] All 11 select entities are created.
 - [ ] All four text entities are created (two classification helpers and two unavailable-investigation helpers).
 - [ ] All four action buttons are created (apply/remove classification and start grouped/manual unavailable investigations).
@@ -500,7 +500,7 @@ INSTALLATION
 [ ] Options flow successful
 
 DIAGNOSTICS
-[ ] 60 statically declared sensors and applicable dynamic detail-page sensors created
+[ ] 60 fixed sensor entities and applicable dynamic detail-page sensors created
 [ ] Eleven select entities created
 [ ] Four text entities created
 [ ] Four button entities created
