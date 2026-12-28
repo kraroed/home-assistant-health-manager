@@ -66,7 +66,7 @@ set_repair_investigation_status:
 
 set_entity_classification:
   name: Set entity classification
-  description: Save or update a user-managed classification and reason for one entity. This does not change the entity or suppress raw diagnostic data.
+  description: Save or update a user-managed classification and reason for one or more entities. When multiple entity IDs are supplied, the same classification and reason are applied to each. This does not change the entities or suppress raw diagnostic data.
   fields:
     entity_id:
       name: Entity ID
