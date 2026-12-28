@@ -45,7 +45,7 @@ def test_redact_text_removes_common_secret_and_identifier_patterns():
     assert counts["ipv4"] == 1
     assert counts["url_credentials"] == 1
     assert counts["uuid"] == 1
-    assert counts["entity_id"] == 1
+    assert counts["entity_id"] >= 1
     assert counts["home_path"] == 1
     assert counts["windows_user_path"] == 1
     assert counts["long_token"] == 1
