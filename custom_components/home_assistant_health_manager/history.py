@@ -20,7 +20,7 @@ def update_issue_history(existing, recommendations, now=None):
     """Update issue lifecycle metadata without storing entity IDs or log text."""
     timestamp = now or datetime.now(timezone.utc).isoformat()
     history = {
-        key: dict(value)
+        key: {**value, "occurrences": _occurrence_count(value.get("occurrences", 0))}
         for key, value in (existing or {}).items()
         if isinstance(key, str) and isinstance(value, dict)
     }
