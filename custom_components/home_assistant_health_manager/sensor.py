@@ -2,6 +2,7 @@ from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from .availability_storage import MAX_EVENTS as AVAILABILITY_STORAGE_EVENT_LIMIT
 from .investigation_history import build_selected_investigation
 from .recorder_sizing import (
     RecordTooLargeError,
@@ -417,8 +418,15 @@ class HealthManagerSensor(CoordinatorEntity, SensorEntity):
         if self.key == "availability_observation_event_count":
             return {
                 "events": data.get("availability_observation_events", []),
+                "event_list_limit": 100,
+                "storage_retention_limit": AVAILABILITY_STORAGE_EVENT_LIMIT,
                 "retained_limit": 100,
-                "note": "Recent availability transitions and user investigation status changes. A missing entity is not automatically treated as recovered.",
+                "note": (
+                    "The events attribute exposes the most recent 100 events; local storage "
+                    f"retains up to {AVAILABILITY_STORAGE_EVENT_LIMIT} events. "
+                    "A missing entity is not automatically treated as recovered. "
+                    "retained_limit is a legacy alias for event_list_limit."
+                ),
             }
         if self.key == "selected_unavailable_investigation":
             selected_id = self.coordinator.selected_unavailable_investigation_id
