@@ -115,6 +115,8 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 
 
 ## Follow-up gates — 2026-12-28
-- [ ] Diagnose PR #24 pull_request HACS-only failure on merge commit `6b68f14097a4ad00f0e3134de9eefef7ecdc63dc` (run `52317977291`). Push run `52317972893` passed. The HACS job reports `hacsjson` invalid although `hacs.json` is identical across branch, main, and merge commit and the same action image passed the prior PR run. Do not alter `hacs.json` or bypass HACS validation without identifying the cause.
-- [ ] Add manual unavailable-investigation text/button boundary tests: entity becomes available after text entry but before press; coordinator revalidates and refuses the stale selection; Store-save failure leaves durable in-memory state unchanged and does not publish a success event/record.
+- [x] Recheck PR #24 after the HACS-only pull_request failure on prior head `09a85cca8640f159d5f6633ca8728cc6f64b5328`: the next exact-head push run `52318551497` and pull_request run `52318557424` both passed, including HACS. The cause of the transient prior failure remains unknown; no manifest change or validation bypass was made.
+- [x] Add manual unavailable-investigation text/button boundary tests for current-state rejection, recovery between text entry and button press, Store-save failure with no partial in-memory publication, and successful record/event commit. Added in `tests/test_manual_unavailable_controls.py` (commits `03f58b64cbc9880d7199455a291fe3b54088b91c`, `9245be85e1a0fda9cf6ab40a10cdd4c36b4ba40d`). Exact-head CI remains pending.
 - [ ] Re-run exact-head push and pull_request CI after any handbook/test updates; keep live HA validation as a separate gate.
+
+- [ ] Run the new manual unavailable-investigation boundary tests on exact-head push and pull_request CI. The test harness compiles the production coordinator methods from AST and stubs Home Assistant platform classes; passing tests will validate those method boundaries but not full HA runtime integration.
