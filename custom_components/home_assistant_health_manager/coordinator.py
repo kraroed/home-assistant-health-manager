@@ -87,6 +87,9 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
         self._schedule_unsub = None
         self._report_lock = asyncio.Lock()
         self._state_lock = asyncio.Lock()
+        # Persistent notifications are runtime-only in Home Assistant.
+        self._classification_notification_reconcile_pending = True
+        self._availability_notification_reconcile_pending = True
         self.hass.data[f"{DOMAIN}_retention_days"] = entry.options.get("retention_days", 90)
 
     async def async_setup_schedule(self):
@@ -284,6 +287,7 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
     async def async_notify_classification_reviews(self):
         """Create one persistent notification per changed due-review set, when enabled."""
         from homeassistant.components import persistent_notification
+        notification_id = f"{DOMAIN}_classification_review_due"
         if not self.entry.options.get("classification_review_notifications", False):
             async with self._state_lock:
                 if self.entity_classifications.get("last_review_notification_fingerprint") is not None:
@@ -291,13 +295,11 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     updated["last_review_notification_fingerprint"] = None
                     await self.classification_store.async_save(updated)
                     self.entity_classifications = updated
-            persistent_notification.async_dismiss(
-                self.hass, f"{DOMAIN}_classification_review_due"
-            )
+                persistent_notification.async_dismiss(self.hass, notification_id)
+                self._classification_notification_reconcile_pending = False
             return
         from .entity_classifications import get_review_due_entities
         due = get_review_due_entities(self.entity_classifications)
-        notification_id = f"{DOMAIN}_classification_review_due"
         fingerprint = "|".join(due)
         async with self._state_lock:
             previous = self.entity_classifications.get("last_review_notification_fingerprint")
@@ -307,22 +309,24 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     updated["last_review_notification_fingerprint"] = None
                     await self.classification_store.async_save(updated)
                     self.entity_classifications = updated
-                    persistent_notification.async_dismiss(self.hass, notification_id)
+                persistent_notification.async_dismiss(self.hass, notification_id)
+                self._classification_notification_reconcile_pending = False
                 return
-            if fingerprint == previous:
+            if fingerprint == previous and not self._classification_notification_reconcile_pending:
                 return
+            names = "\n".join(f"- {entity_id}" for entity_id in due[:20])
+            remainder = f"\n- Plus {len(due) - 20} more" if len(due) > 20 else ""
+            persistent_notification.async_create(
+                self.hass,
+                f"{len(due)} saved entity classification(s) need review:\n\n{names}{remainder}\n\nOpen the Health Manager dashboard to inspect each classification and its reason.",
+                title="Home Assistant Health Manager: classification review",
+                notification_id=notification_id,
+            )
             updated = deepcopy(self.entity_classifications)
             updated["last_review_notification_fingerprint"] = fingerprint
             await self.classification_store.async_save(updated)
             self.entity_classifications = updated
-        names = "\n".join(f"- {entity_id}" for entity_id in due[:20])
-        remainder = f"\n- Plus {len(due) - 20} more" if len(due) > 20 else ""
-        persistent_notification.async_create(
-            self.hass,
-            f"{len(due)} saved entity classification(s) need review:\n\n{names}{remainder}\n\nOpen the Health Manager dashboard to inspect each classification and its reason.",
-            title="Home Assistant Health Manager: classification review",
-            notification_id=notification_id,
-        )
+            self._classification_notification_reconcile_pending = False
     def async_shutdown(self):
         if self._schedule_unsub:
             self._schedule_unsub()
@@ -670,6 +674,7 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     await self.availability_store.async_save(updated)
                     self.availability_data = updated
                 persistent_notification.async_dismiss(self.hass, notification_id)
+                self._availability_notification_reconcile_pending = False
                 return
 
             investigations = updated.get("investigations", {})
@@ -713,6 +718,7 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     await self.availability_store.async_save(updated)
                     self.availability_data = updated
                 persistent_notification.async_dismiss(self.hass, notification_id)
+                self._availability_notification_reconcile_pending = False
                 return
 
             fingerprint_data = [
@@ -737,30 +743,30 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     reminder_due = now >= datetime.fromisoformat(last_at) + timedelta(days=reminder_days)
                 except (TypeError, ValueError):
                     reminder_due = True
-            if fingerprint == previous and not reminder_due:
+            if fingerprint == previous and not reminder_due and not self._availability_notification_reconcile_pending:
                 return
+            lines = []
+            for group in due_groups[:10]:
+                lines.append(
+                    f"- {group.get('title', 'Unavailable entities')}: "
+                    f"{', '.join(group.get('entity_ids', []))}\n"
+                    f"  Evidence: {'; '.join(group.get('evidence', []))}"
+                )
+            remainder = f"\n- Plus {len(due_groups) - 10} more group(s)" if len(due_groups) > 10 else ""
+            persistent_notification.async_create(
+                self.hass,
+                f"{len(due_groups)} persistent unavailable group(s) need your review. "
+                "These are investigation leads, not confirmed root causes.\n\n"
+                + "\n".join(lines) + remainder
+                + "\n\nOpen the Health Manager dashboard to investigate or defer a group.",
+                title="Home Assistant Health Manager: unavailable entities need review",
+                notification_id=notification_id,
+            )
             updated["last_notification_fingerprint"] = fingerprint
             updated["last_notification_at"] = now.isoformat()
             await self.availability_store.async_save(updated)
             self.availability_data = updated
-
-        lines = []
-        for group in due_groups[:10]:
-            lines.append(
-                f"- {group.get('title', 'Unavailable entities')}: "
-                f"{', '.join(group.get('entity_ids', []))}\n"
-                f"  Evidence: {'; '.join(group.get('evidence', []))}"
-            )
-        remainder = f"\n- Plus {len(due_groups) - 10} more group(s)" if len(due_groups) > 10 else ""
-        persistent_notification.async_create(
-            self.hass,
-            f"{len(due_groups)} persistent unavailable group(s) need your review. "
-            "These are investigation leads, not confirmed root causes.\n\n"
-            + "\n".join(lines) + remainder
-            + "\n\nOpen the Health Manager dashboard to investigate or defer a group.",
-            title="Home Assistant Health Manager: unavailable entities need review",
-            notification_id=notification_id,
-        )
+            self._availability_notification_reconcile_pending = False
 
     async def async_set_investigation_status(self, plan_id, status):
         """Record the user's tracking status; this never changes the system."""
