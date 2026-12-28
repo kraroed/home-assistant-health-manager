@@ -122,3 +122,9 @@ If the related changes are approved, merge integration PR #26 before integration
 - Card History PR #22 remains open/unmerged at `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`; its exact-head push/pull_request runs `52243548129` / `52243557420` passed. Phone interaction remains untested.
 - Re-inspected the integration sensor/select/text/button platform definitions against `docs/DASHBOARD.md`. Current friendly names and unique IDs support the current source-derived entities, but Home Assistant may preserve older entity-registry IDs; therefore legacy-prefixed dashboard examples and the default History entity must remain pending live registry confirmation. No entity rename or speculative dashboard ID edit was made.
 - This note is documentation-only. Its commit changes the PR #24 head and requires fresh exact-head push and pull_request CI before PR #24 can be considered validation-complete again.
+
+
+## Validation result for the latest handbook reconciliation — 2026-12-28
+- Integration PR #24 reconciliation head `ecf846da61988f8a9eee49f343afe58c27d8a907`: push run `52322522547` and pull_request run `52322532005` both completed successfully. HACS validation, Python syntax/unit tests, and Home Assistant validation passed.
+- Card PR #23 reconciliation head `d33daa4d0e00cb2d1e36095fb578b8cee1bb6bf9`: push run `52322530755` and pull_request run `52322540208` both completed successfully. JavaScript validation, Node tests, HACS metadata JSON, and HACS plugin validation passed.
+- Both PRs remain open, unmerged, not draft, and mergeable. These are documentation-only commits; no Home Assistant runtime or user data was changed.
