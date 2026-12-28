@@ -120,3 +120,5 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Re-run exact-head push and pull_request CI after any handbook/test updates; keep live HA validation as a separate gate.
 
 - [ ] Run the new manual unavailable-investigation boundary tests on exact-head push and pull_request CI. The test harness compiles the production coordinator methods from AST and stubs Home Assistant platform classes; passing tests will validate those method boundaries but not full HA runtime integration.
+
+- [ ] Confirm latest manual unavailable-control tests pass after correcting the entity-registry stub and listener-update expectations. Prior attempts failed only in the new test harness: first at fixture import (missing stub), then on three expected listener-count assertions; production code was not changed. Record exact-head push and pull_request results after the final handbook update.
