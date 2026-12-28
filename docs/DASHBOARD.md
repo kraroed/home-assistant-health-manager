@@ -1,3 +1,5 @@
+> **Entity ID note:** The YAML below uses default entity IDs derived from the current entity names in the integration source. Home Assistant can retain an older or manually changed entity-registry ID after upgrades or renames. Verify each ID in the live entity registry or entity picker before using it; do not rename existing entities merely to match this example.
+
 # Home Assistant Health Manager dashboard
 
 This is an optional Lovelace dashboard built entirely from Home Assistant's native Markdown, Entities, and History Graph cards. It does not require a frontend resource, JavaScript module, external service, or additional HACS repository.
@@ -137,33 +139,33 @@ cards:
         name: Prioritized repair plan items
       - entity: sensor.repair_investigations
         name: Focused repair investigations
-      - entity: sensor.home_assistant_health_manager_selected_investigation
+      - entity: sensor.selected_investigation
         name: Selected investigation details
-      - entity: select.home_assistant_health_manager_generate_focused_repair_prompt
+      - entity: select.generate_focused_repair_prompt
         name: Generate focused AI investigation prompt
-      - entity: select.home_assistant_health_manager_investigation_to_update
+      - entity: select.investigation_to_update
         name: Investigation to update
-      - entity: select.home_assistant_health_manager_investigation_status
+      - entity: select.investigation_status
         name: Investigation status
       - entity: sensor.classification_reviews_due
         name: Entity classifications needing review
-      - entity: select.home_assistant_health_manager_unknown_entity_to_classify
+      - entity: select.unknown_entity_to_classify
         name: Choose an unknown entity to classify
-      - entity: select.home_assistant_health_manager_entity_classification_to_review
+      - entity: select.entity_classification_to_review
         name: Entity classification to review
-      - entity: select.home_assistant_health_manager_confirm_entity_classification_review
+      - entity: select.confirm_entity_classification_review
         name: Confirm selected classification review
-      - entity: select.home_assistant_health_manager_entity_classification_value
+      - entity: select.entity_classification_value
         name: Classification value to apply
-      - entity: text.home_assistant_health_manager_entity_classification_target
+      - entity: text.entity_classification_target
         name: Entity IDs to classify (comma-separated)
-      - entity: text.home_assistant_health_manager_entity_classification_reason
+      - entity: text.entity_classification_reason
         name: Explanation for classification
-      - entity: button.home_assistant_health_manager_apply_entity_classification
+      - entity: button.apply_entity_classification
         name: Apply selected classification
-      - entity: button.home_assistant_health_manager_remove_entity_classification
+      - entity: button.remove_entity_classification
         name: Remove selected classification
-      - entity: select.home_assistant_health_manager_classification_review_interval
+      - entity: select.classification_review_interval
         name: Classification review interval
       - entity: sensor.diagnostic_coverage
         name: Diagnostic coverage
@@ -174,8 +176,8 @@ cards:
   - type: markdown
     title: Selected investigation details
     content: |
-      {% set selected = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selected') %}
-      {% set finding = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'finding') %}
+      {% set selected = state_attr('sensor.selected_investigation', 'selected') %}
+      {% set finding = state_attr('sensor.selected_investigation', 'finding') %}
       {% if selected %}
       ## {{ selected.title }}
 
@@ -211,7 +213,7 @@ cards:
       The investigation is in history, but its finding is not in the latest repair plan. The history and prompt file remain available.
       {% endif %}
       {% else %}
-      {% if state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selection_stale') %}
+      {% if state_attr('sensor.selected_investigation', 'selection_stale') %}
       The previously selected investigation is no longer in the retained history. Choose a current investigation in the **Investigation to Update** dropdown.
       {% else %}
       Choose an investigation in the **Investigation to Update** dropdown to see its details here.
