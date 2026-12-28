@@ -41,5 +41,9 @@
 - Recorder overflow: `diagnostic_details` was 22,148 bytes against a 12,000-byte budget; overflow keys included platform updates and diagnostic history. Full details were reported preserved in the verified report archive.
 - Classification counts at that snapshot: expected 12, actionable 1, seasonal 10, setup_in_progress 2. Preserve classifications; do not reinterpret without user approval.
 
+## Documentation PRs opened 2026-12-28
+- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; docs branch head `34cdea33b93cb5c966898ff5822116015e589e65`. Its Actions checks were queued/in progress at last check.
+- Card handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; docs branch head `3f02297471d47ee33cf77501d9762a5e485cb159`. Its Actions checks were queued/in progress at last check.
+
 ## Current next action
-Continue PR #22 validation/review and wait for the user's explicit merge approval. After merge approval and merge, prepare a beta release only with separate explicit approval, then ask the user to update through Marketplace and test event expansion on the live History tab. Update this status file with exact merge/release/test evidence.
+Review documentation PRs #24 and #23; do not merge without the user's explicit approval. Continue PR #22 review separately and wait for the user's explicit merge approval. After merge approval and merge, prepare a beta release only with separate explicit approval, then ask the user to update through Marketplace and test event expansion on the live History tab. Update this status file with exact merge/release/test evidence.
