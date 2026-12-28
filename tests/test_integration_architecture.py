@@ -1156,7 +1156,7 @@ def test_report_and_repair_prompt_receive_redacted_serialization_inputs():
         for argument in report_call.args
     ]
     assert report_args == [
-        "self", "safe_snapshot", "safe_analysis", "sanitized_log", None,
+        None, "safe_snapshot", "safe_analysis", "sanitized_log", None,
         "safe_recommendations", "safe_issue_history", "safe_issue_summary",
         "repair_prompt", "safe_compatibility", "safe_change_summary",
     ]
@@ -1165,7 +1165,8 @@ def test_report_and_repair_prompt_receive_redacted_serialization_inputs():
         target.id
         for node in method.body
         if isinstance(node, ast.Assign)
-        for target in node.targets
+        for assigned_target in node.targets
+        for target in ast.walk(assigned_target)
         if isinstance(target, ast.Name)
     }
     assert {
