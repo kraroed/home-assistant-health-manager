@@ -114,3 +114,11 @@ If the related changes are approved, merge integration PR #26 before integration
 - The first CI attempt for `tests/test_manual_unavailable_controls.py` failed during fixture setup because the lightweight Home Assistant stub omitted `homeassistant.helpers.entity_registry`; added that stub in commit `00e92c0796e5026e90a4c1a457d31439a2badd3f`.
 - The next run reached the tests and reported 3 assertion failures (301 passed): the text entity correctly calls `async_update_listeners` when selection changes, so expected listener counts were corrected to distinguish the text selection notification from the later committed action in commit `2249a7d238c141d79ef0143b25ad78d1f6480219`.
 - The latest exact-head push run `52319297677` and pull_request run `52319307206` are in progress/queued at the time of this status update. Do not mark the new tests passing until both exact-head runs complete successfully.
+
+
+## Exact-head reconciliation — 2026-12-28
+- Rechecked integration handbook PR #24 at head `6159719255cfaa6d30585763ece41eae3b3f3d54`: push run `52320112425` and pull_request run `52320125980` both completed successfully. PR remains open, unmerged, and ready.
+- Rechecked card handbook PR #23 at head `991ab942f6089f399f9e4d74d9dcfd2344470add`: push run `52321853656` and pull_request run `52321867315` both completed successfully. PR remains open, unmerged, and ready. This supersedes older PR #23 head/run snapshots above.
+- Card History PR #22 remains open/unmerged at `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`; its exact-head push/pull_request runs `52243548129` / `52243557420` passed. Phone interaction remains untested.
+- Re-inspected the integration sensor/select/text/button platform definitions against `docs/DASHBOARD.md`. Current friendly names and unique IDs support the current source-derived entities, but Home Assistant may preserve older entity-registry IDs; therefore legacy-prefixed dashboard examples and the default History entity must remain pending live registry confirmation. No entity rename or speculative dashboard ID edit was made.
+- This note is documentation-only. Its commit changes the PR #24 head and requires fresh exact-head push and pull_request CI before PR #24 can be considered validation-complete again.
