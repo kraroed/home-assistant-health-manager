@@ -144,3 +144,15 @@ If the related changes are approved, merge integration PR #26 before integration
 - Existing tests cover complete report, missing file/path, outside-directory path rejection, incomplete archive, invalid JSON, corrupt ZIP, directory path, permission error, and verified/unverified Recorder overflow behavior.
 - Found a phone-usability/documentation gap: the native dashboard did not explicitly display or explain the dedicated Diagnostic Report Verification sensor. Updated `docs/DASHBOARD.md` to add a mobile-friendly Markdown status card with path, size, modified time, verification error, verified/missing members, and a clear warning unless the report is verified, exists, and is readable. The confirmed entity ID is `sensor.diagnostic_report_verification`.
 - This is a documentation/UI example improvement only; no runtime code or issue state changed. Issue #7 remains open until live HA OS acceptance is verified. New exact-head CI is required for this dashboard documentation commit.
+
+
+## Exact-head CI and PR reconciliation — 2026-12-28 (latest check)
+
+Live PR metadata and exact-head workflow lookup were rechecked. All four PRs remain open and unmerged; no merge or release approval was given.
+
+- Integration PR #24, branch `docs/project-handbook`, head `d4a840d6ce97be36fd502566d8e757a8933a1005`: push run `52323541821` and pull_request run `52323549938` both completed successfully. PR is ready (not draft), mergeable.
+- Integration PR #26, branch `fix/report-verification-detail-entity-id`, head `fcc762136c9dc6d04ffb716b354c0793bea0f561`: push run `52233441492` and pull_request run `52233455493` both passed. PR remains draft, open, and mergeable. Keep its sequencing dependency ahead of #24; this does not authorize merging.
+- Card PR #22, branch `fix/expand-availability-history-events`, head `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`: push run `52243548129` and pull_request run `52243557420` both passed. PR remains open, ready, and mergeable. Live phone interaction remains untested.
+- Card PR #23, branch `docs/project-handbook-links`, live PR head `14f644132e37e41213efcebdbee406ac4570a2cd`: push run `52322778107` and pull_request run `52322791558` both passed. PR remains open, ready, and mergeable. This live PR metadata supersedes older head references in this status file and stale head/run descriptions in the PR body; recheck before merge.
+
+The exact-head PR #24 workflows include the current handbook/test/dashboard documentation changes. Passing CI is not live Home Assistant validation and does not satisfy the outstanding HA OS/mobile acceptance gates. Preferred merge sequence remains #26 → #24 → #22 → #23, with separate explicit approval required for every merge and a separate approval for any release.
