@@ -400,3 +400,13 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Added tests/test_dashboard_documentation.py to guard the data-source ownership and no-standalone-Repair-History contract.
 - [ ] Verify the new tests and full integration CI on the exact PR head; merge remains subject to the user's approval.
 - [ ] Continue the separate live registry check for sample entity IDs; do not rename entities based on documentation defaults.
+
+
+
+## Live entity-ID evidence reconciliation — 2026-12-28
+- [x] Record the five detail-sensor IDs explicitly observed live on 2026-11-24: sensor.unavailable_details, sensor.unknown_details, sensor.integration_details, sensor.investigation_details, and sensor.diagnostic_details.
+- [x] Record select.investigation_status as explicitly observed live on 2026-11-19.
+- [x] Record sensor.repair_investigations as explicitly observed live on 2026-11-25 and reconfirmed with attributes on 2026-12-28.
+- [x] Record sensor.diagnostic_report_verification as explicitly observed live on 2026-12-05 and reconfirmed on 2026-12-28.
+- [ ] Confirm sensor.unavailable_entity_history_events and remaining focused-investigation/classification control IDs in the live entity registry before treating dashboard examples or card defaults as installation-specific facts.
+- [ ] Correct only the documented sample IDs that are demonstrably wrong; never rename existing user entities merely to match examples.
