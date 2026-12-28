@@ -128,3 +128,11 @@ If the related changes are approved, merge integration PR #26 before integration
 - Integration PR #24 reconciliation head `ecf846da61988f8a9eee49f343afe58c27d8a907`: push run `52322522547` and pull_request run `52322532005` both completed successfully. HACS validation, Python syntax/unit tests, and Home Assistant validation passed.
 - Card PR #23 reconciliation head `d33daa4d0e00cb2d1e36095fb578b8cee1bb6bf9`: push run `52322530755` and pull_request run `52322540208` both completed successfully. JavaScript validation, Node tests, HACS metadata JSON, and HACS plugin validation passed.
 - Both PRs remain open, unmerged, not draft, and mergeable. These are documentation-only commits; no Home Assistant runtime or user data was changed.
+
+
+## Entity inventory and dashboard reference audit — 2026-12-28
+- Recounted the live source definitions on the PR #24 branch: 50 explicit fixed sensor definitions plus 10 generated repair-plan page sensor definitions = 60 fixed sensor entities; 11 selects, 4 text entities, and 4 buttons. This agrees with the handbook inventory and the prior 59-supporting-sensor count when the primary Health Overview sensor is excluded.
+- Compared native dashboard entity references with current friendly-name-derived candidate IDs. The dashboard contains both current-name references and historical `home_assistant_health_manager_`-prefixed references. Those legacy IDs were not changed: Home Assistant entity-registry IDs can persist across upgrades, so the user's live registry is required to decide whether each is valid.
+- Confirmed a known, separately tracked Health Overview detail reference: source on PR #24 still contains `sensor.report_verification`; PR #26 changes it to the user-confirmed `sensor.diagnostic_report_verification` and adds a regression assertion. Preserve the merge dependency #26 before #24.
+- No new entity-count discrepancy or additional confirmed dashboard entity-ID defect was established in this source/documentation audit. Live registry verification remains an acceptance gate.
+- This audit note is documentation-only. It creates a new PR #24 head and therefore requires fresh exact-head push and pull_request CI.
