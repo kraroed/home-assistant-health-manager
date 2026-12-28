@@ -257,3 +257,9 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 ## Live entity-registry confirmation — 2026-12-28
 - User confirmed **Remove Entity Classification** is `button.remove_entity_classification` in the live Home Assistant entity registry.
 - Updated the dashboard example to use this confirmed ID instead of the legacy-prefixed reference. This confirms the entity ID only; live classification-removal behavior remains a separate validation gate.
+
+
+## Exact-head CI confirmation — 2026-12-28
+- Integration PR #24 head `ed74930e4c59bcea277a6d9629909c0b38afa95e` passed push workflow run `52330634991` and pull_request workflow run `52330637990`.
+- All six jobs passed across the two runs: Python syntax/unit tests, Home Assistant hassfest, and HACS validation.
+- This validates that exact head only. Subsequent documentation commits require their own exact-head CI checks.
