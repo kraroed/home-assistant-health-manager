@@ -334,3 +334,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Reconcile card PR #22 and #23 branch divergence before merge; both currently report `mergeable: false`.
 - [ ] After each branch synchronization, recheck exact-head push and pull_request workflows and live mergeability before merging.
 - [ ] Do not publish a new card release or change Home Assistant runtime/configuration as part of this merge sequence without separate approval.
+
+
+## Final approved merge sequence — 2026-12-28
+- [x] Integration PR #26 merged as `a040587caa925b1fbbca39e2d319ddadc040d239`; both exact-head push and pull_request CI passed.
+- [x] Integration handbook PR #24 merged as `46f1fcf2427a5dc02da8b654141938a666739a53`; exact-head push `52350148581` and pull_request `52350152237` passed.
+- [x] Card expandable History PR #22 merged as `0a9a847091f8f166c8a56471170050f07474c2cd`; exact-head push `52350418693` and pull_request `52350428805` passed, including all 63 Node tests and HACS validation.
+- [x] Card documentation PR #23 merged as `2c6a7b38a1a44879ef5179e57b6ad4b4b84fd252`; exact-head push `52350748579` and pull_request `52350756933` passed, including all 31 Node tests and HACS validation.
+- [x] Verify integration post-merge push run `52350337734` passed.
+- [ ] Verify card post-merge push run `52350936105` completes successfully; all eight validation steps had passed and only final cleanup was still in progress at the last poll.
+- [ ] Obtain separate explicit approval before publishing a card release containing expandable availability History.
+- [ ] After an approved release is installed, obtain live phone confirmation of tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws.
+- [x] Confirm no Home Assistant configuration/runtime changes were made during the merge sequence.
