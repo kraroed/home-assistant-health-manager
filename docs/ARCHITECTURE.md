@@ -12,7 +12,7 @@ Supervisor/OS logs, host metrics, recorder internals, and automation traces are 
 The initial pattern-based redactor masks common credential assignments, bearer tokens, email addresses, MAC addresses, IPv4 addresses, URL credentials, entity IDs, home-directory usernames, and long token-like strings. Pattern matching cannot guarantee detection of every identifier or secret. Human review is required before sharing.
 
 ## Remediation safety
-This release is read-only. It does not modify Home Assistant configuration, restart integrations, delete entities, or control devices. Future remediation proposals must include evidence, impact, risk, a rollback plan, and an explicit user approval step before any execution capability is considered.
+Diagnostics and recommendations are read-only with respect to Home Assistant's configuration, entities, integrations, and devices. The integration does write its own local diagnostic reports, persisted observations/history, user-managed classification and investigation metadata, and focused prompt files after explicit user action. It does not modify Home Assistant configuration, restart integrations, delete entities, or control devices. Future remediation proposals must include evidence, impact, risk, a rollback plan, and an explicit user approval step before any execution capability is considered.
 
 ## Scheduling
 A persisted schedule checks for weekly and monthly reports hourly. First-run schedules are set one week and one month after setup rather than creating a large report immediately during installation.
