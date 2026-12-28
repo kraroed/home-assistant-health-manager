@@ -264,3 +264,9 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
 - [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
 - [ ] Validate classification removal live; entity-ID confirmation does not prove action behavior.
+
+
+## Exact-head CI confirmation — 2026-12-28
+- [x] Verify PR #24 head `ed74930e4c59bcea277a6d9629909c0b38afa95e`: push run `52330634991` and pull_request run `52330637990` completed successfully.
+- [x] Inspect all six jobs; Python syntax/unit tests, Home Assistant hassfest, and HACS validation passed in both workflows.
+- [ ] Re-run and inspect exact-head CI after any subsequent documentation updates.
