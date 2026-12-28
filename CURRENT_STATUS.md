@@ -185,3 +185,9 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Updated `docs/DASHBOARD.md` to use `sensor.selected_investigation` in the Current diagnostics entity list and all Selected Investigation detail-card template references. No Home Assistant entity rename or runtime configuration change was made.
 - Other legacy-prefixed dashboard entity IDs remain separate live registry checks; this confirmation closes only the Selected Investigation reference.
 - PR #24 head `aa5c95f3d4941112ac94545406d2bf5030612d74` passed exact-head push run `52326190304` and pull_request run `52326197874`. All six jobs passed: Python syntax/unit tests, HACS validation, and Home Assistant hassfest on both events. The new documentation commit requires fresh exact-head CI.
+
+
+## Focused repair prompt selector entity confirmation — 2026-12-28
+- The user found the live entity ID `select.generate_focused_repair_prompt` in Home Assistant. This matches the integration's **Generate Focused Repair Prompt** selector; its source unique ID is entry-scoped with suffix `_focused_repair_prompt`.
+- Updated `docs/DASHBOARD.md` to use the exact live entity ID in the Current diagnostics entity list. This selector is an explicit user-triggered local Markdown prompt action; it does not perform repairs or change HA configuration.
+- The similarly named legacy-prefixed selector reference is no longer used in the dashboard example. Other legacy-prefixed dashboard IDs remain unverified and must be checked individually.
