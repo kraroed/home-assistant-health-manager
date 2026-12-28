@@ -420,5 +420,5 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Document at-least-once delivery and startup reconciliation behavior in `docs/ARCHITECTURE.md`.
 - [x] Add architecture regression assertions for startup flags and notification-before-Store-save ordering.
 - [ ] Run exact-head integration CI and inspect all jobs.
-- [ ] Add/complete runtime-level coordinator tests for notification creation and Store-save failure paths if current test infrastructure supports them.
+- [x] Add `tests/test_notification_reconciliation.py` using production coordinator methods and controlled notification/Store fakes; cover startup recreation, deduplication, create failures, Store-save failures, stable-ID retries, independent paths, and disabled-notification dismissal.
 - [ ] Validate restart recreation in live HA OS; no runtime restart or configuration changes have been performed as part of this source change.
