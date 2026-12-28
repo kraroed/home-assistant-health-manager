@@ -346,3 +346,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Obtain separate explicit approval before publishing a card release containing expandable availability History.
 - [ ] After an approved release is installed, obtain live phone confirmation of tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws.
 - [x] Confirm no Home Assistant configuration/runtime changes were made during the merge sequence.
+
+
+## Additional integration merge reconciliation — 2026-12-28
+- [x] Reconcile newly merged integration PR #28: head `41f8ad1464d012646a72a32bbce63cdd1bf808f0`, push `52245070267` and pull_request `52245073049` passed, merge commit `2da4fad88214ef27cba3ded306dd369c5becd494`.
+- [ ] Investigate main post-merge HACS validation failure on run `52351484943`; Python tests and hassfest passed, HACS alone reported generic invalid `hacs.json`. PR-context CI on #28 had passed and main manifest blob is unchanged. Do not change manifest or bypass validation without identifying the cause.
+- [ ] Synchronize integration status PR #31 with the new main head after PR #28 merge, then obtain fresh exact-head push and pull_request CI.
+- [ ] Reconcile current states and dependencies for integration PRs #25, #27, and #29 before considering further merges.
