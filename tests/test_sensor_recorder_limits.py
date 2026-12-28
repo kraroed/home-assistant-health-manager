@@ -146,7 +146,7 @@ def test_history_sensor_distinguishes_exposed_list_limit_from_storage_retention(
 
     attributes = entity.extra_state_attributes
 
-    assert attributes["event_list_limit"] == 100
+    assert attributes["event_list_limit"] == SENSOR_MODULE.AVAILABILITY_EVENT_LIST_LIMIT == 100
     assert attributes["storage_retention_limit"] == SENSOR_MODULE.AVAILABILITY_STORAGE_EVENT_LIMIT == 1000
     assert attributes["retained_limit"] == attributes["event_list_limit"]
     assert len(attributes["events"]) == 100
