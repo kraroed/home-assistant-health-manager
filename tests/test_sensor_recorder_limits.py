@@ -133,6 +133,18 @@ def large_synthetic_data():
     }
 
 
+def test_health_overview_detail_entities_use_the_confirmed_report_verification_entity_id():
+    coordinator = Coordinator(large_synthetic_data())
+    entity = SENSOR_MODULE.HealthManagerSensor.__new__(SENSOR_MODULE.HealthManagerSensor)
+    entity.coordinator = coordinator
+    entity.key = "health_overview"
+
+    detail_entities = entity.extra_state_attributes["detail_entities"]
+
+    assert "sensor.diagnostic_report_verification" in detail_entities
+    assert "sensor.report_verification" not in detail_entities
+
+
 def test_every_sensor_attribute_payload_is_recorder_safe_for_large_dataset():
     data = large_synthetic_data()
     coordinator = Coordinator(data)
