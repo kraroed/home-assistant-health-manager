@@ -18,7 +18,7 @@ def test_redact_text_removes_common_secret_and_identifier_patterns():
         "password=hunter2 token=token-value-123 "
         "email=alice@example.com mac=AA:BB:CC:DD:EE:FF "
         "ip=192.0.2.10 "
-        "url=https://private:secret@example.com/path "
+        "url=https://private:secret@localhost/path "
         "uuid=123e4567-e89b-12d3-a456-426614174000 "
         "entity=sensor.private_entity "
         "home=/home/alice/config/secrets.yaml "
