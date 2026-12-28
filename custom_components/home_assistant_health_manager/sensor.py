@@ -2,7 +2,10 @@ from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
-from .availability_storage import MAX_EVENTS as AVAILABILITY_STORAGE_EVENT_LIMIT
+from .availability_storage import (
+    EVENT_LIST_LIMIT as AVAILABILITY_EVENT_LIST_LIMIT,
+    MAX_EVENTS as AVAILABILITY_STORAGE_EVENT_LIMIT,
+)
 from .investigation_history import build_selected_investigation
 from .recorder_sizing import (
     RecordTooLargeError,
@@ -418,9 +421,9 @@ class HealthManagerSensor(CoordinatorEntity, SensorEntity):
         if self.key == "availability_observation_event_count":
             return {
                 "events": data.get("availability_observation_events", []),
-                "event_list_limit": 100,
+                "event_list_limit": AVAILABILITY_EVENT_LIST_LIMIT,
                 "storage_retention_limit": AVAILABILITY_STORAGE_EVENT_LIMIT,
-                "retained_limit": 100,
+                "retained_limit": AVAILABILITY_EVENT_LIST_LIMIT,
                 "note": (
                     "The events attribute exposes the most recent 100 events; local storage "
                     f"retains up to {AVAILABILITY_STORAGE_EVENT_LIMIT} events. "
