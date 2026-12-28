@@ -42,6 +42,7 @@ For local development or manual troubleshooting, copy `custom_components/home_as
 - `home_assistant_health_manager.generate_ai_repair_prompt`
 - `home_assistant_health_manager.generate_focused_repair_prompt` (requires the exact `plan_id` from the latest repair-plan sensor attributes)
 - `home_assistant_health_manager.set_repair_investigation_status` (updates a user-maintained tracking label only)
+- `home_assistant_health_manager.start_unavailable_investigation` and `set_unavailable_investigation_status` (start and update user-managed unavailable-entity investigations)
 - `home_assistant_health_manager.set_entity_classification`, `remove_entity_classification`, and `review_entity_classifications` (manage user-approved entity classifications and review records)
 - `home_assistant_health_manager.set_classification_review_interval` (configure 30-, 60-, 90-day, or manual review cadence)
 
