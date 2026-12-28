@@ -136,3 +136,11 @@ If the related changes are approved, merge integration PR #26 before integration
 - Confirmed a known, separately tracked Health Overview detail reference: source on PR #24 still contains `sensor.report_verification`; PR #26 changes it to the user-confirmed `sensor.diagnostic_report_verification` and adds a regression assertion. Preserve the merge dependency #26 before #24.
 - No new entity-count discrepancy or additional confirmed dashboard entity-ID defect was established in this source/documentation audit. Live registry verification remains an acceptance gate.
 - This audit note is documentation-only. It creates a new PR #24 head and therefore requires fresh exact-head push and pull_request CI.
+
+
+## Issue #7 phone-dashboard acceptance audit — 2026-12-28
+- Reviewed the current report verifier, coordinator refresh path, dedicated verification sensor, Recorder overflow fallback, and tests against open issue #7.
+- Core implementation is present: the ZIP is checked for existence, regular-file status, archive integrity, required members, and expected JSON schema; statuses distinguish verified, missing, invalid_path, unreadable, corrupt, and incomplete. The sensor exposes path, byte size, UTC modification time, member checks, and error details. Overflow fallback only claims preservation when the report verification status is verified.
+- Existing tests cover complete report, missing file/path, outside-directory path rejection, incomplete archive, invalid JSON, corrupt ZIP, directory path, permission error, and verified/unverified Recorder overflow behavior.
+- Found a phone-usability/documentation gap: the native dashboard did not explicitly display or explain the dedicated Diagnostic Report Verification sensor. Updated `docs/DASHBOARD.md` to add a mobile-friendly Markdown status card with path, size, modified time, verification error, verified/missing members, and a clear warning unless the report is verified, exists, and is readable. The confirmed entity ID is `sensor.diagnostic_report_verification`.
+- This is a documentation/UI example improvement only; no runtime code or issue state changed. Issue #7 remains open until live HA OS acceptance is verified. New exact-head CI is required for this dashboard documentation commit.
