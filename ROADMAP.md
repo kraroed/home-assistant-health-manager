@@ -28,7 +28,7 @@ Continue to validate:
 ## Phase 3 — Phone-first card usability
 **Goal:** make core health workflows understandable and practical on a phone.
 
-Existing baseline: six views, classification workflows, integration/investigation views, history event list, and scroll optimizations.
+Existing baseline: seven views, classification workflows, integration/investigation views, availability History event list, focused Repair History records, and scroll optimizations.
 
 Current active improvement:
 - PR #22 makes retained availability-history entries expandable.
