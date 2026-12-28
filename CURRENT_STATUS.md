@@ -1,6 +1,6 @@
 # Current project status
 
-**Last reconciled:** 2026-12-27  
+**Last reconciled:** 2026-12-27 (live GitHub reconciliation; UTC date for PR creation is 2026-12-28)  
 **Status rule:** This document distinguishes repository/CI evidence from user-reported live installation results. Recheck live GitHub state at every continuation.
 
 ## User-confirmed live environment
@@ -42,8 +42,8 @@
 - Classification counts at that snapshot: expected 12, actionable 1, seasonal 10, setup_in_progress 2. Preserve classifications; do not reinterpret without user approval.
 
 ## Documentation PRs opened 2026-12-28
-- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; docs branch head `34cdea33b93cb5c966898ff5822116015e589e65`. Its Actions checks were queued/in progress at last check.
-- Card handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; docs branch head `3f02297471d47ee33cf77501d9762a5e485cb159`. Its Actions checks were queued/in progress at last check.
+- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; docs branch head `46708a9ffa4e30af0245f8ad8c61747cf021a8d9`. Pull-request workflow run `52230378969` completed successfully.
+- Card handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; docs branch head `3f02297471d47ee33cf77501d9762a5e485cb159`. Pull-request workflow run `52230361913` completed successfully.
 
 ## Current next action
-Review documentation PRs #24 and #23; do not merge without the user's explicit approval. Continue PR #22 review separately and wait for the user's explicit merge approval. After merge approval and merge, prepare a beta release only with separate explicit approval, then ask the user to update through Marketplace and test event expansion on the live History tab. Update this status file with exact merge/release/test evidence.
+Review documentation PRs #24 and #23; both latest-head CI runs passed. PR #23 links to handbook files proposed by PR #24 on the integration repository's `main` branch, so merge PR #24 before PR #23 if both are approved, or revise the links to avoid a temporary broken-link window. Do not merge either without the user's explicit approval. Continue PR #22 review separately and wait for the user's explicit merge approval. After merge approval and merge, prepare a beta release only with separate explicit approval, then ask the user to update through Marketplace and test event expansion on the live History tab. Update this status file with exact merge/release/test evidence.
