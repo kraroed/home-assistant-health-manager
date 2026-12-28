@@ -11,7 +11,7 @@ def _occurrence_count(value):
     if isinstance(value, bool):
         return 0
     try:
-        return max(0, int(value))
+        return min(2_147_483_647, max(0, int(value)))
     except (TypeError, ValueError, OverflowError):
         return 0
 
