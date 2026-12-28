@@ -37,7 +37,7 @@ The integration owns collection, analysis, persistence, report generation, event
 ## Out of scope unless separately approved
 - Cloud analytics, telemetry, hosted report storage, automatic remediation, automatic device control, or automatic changes to user classifications.
 - Treating an unknown or unavailable state as a confirmed fault without evidence.
-- Requiring ArcGIS-like external paid tools, a terminal, or manual YAML editing for normal user workflows.
+- Requiring external paid tools, a terminal, or manual YAML editing for normal user workflows.
 - Claiming full compatibility from CI alone; live Home Assistant OS testing remains a distinct gate.
 
 ## Definition of done
