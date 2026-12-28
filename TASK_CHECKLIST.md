@@ -21,6 +21,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 ## Additional consistency corrections
 - [x] Update `docs/ARCHITECTURE.md` to describe the narrowly bounded update-entity attribute allowlist, registry association, and 100-entity cap.
 - [x] Align the integration README privacy wording with the architecture and collector: no wholesale entity-attribute collection, but a bounded allowlist of update-entity metadata fields is read from at most 100 update entities.
+- [x] Clarify the read-only boundary: diagnostic collection does not alter Home Assistant configuration/entities/devices, while explicit user actions may write the integration's own local reports, observation/history, classification/investigation metadata, and focused prompt files.
 - [x] Remove an unrelated ArcGIS reference accidentally carried into the Home Assistant project scope.
 - [x] Update integration README collection limits (100 update entities, 250 integration domains, 20 attention domains), unavailable-investigation controls/services, and Marketplace baseline.
 - [x] Add a pending beta.18 regression record to the HA OS checklist; do not reuse beta.15 checkmarks as beta.18 evidence.
