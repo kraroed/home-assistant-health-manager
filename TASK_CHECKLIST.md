@@ -313,3 +313,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Remove the obsolete standalone Markdown card for focused repair-prompt history from the PR #24 handbook branch's `docs/DASHBOARD.md`.
 - [x] Direct users to the custom card's dedicated Repair History view; no separate Markdown or Entities card is required.
 - [ ] Recheck integration PR #24 mergeability and exact-head CI after reconciling merged PR #30's dashboard change.
+
+
+## Latest cross-repository validation checklist — 2026-12-28
+- [x] User confirmed live card `0.1.0-beta.28` Repair History tab is present, both records are visible, and statuses are correct.
+- [x] Card PR #22 feature branch now carries the beta.28 Repair History implementation, default entity ID, seven-view test, beta.28 version constant, and HACS `render_readme: true` manifest setting.
+- [ ] Confirm exact-head PR #22 push run `52348537801` completes successfully; it was queued/in progress at the latest check. The prior run `52348326108` failed only the HACS plugin validation because the manifest lacked `render_readme: true`; that manifest has since been corrected.
+- [ ] Resolve card PR #22's one-commit-behind/diverged state and GitHub `mergeable: false` before any merge.
+- [ ] Resolve card PR #23's one-commit-behind/diverged state and GitHub `mergeable: false` before any merge. Its latest exact-head push run `52348158812` passed; no pull_request-event run was returned.
+- [ ] Keep the expandable availability History phone test open until a separately approved release is installed and the user confirms tap-to-expand, one-at-a-time behavior, event details, and redraw persistence.
+- [x] Reconfirm integration PR #26 exact-head push/pull_request checks passed; it is the source correction dependency for handbook PR #24.
+- [x] Reconfirm integration handbook PR #24 exact-head push/pull_request checks passed; PR #24 remains open and mergeable.
+- [ ] Obtain explicit user approval before each PR merge or new release. Do not change Home Assistant configuration/runtime state without separate approval.
