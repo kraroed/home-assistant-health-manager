@@ -391,3 +391,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Perform a fresh integration beta.18 regression pass in live HA OS before the next integration release; last reported installed version is beta.18.
 - [ ] Continue the deep source/contract/privacy/persistence consistency audit and document any correction with tests and exact-head CI.
 - [x] No Home Assistant configuration/runtime changes were made.
+
+
+## Dashboard documentation regression correction — 2026-12-28
+- [x] Confirmed in current sensor.py that unavailable_investigation_groups belongs to sensor.unavailable_details and integration_attention_domains belongs to sensor.integration_details.
+- [x] Restored the detail-sensor references in docs/DASHBOARD.md. A later merge of the single-entity classification documentation from PR #29 had reintroduced a stale copy of docs/DASHBOARD.md and unintentionally reverted the earlier PR #30 removal and the detail-sensor references.
+- [x] Removed the standalone focused Repair History Markdown panel again; the native dashboard guide now directs users to the custom card's Repair History view, consistent with the user's preference.
+- [x] Added tests/test_dashboard_documentation.py to guard the data-source ownership and no-standalone-Repair-History contract.
+- [ ] Verify the new tests and full integration CI on the exact PR head; merge remains subject to the user's approval.
+- [ ] Continue the separate live registry check for sample entity IDs; do not rename entities based on documentation defaults.
