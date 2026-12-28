@@ -309,3 +309,29 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - The PR #24 handbook branch previously still contained the obsolete standalone Markdown card for focused repair history, even though integration PR #30 had removed that example from `main` and directed users to the custom card's Repair History view.
 - Removed that standalone Markdown card from `docs/DASHBOARD.md` on the handbook branch at commit `466585bfb42d6594e95c784ac2ac615df966a067`. The dashboard guide now explicitly states that focused repair-prompt investigations are displayed in the custom card's Repair History view and no separate Markdown card is required.
 - This preserves the user's explicit dashboard preference and reconciles the substantive PR #30 change. Recheck PR #24 mergeability and exact-head CI after this correction; do not merge without explicit approval.
+
+
+## Latest cross-repository reconciliation — 2026-12-28
+
+### Card Repair History live validation
+- User confirmed installed card version `0.1.0-beta.28`, the Repair History tab is present, both current records are visible, and their statuses are correct: `integration_idaho_falls_snow` (`prompt_generated`) and `integration_home_assistant_health_manager` (`in_progress`). This confirms the populated Repair History view in the live dashboard; it does not validate every empty/error state or the separate availability History interaction.
+
+### Card availability History PR #22
+- Branch: `fix/expand-availability-history-events`.
+- Latest head: `d26186bdc8d0632365726abb54bb9aeac489c1d2`.
+- The branch now includes the beta.28 Repair History implementation, default sensor configuration, seven-view test, beta.28 version label, and HACS `render_readme: true` metadata, alongside expandable availability History, event explanations, malformed-record handling, stable expansion restoration, and empty/paginated-source fallback tests.
+- Exact-head push workflow run `52348537801` is queued/in progress; do not record it as passed until all steps complete. Previous head `9d79abe4589e8678960e229d913b052973a481b9` passed run `52347670855` with 63 Node tests, but a later run `52348326108` failed only HACS plugin validation because the branch manifest lacked `render_readme: true`. The manifest was corrected on the latest head.
+- PR #22 remains open and unmerged. GitHub currently reports `mergeable: false`; compare with card `main` shows one commit behind and diverged. No current pull_request-event workflow run was returned. Resolve base-branch divergence and obtain current CI before considering merge.
+- The user's beta.28 live validation applies only to Repair History. Expandable availability History remains untested in a released build and requires a separate explicit release approval and phone test.
+
+### Card documentation PR #23
+- Branch `docs/project-handbook-links`, latest head `eb9532f213247e3048fc5db4bc451ee5ef729456`.
+- Exact-head push workflow run `52348158812` passed JavaScript syntax, all 31 Node tests, HACS metadata JSON, and HACS plugin validation. No pull_request-event run was returned for this head.
+- PR #23 remains open and unmerged; GitHub reports `mergeable: false`, and the branch is one commit behind/diverged from card `main`.
+- README describes beta.28 as the current published release and keeps PR #22's expandable History changes clearly marked as pending until released.
+
+### Integration PR dependencies
+- Integration PR #26 remains open/draft and mergeable at head `fcc762136c9dc6d04ffb716b354c0793bea0f561`; exact-head push run `52233441492` and pull_request run `52233455493` passed. It corrects the Health Overview detail entity ID to the user-confirmed `sensor.diagnostic_report_verification`.
+- Integration handbook PR #24 remains open/not draft and mergeable at head `aad82e3c6f31f125463a0868d3e4c05c8049ac42`; exact-head push run `52346710694` and pull_request run `52346716662` passed. PR #26 must merge first because PR #24 documents the corrected source entity ID.
+- Integration PRs #25, #27, #28, and #29 remain open/draft and mergeable at their previously recorded heads; their recorded exact-head push and pull_request checks passed.
+- Preferred dependency order remains #26, #24, #22, #23, subject to explicit approval for each merge. No merge, new release, or Home Assistant runtime/configuration change was made in this reconciliation.
