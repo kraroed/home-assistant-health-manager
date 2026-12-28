@@ -25,6 +25,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Add a pending beta.18 regression record to the HA OS checklist; do not reuse beta.15 checkmarks as beta.18 evidence.
 - [x] Add card Marketplace installation instructions and clarify supporting entity/page data and History fallback in the card README.
 - [x] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27 head `490ba87c42b90481ea81453a0ac2df904f05faa4`; push run `52233785696` and pull_request run `52233791252` passed; merge approval remains separate).
+- [x] Extract the release tag/manifest comparison into `scripts/check_release_version.py` and add unit tests for exact match, mismatches, missing tag/version, and leading-`v` mismatch (PR #25; latest head `5fbed3f35984f1d9933947678376b76bdfed2bd4`; CI pending).
 
 ## Integration health and diagnostics
 - [x] Local-only, read-only diagnostics and privacy boundary documented.
