@@ -364,3 +364,27 @@ The user instructed “Continue to merge,” authorizing the previously document
 - User-confirmed live behavior on beta.28: Repair History tab present, both current records visible, statuses correct.
 - Expandable availability History is now in card main but is not included in the published beta.28 release. It still requires separate release approval and live phone validation after installation.
 - No Home Assistant configuration/runtime change was made. Do not infer live behavior from CI.
+
+
+## Final live merge-state reconciliation — 2026-12-28
+
+This snapshot supersedes earlier PR-state entries in the document. The user authorized continuation of the documented merge sequence. The following additional merges were observed in live GitHub state during this reconciliation:
+
+- Integration PR #28 merged as `2da4fad88214ef27cba3ded306dd369c5becd494` from head `41f8ad1464d012646a72a32bbce63cdd1bf808f0`; exact-head push `52245070267` and pull_request `52245073049` passed.
+- Integration PR #29 merged as `38c0942622ae128373990135f94480b385c48858` from head `900366e71bced9ec56aef8789bea2e242e0718ad`.
+- Integration status PR #31 merged as `06d8948bc408be96e42697aaf88c76e726404513` from head `51cbb938e6a154928fabe051febfe47e578fad57`; its exact-head push `52351130140` and pull_request `52351163187` passed.
+- Integration main is now `38c0942622ae128373990135f94480b385c48858`; post-merge push run `52351740915` passed.
+- PR #28's first post-merge push run `52351484943` reported a HACS-only generic invalid-`hacs.json` failure despite Python tests and hassfest passing. A later main push run after PR #29, `52351740915`, passed. Treat the earlier HACS failure as non-reproducing/transient; no manifest change or validation bypass was made.
+- Integration PRs #25 and #27 remain open and draft. They were not part of the approved #26 → #24 → #22 → #23 merge sequence and are not treated as approved for merge by this record.
+
+Card repository final state:
+- Card PR #22 merged as `0a9a847091f8f166c8a56471170050f07474c2cd` from synchronized head `ab6dd9a6927a4cb3538df8a834c0a717dfdd183e`; exact-head push `52350418693` and pull_request `52350428805` passed.
+- Card PR #23 merged as `2c6a7b38a1a44879ef5179e57b6ad4b4b84fd252` from synchronized head `0f403cb37b837a2cf6090a39c000d5f373b55ab2`; exact-head push `52350748579` and pull_request `52350756933` passed.
+- Card status PR #25 merged as `ff0984bb35f2ad2d7889f87cf55c318956f24d21` from head `bd6336ee7ed2c0c70ef99ab05c123de9a509c0df`; exact-head push `52351137458` passed and pull_request run `52351169873` passed after one HACS-only retry. The first PR-context HACS attempt failed with a generic invalid-`hacs.json` message; the rerun passed without any manifest change.
+- Card main post-merge push run `52351582711` passed.
+
+Release and runtime boundaries:
+- Published card release remains `v0.1.0-beta.28`. No new card or integration release was published in this work.
+- User live-confirmed beta.28 Repair History: tab present, both current records visible, statuses correct.
+- Expandable availability History is merged into card main but is not in the published beta.28 release. A separately approved release and live phone test are still required.
+- No Home Assistant configuration or runtime changes were made.
