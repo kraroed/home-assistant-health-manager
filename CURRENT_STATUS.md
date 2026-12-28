@@ -364,3 +364,10 @@ The user instructed “Continue to merge,” authorizing the previously document
 - User-confirmed live behavior on beta.28: Repair History tab present, both current records visible, statuses correct.
 - Expandable availability History is now in card main but is not included in the published beta.28 release. It still requires separate release approval and live phone validation after installation.
 - No Home Assistant configuration/runtime change was made. Do not infer live behavior from CI.
+
+
+## Additional live merge reconciliation — 2026-12-28
+- Integration PR #28, which was previously recorded as open/draft, is now closed and merged. Its head was `41f8ad1464d012646a72a32bbce63cdd1bf808f0`; exact-head push run `52245070267` and pull_request run `52245073049` passed. Merge commit: `2da4fad88214ef27cba3ded306dd369c5becd494`.
+- The integration main-branch post-merge push workflow run `52351484943` completed Python syntax/unit tests and Home Assistant hassfest successfully, but HACS validation failed with the generic `invalid hacs.json` message. The main `hacs.json` is valid JSON and contains only the existing `name` property (blob SHA `fa5835234d9154acdd8e5e7c9bad0e2773b508f6`). PR-context validation had passed. Root cause is not established; do not alter the manifest or bypass validation without investigation.
+- Integration PR #31 status branch was created before PR #28 merged, so it is now two commits behind/diverged from current main. Synchronize it with the new main head and obtain fresh exact-head CI before merging.
+- Integration PRs #25, #27, and #29 remain open/draft as of the latest live check; do not assume approval or mergeability from prior snapshots.
