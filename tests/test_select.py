@@ -253,3 +253,29 @@ def test_unavailable_investigation_history_and_status_selectors(selector_module)
     assert coordinator.unavailable_status_updates == [
         ("device:abc", "waiting", "Check device power.")
     ]
+
+
+def test_classification_review_selection_replaces_stale_bulk_targets(selector_module):
+    module, _ = selector_module
+    coordinator = FakeCoordinator([])
+    coordinator.entity_classifications = {
+        "entities": {
+            "sensor.saved": {
+                "classification": "expected",
+                "reason": "Intentionally disabled.",
+            }
+        }
+    }
+    coordinator.selected_entity_classification_ids = [
+        "sensor.stale_one",
+        "sensor.stale_two",
+    ]
+    entity = module.EntityClassificationReviewSelect(coordinator, FakeEntry())
+    option = entity.options[0]
+
+    asyncio.run(entity.async_select_option(option))
+
+    assert coordinator.selected_entity_classification_id == "sensor.saved"
+    assert coordinator.selected_entity_classification_ids == ["sensor.saved"]
+    assert coordinator.selected_entity_classification == "expected"
+    assert coordinator.selected_entity_classification_reason == "Intentionally disabled."
