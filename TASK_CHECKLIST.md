@@ -307,3 +307,9 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] User confirmed both focused repair records are visible and statuses are correct: `integration_idaho_falls_snow` (`prompt_generated`) and `integration_home_assistant_health_manager` (`in_progress`).
 - [ ] Validate Repair History empty-sensor, empty-record, malformed-record, and long-list states separately; the live test above covers the two current records only.
 - [ ] Validate the separate availability History expandable-event behavior after card PR #22 is merged and a released build is explicitly approved.
+
+
+## Dashboard Repair History documentation consistency — 2026-12-28
+- [x] Remove the obsolete standalone Markdown card for focused repair-prompt history from the PR #24 handbook branch's `docs/DASHBOARD.md`.
+- [x] Direct users to the custom card's dedicated Repair History view; no separate Markdown or Entities card is required.
+- [ ] Recheck integration PR #24 mergeability and exact-head CI after reconciling merged PR #30's dashboard change.
