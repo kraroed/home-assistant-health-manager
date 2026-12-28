@@ -343,3 +343,24 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - PR #24 metadata was re-read after the merge and returned `mergeable: true`. Its documentation branch was then updated to record PR #26's completed merge and current card PR states. The new PR #24 head requires fresh push and pull_request CI before merge.
 - Card PR #22 remains open at `d26186bdc8d0632365726abb54bb9aeac489c1d2`, push run `52348537801` passed, but GitHub reports `mergeable: false` and no current pull_request-event run was returned.
 - Card PR #23 remains open at `efaee9e4dcf218a54db06061944e1de89a148014`, push run `52348742552` passed, but GitHub reports `mergeable: false` and no current pull_request-event run was returned.
+
+
+## Final approved merge sequence — 2026-12-28
+
+The user instructed “Continue to merge,” authorizing the previously documented dependency sequence. All four existing PRs are now merged; this section supersedes earlier status snapshots in this file that describe these PRs as open.
+
+### Integration repository
+- PR #26, Health Overview report-verification detail entity ID correction, squash-merged as `a040587caa925b1fbbca39e2d319ddadc040d239`. Exact-head push run `52233441492` and pull_request run `52233455493` passed before merge.
+- PR #24, project handbook and continuation workflow, final head `d32e360c880dd739d372601f9a831449c2ce0d25`, squash-merged as `46f1fcf2427a5dc02da8b654141938a666739a53`. Exact-head push run `52350148581` and pull_request run `52350152237` both passed Python syntax/unit tests, Home Assistant hassfest, and HACS validation.
+- Integration main HEAD after these merges: `46f1fcf2427a5dc02da8b654141938a666739a53`. Post-merge push run `52350337734` completed successfully.
+
+### Card repository
+- PR #22, expandable availability History, synchronized feature head `ab6dd9a6927a4cb3538df8a834c0a717dfdd183e`, squash-merged as `0a9a847091f8f166c8a56471170050f07474c2cd`. Exact-head push run `52350418693` and pull_request run `52350428805` both passed JavaScript syntax, all 63 Node tests, HACS metadata JSON, and HACS plugin validation.
+- PR #23, card project documentation, synchronized documentation head `0f403cb37b837a2cf6090a39c000d5f373b55ab2`, squash-merged as `2c6a7b38a1a44879ef5179e57b6ad4b4b84fd252`. Exact-head push run `52350748579` and pull_request run `52350756933` both passed JavaScript syntax, all 31 Node tests, HACS metadata JSON, and HACS plugin validation.
+- Card main HEAD after these merges: `2c6a7b38a1a44879ef5179e57b6ad4b4b84fd252`. Post-merge push run `52350936105` completed all eight validation steps successfully; final workflow cleanup was still in progress at the last poll.
+
+### Release and live-validation boundary
+- The published card release remains `v0.1.0-beta.28`; no new release was published during this merge sequence.
+- User-confirmed live behavior on beta.28: Repair History tab present, both current records visible, statuses correct.
+- Expandable availability History is now in card main but is not included in the published beta.28 release. It still requires separate release approval and live phone validation after installation.
+- No Home Assistant configuration/runtime change was made. Do not infer live behavior from CI.
