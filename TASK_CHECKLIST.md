@@ -147,3 +147,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Validate the new dashboard template on live Home Assistant OS/mobile UI, including missing/unreadable report states and Recorder-overflow warning.
 - [ ] Re-run exact-head push and pull_request CI after the dashboard documentation update.
 - [ ] Keep issue #7 open until live acceptance criteria are confirmed.
+
+
+## Latest exact-head validation checkpoint — 2026-12-28
+
+- [x] Reconcile live PR metadata for integration #24/#26 and card #22/#23; all remain open and unmerged.
+- [x] Verify integration PR #24 head `d4a840d6ce97be36fd502566d8e757a8933a1005`: push `52323541821` and pull_request `52323549938` both passed.
+- [x] Verify integration PR #26 head `fcc762136c9dc6d04ffb716b354c0793bea0f561`: push `52233441492` and pull_request `52233455493` both passed; PR remains draft.
+- [x] Verify card PR #22 head `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`: push `52243548129` and pull_request `52243557420` both passed.
+- [x] Verify card PR #23 live head `14f644132e37e41213efcebdbee406ac4570a2cd`: push `52322778107` and pull_request `52322791558` both passed. Treat older head/run entries and stale PR-body validation text as historical until rechecked.
+- [ ] Complete live HA OS/mobile acceptance: entity-registry IDs, report-verification panel, Recorder overflow, History tap-to-expand, classification and unavailable-investigation controls, focused-prompt generation/restart recovery, and beta.18 regression.
+- [ ] Keep issue #7 open until its live acceptance criteria are verified.
+- [ ] Do not merge or publish without separate explicit user approval.
