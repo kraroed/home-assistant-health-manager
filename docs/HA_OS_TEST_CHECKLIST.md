@@ -579,3 +579,34 @@ Do not declare the integration runtime-tested or ready for a stable release unti
 9. GitHub Actions validation passes on the exact stable release commit.
 
 A successful CI run alone is not live Home Assistant OS validation.
+
+## Live entity-registry evidence ledger — 2026-12-28
+
+Only IDs explicitly observed in the running Home Assistant installation are marked live-confirmed below. Source-derived/default IDs are not proof of the IDs assigned by this installation; entity-registry IDs may persist across renames.
+
+### Explicitly observed live
+- 2026-11-24: sensor.unavailable_details
+- 2026-11-24: sensor.unknown_details
+- 2026-11-24: sensor.integration_details
+- 2026-11-24: sensor.investigation_details
+- 2026-11-24: sensor.diagnostic_details
+- 2026-11-19: select.investigation_status (Developer Tools → States; state observed as in_progress).
+- 2026-11-25 and reconfirmed 2026-12-28: sensor.repair_investigations. On 2026-12-28 its two retained records, status counts, and prompt-verification attributes were also inspected live.
+- 2026-12-05 and reconfirmed 2026-12-28: sensor.diagnostic_report_verification.
+
+### Still source-derived or awaiting exact live registry confirmation
+- sensor.selected_investigation
+- sensor.unavailable_entity_history_events
+- select.generate_focused_repair_prompt
+- select.investigation_to_update
+- select.unknown_entity_to_classify
+- select.entity_classification_to_review
+- select.confirm_entity_classification_review
+- select.entity_classification_value
+- text.entity_id_to_classify
+- text.entity_classification_reason
+- button.apply_entity_classification
+- button.remove_entity_classification
+- The legacy-prefixed sample IDs in docs/DASHBOARD.md, including the focused selected-investigation and classification controls.
+
+Do not rename existing Home Assistant entities merely to match these examples. Before relying on an unconfirmed ID in a live dashboard/card configuration, inspect the entity registry or use the entity picker. In particular, the card's default sensor.unavailable_entity_history_events remains a source-derived default, not a user-confirmed live ID.
