@@ -50,6 +50,16 @@ For local development or manual troubleshooting, copy `custom_components/home_as
 
 Saved entity classifications are retained independently of diagnostic reports. Brief missing/return cycles during Home Assistant restarts are recorded but do not trigger review by default. The configurable **Entity classification missing grace period** defaults to 20 minutes (1–120 minutes); entities still missing beyond that period, or returning after a prolonged absence, trigger review. Source identity changes and availability transitions remain review triggers. A short legacy missing/return pair is reconciled without changing the saved classification or explanation.
 
+## Unavailable-entity investigations
+
+The native controls support both persistent-group tracking and immediate manual review:
+
+- Select a group in **Unavailable Group to Investigate**, then press **Start Unavailable Investigation**. Automatic groups appear only after the configured persistence threshold.
+- For an outage that needs attention sooner, enter one currently unavailable entity in **Unavailable Entity to Investigate**, then press **Start Manual Unavailable Investigation**. The equivalent `start_unavailable_investigation` service accepts multiple currently unavailable entity IDs.
+- To update a saved record, choose **Unavailable Investigation to Update**, optionally edit **Unavailable Investigation Note**, then choose **Unavailable Investigation Status**. Available statuses are `needs_review`, `investigating`, `waiting`, `resolved`, and `expected`.
+
+Waiting schedules a reminder. Resolved and Expected are user tracking decisions only; they do not prove a technical fix, change entity state, suppress diagnostic counts, or modify entity classifications. See [docs/DASHBOARD.md](docs/DASHBOARD.md) for the optional native dashboard layout.
+
 ## AI repair and validation prompt
 
 Every generated report includes a standalone `*_ai_repair_prompt.md` file, also bundled in the report ZIP. The `generate_ai_repair_prompt` service creates a fresh report and fires the `home_assistant_health_manager_ai_repair_prompt_created` event with the report and prompt file paths. The prompt is copy-ready for an AI assistant or agent and includes a bounded, redacted diagnostic summary, platform versions/update state, configured integration-domain inventory, and the integration's findings. It asks the AI to verify the live installation, research current official documentation and release notes, cite version-specific sources, explain risks and rollback, guide one repair at a time, and validate each approved change. It explicitly forbids changes without the user's separate approval.
