@@ -130,3 +130,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Reconfirm card History PR #22 exact head `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`: push `52243548129` and pull_request `52243557420` passed; actual phone expansion behavior remains untested.
 - [x] Re-run exact-head push and pull_request CI after the latest handbook reconciliation: integration PR #24 head `ecf846da61988f8a9eee49f343afe58c27d8a907` passed push `52322522547` and pull_request `52322532005`; card PR #23 head `d33daa4d0e00cb2d1e36095fb578b8cee1bb6bf9` passed push `52322530755` and pull_request `52322540208`.
 - [ ] Continue to defer dashboard entity-ID changes until the actual HA entity registry is checked; entity-registry preservation can retain legacy IDs despite current source names/unique IDs.
+
+
+## Entity inventory/dashboard reference audit — 2026-12-28
+- [x] Recount source entity definitions: 50 explicit sensors + 10 generated repair-plan page sensors = 60; 11 selects, 4 text entities, 4 buttons. Counts agree with the handbook.
+- [x] Compare dashboard IDs with current friendly-name-derived candidates. Keep legacy-prefixed IDs unchanged until verified against the actual HA entity registry.
+- [x] Verify Health Overview report-verification detail reference correction is isolated in integration PR #26, with regression test; retain dependency #26 before #24.
+- [ ] Verify legacy dashboard entity IDs against the user's live HA entity registry; source inspection cannot establish preserved registry IDs.
+- [ ] Re-run exact-head push and pull_request CI after this documentation update.
