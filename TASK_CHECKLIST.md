@@ -38,15 +38,15 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Continue safe HA OS regression coverage; do not run destructive/fault-injection tests on production.
 
 ## Card consistency audit
-- [x] Correct card README explanation of supporting detail/page entities and History fallback (PR #23; the latest summary bullet now explicitly describes the dedicated-sensor preference and Health Overview fallback; revalidate the newest README commit in CI).
-- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, and stable expanded-event identity. A further empty-state alternate-source guidance test is now added; CI is pending for the newest PR #22 head.
+- [x] Correct card README explanation of supporting detail/page entities and History fallback (PR #23 README commit `4798e2485845fb65bd5bd64353ae65e2c62f5a8b`; push run `52235436334` and pull_request run `52235441636` passed).
+- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, and the empty-state alternate-source guidance. Latest head `2af810171f964fb17142ac00c942e34f779cb138`; push run `52235462372` passed; pull_request run `52235467765` was in progress at last check.
 - [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
 
 ## Lovelace card
 - [x] Six-view card installed and user-tested at beta.27.
 - [x] Previous card scrolling regression fixed and user-confirmed.
 - [x] Beta.27 validation workflow passed for release commit `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- [ ] PR #22 latest-head validation: previous head `62c44c005a757a0487f4b9517d53ee409216e2b0` passed push run `52234257417` and pull_request run `52234263612`; the latest UI-helper/test change requires new exact-head CI.
+- [ ] PR #22 latest-head validation: push run `52235462372` passed on `2af810171f964fb17142ac00c942e34f779cb138`; pull_request run `52235467765` was still in progress. The previous head `62c44c005a757a0487f4b9517d53ee409216e2b0` passed both workflows.
 - [x] Review PR #22 event field handling against the integration's current `became_unavailable`, `recovered`, `availability_changed_to_unknown`, `entity_missing`, `entity_returned`, and `source_changed` actions; the PR uses the current event schema. Live representative-event validation remains open.
 - [ ] Obtain explicit user approval before merging PR #22.
 - [ ] After merge, decide separately whether to publish next beta.
