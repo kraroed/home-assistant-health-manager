@@ -252,3 +252,8 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 ## Live entity-registry confirmation — 2026-12-28
 - User confirmed **Apply Entity Classification** is `button.apply_entity_classification` in the live Home Assistant entity registry.
 - Updated the dashboard example to use this confirmed ID instead of the legacy-prefixed reference. This confirms the entity ID only; live classification action behavior remains a separate validation gate.
+
+
+## Live entity-registry confirmation — 2026-12-28
+- User confirmed **Remove Entity Classification** is `button.remove_entity_classification` in the live Home Assistant entity registry.
+- Updated the dashboard example to use this confirmed ID instead of the legacy-prefixed reference. This confirms the entity ID only; live classification-removal behavior remains a separate validation gate.
