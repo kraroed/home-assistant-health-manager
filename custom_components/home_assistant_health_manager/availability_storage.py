@@ -202,3 +202,16 @@ def normalize_availability_data(data):
         if timestamp:
             result[key] = timestamp
     return result
+
+
+def merge_availability_observations(data, observed):
+    """Merge a fresh observation snapshot without discarding persisted metadata."""
+    if not isinstance(data, dict):
+        data = {}
+    if not isinstance(observed, dict):
+        observed = {}
+    merged = dict(data)
+    merged["schema_version"] = observed.get("schema_version", STORE_VERSION)
+    merged["observations"] = observed.get("observations", {})
+    merged["events"] = observed.get("events", [])
+    return normalize_availability_data(merged)
