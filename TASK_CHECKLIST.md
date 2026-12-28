@@ -276,3 +276,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - User confirmed the exact Home Assistant entity ID for Classification Review Interval: `select.classification_review_interval`. The dashboard example now uses this confirmed ID; the prior legacy-prefixed reference was replaced.
 - User confirmed the exact Home Assistant entity ID for Repair Investigations: `sensor.repair_investigations`. The dashboard history template now reads this confirmed entity; the prior legacy-prefixed reference was replaced.
 - These confirmations close the two corresponding entity-registry ID checks only. They do not establish live dashboard rendering, attribute availability, or workflow behavior; those remain separate validation gates.
+
+
+## Exact-head CI validation — 2026-12-28
+- The dashboard entity-ID corrections and registry-confirmation documentation passed both exact-head GitHub Actions workflows on `7babdc4c2035f8e6d571117996cf953c657ab5a0`.
+- Push run `52331197031`: all three jobs passed — Python syntax and unit tests, Home Assistant hassfest validation, and HACS validation. All steps completed successfully.
+- Pull-request run `52331200579`: all three jobs passed — Python syntax and unit tests, Home Assistant hassfest validation, and HACS validation. All steps completed successfully.
+- This validates repository syntax/tests and static integration/HACS checks at this exact commit. It does not validate live Home Assistant dashboard rendering, runtime attributes, or user workflows.
