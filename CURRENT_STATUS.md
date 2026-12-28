@@ -453,3 +453,11 @@ This section supersedes earlier historical snapshots in this file that list alre
 - The current source confirms unavailable investigation groups are published by sensor.unavailable_details and integration attention-domain records by sensor.integration_details. The compact Health Overview/Health Status sensors do not own these collections.
 - A review of merge history found PR #30 correctly removed the standalone Repair History Markdown panel and corrected the detail-sensor data sources. The later PR #29 integration merge reintroduced a stale docs/DASHBOARD.md snapshot while applying its classification-control documentation change, silently reverting both corrections.
 - The correction is now included in the open documentation reconciliation PR #34: restore both detail-sensor paths, remove the standalone focused Repair History panel, and add regression tests. This does not change integration runtime behavior or Home Assistant configuration.
+
+
+
+## Live entity-ID evidence boundary — 2026-12-28
+- The five detail sensors sensor.unavailable_details, sensor.unknown_details, sensor.integration_details, sensor.investigation_details, and sensor.diagnostic_details were explicitly observed in the user's Home Assistant on 2026-11-24.
+- select.investigation_status was explicitly observed in Developer Tools on 2026-11-19.
+- sensor.repair_investigations was explicitly observed in Home Assistant on 2026-11-25 and reconfirmed with its current attributes on 2026-12-28. sensor.diagnostic_report_verification was confirmed on 2026-12-05 and reconfirmed on 2026-12-28.
+- Do not promote source-derived entity IDs to live-confirmed status. The card default sensor.unavailable_entity_history_events and remaining selected-investigation/classification IDs still need exact registry confirmation. The detailed ledger is in docs/HA_OS_TEST_CHECKLIST.md.
