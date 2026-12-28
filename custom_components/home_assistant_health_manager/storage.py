@@ -58,7 +58,11 @@ def normalize_schedule_data(value, now=None):
     for key, limit in list_limits.items():
         stored_list = value.get(key)
         valid = (
-            [item for item in stored_list if isinstance(item, dict)]
+            [
+                item for item in stored_list
+                if isinstance(item, dict)
+                and isinstance(item.get("timestamp"), str)
+            ]
             if isinstance(stored_list, list)
             else []
         )
