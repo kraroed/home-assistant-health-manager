@@ -410,3 +410,40 @@ The user continued to authorize merging the remaining open PRs. All previously o
 - Card release remains `v0.1.0-beta.28`; no new release was published.
 - User-confirmed live beta.28 behavior remains Repair History tab present, both records visible, and statuses correct.
 - Expandable availability History is merged to card main but remains unreleased; it needs separate release approval and live phone validation.
+
+## Authoritative post-merge reconciliation — 2026-12-28
+
+This section supersedes earlier historical snapshots in this file that list already-merged PRs as open, draft, or awaiting approval. Live GitHub was rechecked after the continued merge authorization.
+
+### Current repositories and CI
+- Integration repository: kraroed/home-assistant-health-manager; main HEAD 630fda813414bf1906730dcc25cd4689c08c7389 (PR #33 merge). Exact main push workflow run 52352724878 completed successfully: Python syntax and unit tests, Home Assistant hassfest, and HACS validation passed. The release-tag comparison was skipped on this ordinary branch push as intended.
+- Card repository: kraroed/lovelace-home-assistant-health-manager-card; main HEAD c87c9cf96ed222d305b6dc0b357dc2aae5226d05 (PR #26 merge). Exact main push workflow run 52352271147 completed successfully: JavaScript syntax, all 63 Node tests, HACS metadata JSON, and HACS plugin validation passed. A prior HACS-only failure did not reproduce; no manifest changes or validator bypass were needed.
+- Live GitHub reported zero open pull requests in both repositories at this reconciliation.
+
+### Final integration merge sequence
+- PR #25 release-tag/manifest version guard: merge 393e97fabe80de80ba7c87d225ab8fcca049eb50; exact-head push 52351965479 and pull_request 52351972728 passed.
+- PR #27 bulk-classification service description: merge 3697c2912bae631719c0fa7be87b3f6caef2bb9f; exact-head push 52351777667 and pull_request 52351785417 passed.
+- PR #28 availability-history event-list/storage limits: merge 2da4fad88214ef27cba3ded306dd369c5becd494; exact-head push 52245070267 and pull_request 52245073049 passed.
+- PR #29 single-entity classification updates: merge 38c0942622ae128373990135f94480b385c48858; synchronized exact-head push 52351534378 and pull_request 52351543083 passed.
+- PR #31 integration status reconciliation: merge 06d8948bc408be96e42697aaf88c76e726404513.
+- PR #32 subsequent integration status reconciliation: merge b68e9e7d1040863a33ee519f45632dc639db7c7e.
+- PR #33 final merge/checklist reconciliation: merge 630fda813414bf1906730dcc25cd4689c08c7389; exact-head push 52352578695 and pull_request 52352589186 passed.
+
+### Final card merge sequence
+- Card PR #22 expandable availability History: merge 0a9a847091f8f166c8a56471170050f07474c2cd; exact-head push 52350418693 and pull_request 52350428805 passed.
+- Card PR #23 project documentation: merge 2c6a7b38a1a44879ef5179e57b6ad4b4b84fd252; exact-head push 52350748579 and pull_request 52350756933 passed.
+- Card PR #24 Repair History: merge 1ffb3c03597022bcc3b67be4b64804d665d3f373; this feature was published as beta.28.
+- Card PR #25 project status reconciliation: merge ff0984bb35f2ad2d7889f87cf55c318956f24d21.
+- Card PR #26 final project-state reconciliation: merge c87c9cf96ed222d305b6dc0b357dc2aae5226d05.
+
+### Release and live validation boundary
+- Latest published integration release remains 0.1.0-beta.18; no new integration release was published. The known beta.18 manifest/tag version inconsistency remains a documented historical release issue; do not rewrite the published tag. Future tag pushes are checked against the manifest by the merged release guard.
+- Latest published card release remains v0.1.0-beta.28; no new card release was published.
+- User confirmed live beta.28 Repair History: installed version 0.1.0-beta.28, tab present, both current records visible, and statuses correct. This is live validation of Repair History only.
+- Expandable availability History is merged into card main but is not part of beta.28. It still requires separate release approval, installation, and live phone validation of expansion, one-at-a-time behavior, event explanations, and redraw persistence.
+- No Home Assistant configuration or runtime changes were made during this merge/reconciliation work.
+
+### Next bounded work
+1. Reconcile the project handbook/checklist against this final state (this documentation PR).
+2. Continue the deep consistency audit against current integration/card source and tests, prioritizing data-contract, privacy-boundary, persistence, and UI fallback discrepancies.
+3. Keep the expandable History release and live phone test as explicit gates; do not publish without separate approval.
