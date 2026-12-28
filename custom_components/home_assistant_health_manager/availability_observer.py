@@ -1,8 +1,9 @@
 """Track unavailable-entity transitions without treating disappearance as recovery."""
 from datetime import datetime, timezone
 
+from .availability_storage import MAX_EVENTS
+
 MAX_OBSERVATIONS = 2000
-MAX_EVENTS = 1000
 
 
 def _valid_entity_id(value):
