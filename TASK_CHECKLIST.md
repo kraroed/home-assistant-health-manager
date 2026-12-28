@@ -10,7 +10,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Refresh integration README's release/status references: beta.18 is the latest published and last user-reported installed baseline; beta.15 results remain historical. Updated on the documentation branch; exact head/CI recorded in `CURRENT_STATUS.md`.
 - [x] Refresh `docs/HA_OS_TEST_CHECKLIST.md`: beta.15 installation evidence is explicitly historical; beta.18 is the current reported baseline; entity inventory now distinguishes 59 static sensors from dynamic detail-page sensors. A fresh beta.18 live regression pass remains open.
 - [ ] Add a clear handbook index to both repository READMEs and cross-link the repositories.
-- [ ] Reconcile current integration tests/CI/release tags and update exact references. The beta.18 tag/manifest mismatch is confirmed; future tag guard proposed in PR #25.
+- [ ] Reconcile current integration tests/CI/release tags and update exact references. The beta.18 tag/manifest mismatch is confirmed; future tag guard PR #25 is open and both CI runs passed on head `75fee6a2e71811a48793dbd89958aa36283c6580`.
 
 ## Consistency audit follow-ups
 - [ ] Confirm the actual report-verification entity ID in the user's Home Assistant entity registry before changing legacy references. Source friendly name and card default suggest `sensor.diagnostic_report_verification`; integration README and checklist still refer to `sensor.report_verification`, and entity-registry history may preserve an older ID.
@@ -28,6 +28,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Recheck integration main CI and current beta tag/commit before next release.
 - [ ] Confirm integration beta.18 release notes and current manifest/repository state.
 - [ ] Continue safe HA OS regression coverage; do not run destructive/fault-injection tests on production.
+
+## Card consistency audit
+- [x] Correct card README explanation of supporting detail/page entities and History fallback (PR #23; push run `52233237650` and pull_request run `52233246134` passed on head `d49e235fa3818e36684bd8e64007e4f1191a97e0`).
+- [x] Update PR #22 test fixture to use integration action `became_unavailable` and add tests for explanations, details grouping, absent/empty sensor fallback, malformed event collections, and unknown actions. Push run `52233078496` and pull_request run `52233083714` passed on head `b80afc348fa357c28e945a73c4c3eee4dd5b6afb`.
+- [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
 
 ## Lovelace card
 - [x] Six-view card installed and user-tested at beta.27.
