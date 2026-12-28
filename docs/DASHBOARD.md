@@ -204,7 +204,7 @@ cards:
         name: Explanation for classification
       - entity: button.apply_entity_classification
         name: Apply selected classification
-      - entity: button.home_assistant_health_manager_remove_entity_classification
+      - entity: button.remove_entity_classification
         name: Remove selected classification
       - entity: select.home_assistant_health_manager_classification_review_interval
         name: Classification review interval
