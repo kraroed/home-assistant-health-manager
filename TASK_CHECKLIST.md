@@ -256,3 +256,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
 - [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
 - [ ] Validate the classification action live; entity-ID confirmation does not prove the action's behavior.
+
+
+## Remove Entity Classification registry confirmation — 2026-12-28
+- [x] User confirmed **Remove Entity Classification** is `button.remove_entity_classification` in the live Home Assistant entity registry.
+- [x] Updated `docs/DASHBOARD.md` to use the confirmed ID instead of `button.home_assistant_health_manager_remove_entity_classification`.
+- [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
+- [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
+- [ ] Validate classification removal live; entity-ID confirmation does not prove action behavior.
