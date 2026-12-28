@@ -164,3 +164,17 @@ The native dashboard also includes **Investigation to Update** and **Investigati
 
 
 The native dashboard includes a **Selected Investigation** sensor for a guided detail panel. After choosing an item from investigation history, the sensor exposes its saved tracking record and matching latest repair-plan details, including related recommendations, suggested next steps, and structured evidence when available. The details are informational only; no suggested action is executed.
+
+
+## Project handbook
+
+The project maintains a living handbook for scope, current state, roadmap, development rules, and validation:
+
+- [Project scope](PROJECT_SCOPE.md)
+- [Current status and active work](CURRENT_STATUS.md)
+- [Roadmap](ROADMAP.md)
+- [Task checklist](TASK_CHECKLIST.md)
+- [Development workflow](DEVELOPMENT_WORKFLOW.md)
+- [Agent and collaboration rules](AGENTS.md)
+
+The companion [Lovelace card repository](https://github.com/kraroed/lovelace-home-assistant-health-manager-card) is tracked as a coordinated but independently tested project. Read the handbook before continuing work and reconcile it with live GitHub state.
