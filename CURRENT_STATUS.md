@@ -330,8 +330,16 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - PR #23 remains open and unmerged; GitHub reports `mergeable: false`, and the branch is one commit behind/diverged from card `main`.
 - README describes beta.28 as the current published release and keeps PR #22's expandable History changes clearly marked as pending until released.
 
-### Integration PR dependencies
-- Integration PR #26 remains open/draft and mergeable at head `fcc762136c9dc6d04ffb716b354c0793bea0f561`; exact-head push run `52233441492` and pull_request run `52233455493` passed. It corrects the Health Overview detail entity ID to the user-confirmed `sensor.diagnostic_report_verification`.
-- Integration handbook PR #24 remains open/not draft and mergeable at head `aad82e3c6f31f125463a0868d3e4c05c8049ac42`; exact-head push run `52346710694` and pull_request run `52346716662` passed. PR #26 must merge first because PR #24 documents the corrected source entity ID.
-- Integration PRs #25, #27, #28, and #29 remain open/draft and mergeable at their previously recorded heads; their recorded exact-head push and pull_request checks passed.
-- Preferred dependency order remains #26, #24, #22, #23, subject to explicit approval for each merge. No merge, new release, or Home Assistant runtime/configuration change was made in this reconciliation.
+### Integration PR dependencies and merge progress
+- Integration PR #26 was approved for merge by the user, moved from draft to ready, and squash-merged on 2026-12-28. Merge commit: `a040587caa925b1fbbca39e2d319ddadc040d239`. Exact-head push run `52233441492` and pull_request run `52233455493` passed before merge. It corrects the Health Overview detail entity ID to the user-confirmed `sensor.diagnostic_report_verification`.
+- Integration handbook PR #24 is the next dependency. Its head before this status correction was `73f810ffdbc069327b9d04ff7f2a8967bdda0d84`; exact-head push run `52348676778` and pull_request run `52348680528` passed. After PR #26 merged, a fresh metadata read confirmed PR #24 is mergeable. This status update changes the PR head, so new exact-head CI is required before merge.
+- Integration PRs #25, #27, #28, and #29 remain open/draft; recheck their live heads and CI before any merge.
+- Preferred remaining dependency order is integration PR #24, card PR #22, then card PR #23. Card PRs #22 and #23 are currently not mergeable and must be reconciled first. No release or Home Assistant runtime/configuration change was made.
+
+
+## Merge execution update — 2026-12-28
+- User instructed: “Continue to merge,” authorizing continuation of the previously documented dependency sequence.
+- Integration PR #26 was successfully squash-merged after both exact-head workflows passed. Merge commit: `a040587caa925b1fbbca39e2d319ddadc040d239`.
+- PR #24 metadata was re-read after the merge and returned `mergeable: true`. Its documentation branch was then updated to record PR #26's completed merge and current card PR states. The new PR #24 head requires fresh push and pull_request CI before merge.
+- Card PR #22 remains open at `d26186bdc8d0632365726abb54bb9aeac489c1d2`, push run `52348537801` passed, but GitHub reports `mergeable: false` and no current pull_request-event run was returned.
+- Card PR #23 remains open at `efaee9e4dcf218a54db06061944e1de89a148014`, push run `52348742552` passed, but GitHub reports `mergeable: false` and no current pull_request-event run was returned.
