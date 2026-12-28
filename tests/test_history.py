@@ -81,3 +81,21 @@ def test_summary_identifies_active_and_resolved_recurring_issues():
     resolved_summary = HISTORY.summarize_issue_history(resolved_again)
     assert resolved_summary["recurring_issue_count"] == 1
     assert resolved_summary["active_recurring_issue_count"] == 0
+
+
+def test_malformed_occurrence_counts_do_not_break_issue_history_recovery():
+    malformed = {
+        "bad_text": {"status": "resolved", "occurrences": "not-a-number"},
+        "negative": {"status": "resolved", "occurrences": -4},
+        "boolean": {"status": "resolved", "occurrences": True},
+        "overflow": {"status": "resolved", "occurrences": "999999999999999999999999999999999999999"},
+    }
+    updated = HISTORY.update_issue_history(
+        malformed,
+        [{"id": "bad_text", "title": "Recovered issue", "severity": "medium"}],
+        "2026-12-28T12:00:00+00:00",
+    )
+    assert updated["bad_text"]["occurrences"] == 1
+    assert updated["negative"]["occurrences"] == 0
+    assert updated["boolean"]["occurrences"] == 0
+    assert updated["overflow"]["occurrences"] == 999999999999999999999999999999999999999
