@@ -46,9 +46,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Continue safe HA OS regression coverage; do not run destructive/fault-injection tests on production.
 
 ## Card consistency audit
-- [x] Correct card README explanation of supporting detail/page entities, History fallback, and the 100-visible/1,000-retained event window (PR #23 README commit `c60c82439521e8188fb2013c6ba9a203e507d089`; push run `52236836405` and pull_request run `52236844104` passed).
+- [x] Correct card README explanation of supporting detail/page entities and 100-visible/1,000-retained event window; further distinguish beta.27's absent-sensor fallback from PR #22's proposed empty-array fallback/expandable behavior (latest README commit `018225d270b9ecb58103447d8c56543008ea1fad`; exact PR #23 CI pending).
 - [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, empty-state alternate-source guidance, and total-retained versus visible-window wording. Added a specific regression test reconstructing fallback events from actual paginated `detail_page_availability_observation_events` sensor attributes. Latest head `c32999298107d8df1142eba781d603128480bc0f`; push run `52237098203` and pull_request run `52237104177` passed.
 - [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
+- [ ] Merge card PR #22 before card handbook PR #23 so the README's pending empty-array fallback and expandable History behavior are implemented before the documentation describes them as available. Integration PR #24 must also merge before PR #23 because its README links to the integration handbook.
 
 ## Lovelace card
 - [x] Six-view card installed and user-tested at beta.27.
