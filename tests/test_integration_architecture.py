@@ -1034,7 +1034,8 @@ def test_unavailable_entity_history_events_are_exposed_as_bounded_sensor_attribu
     storage = (INTEGRATION / "availability_storage.py").read_text(encoding="utf-8")
     assert "EVENT_LIST_LIMIT = 100" in storage
     assert "MAX_EVENTS = 1000" in storage
-    assert "from .availability_storage import EVENT_LIST_LIMIT" in coordinator
+    assert "EVENT_LIST_LIMIT" in coordinator
+    assert "merge_availability_observations" in coordinator
     assert '"availability_observation_events": self.availability_data["events"][-EVENT_LIST_LIMIT:]' in coordinator
     assert '("availability_observation_event_count", "Unavailable Entity History Events"' in sensor
     assert '"events": data.get("availability_observation_events", [])' in sensor
