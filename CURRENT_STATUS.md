@@ -108,3 +108,9 @@ If the related changes are approved, merge integration PR #26 before integration
 - Cases cover rejecting non-unavailable text selection, the entity becoming available between text entry and button press, Store-save failure leaving in-memory records/events and selected investigation unchanged with no listener refresh, and successful durable record/event publication.
 - These tests have not yet been executed by CI at this head; treat them as added coverage, not passing tests. The AST-based coordinator harness is intentionally isolated from full HA integration behavior and does not replace live HA validation.
 - PR #24 exact-head runs on prior head `f57b86686b057503c67047d564b70879bbf0eec1` passed push `52318551497` and pull_request `52318557424`, including HACS. The earlier HACS-only failure on `09a85cca8640f159d5f6633ca8728cc6f64b5328` did not reproduce on the newer head; root cause remains unknown.
+
+
+## Manual unavailable-control test harness corrections — 2026-12-28
+- The first CI attempt for `tests/test_manual_unavailable_controls.py` failed during fixture setup because the lightweight Home Assistant stub omitted `homeassistant.helpers.entity_registry`; added that stub in commit `00e92c0796e5026e90a4c1a457d31439a2badd3f`.
+- The next run reached the tests and reported 3 assertion failures (301 passed): the text entity correctly calls `async_update_listeners` when selection changes, so expected listener counts were corrected to distinguish the text selection notification from the later committed action in commit `2249a7d238c141d79ef0143b25ad78d1f6480219`.
+- The latest exact-head push run `52319297677` and pull_request run `52319307206` are in progress/queued at the time of this status update. Do not mark the new tests passing until both exact-head runs complete successfully.
