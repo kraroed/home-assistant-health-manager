@@ -13,7 +13,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Reconcile integration main CI, beta release metadata, and tag targets. Main HEAD `ed2d3f928cd795ff337ff548910085b809487631` passed main-branch push run `47755712309`; run `52230239879` was on `docs/project-handbook` at the same base commit, not on main. Beta.18 tag points to the main commit and its manifest declares beta.16. The mismatch is documented; PR #25 adds a future exact-tag/manifest guard with unit-tested comparison logic. Both CI runs passed on head `5fbed3f35984f1d9933947678376b76bdfed2bd4` (push `52236046150`, pull_request `52236053241`).
 
 ## Consistency audit follow-ups
-- [ ] Non-blocking CI maintenance: integration logs warn that `actions/checkout@v4` and `actions/setup-python@v5` use deprecated Node 20 action runtimes; the card workflow also uses `actions/checkout@v4` and `actions/setup-node@v4`. Upstream releases checked 2026-12-28 (`checkout@v7.0.1`, `setup-python@v7.1.0`, `setup-node@v7.2.0`) declare Node 24 runtimes. Prepare a focused cross-repository workflow update after reviewing runner compatibility; keep the card's project test runtime at Node 20 unless separately changed.
+- [x] Prepare Node 24-compatible GitHub Actions updates in focused PRs: integration PR #35 upgrades checkout v4→v7 and setup-python v5→v7; card PR #28 upgrades checkout v4→v7 and setup-node v4→v7. The card's project test runtime remains Node 20. Exact-head push and pull_request workflows passed for both PRs. [ ] Merge only after separate user approval.
 - [x] Confirmed and reconfirmed the live report-verification entity ID: the user verified `sensor.diagnostic_report_verification` in Home Assistant on 2026-12-05 and again on 2026-12-28. This closes the registry check for this entity; other legacy-prefixed dashboard IDs remain separate pending checks. Integration README/checklist references are corrected on PR #24; PR #26 corrects the Health Overview detail reference and adds regression coverage (both CI runs passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`).
 - [x] Correct integration README classification control wording to `Entity IDs to Classify (comma-separated)`.
 - [x] Reconcile the integration Health Overview `detail_entities` reference for report verification (PR #26; push run `52233441492` and pull_request run `52233455493` passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`).
@@ -372,3 +372,41 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Obtain separate approval before publishing a card release containing expandable availability History.
 - [ ] After approved release installation, validate expandable History on the user's phone.
 - [x] No Home Assistant configuration/runtime changes were made.
+
+## Authoritative post-merge checklist — 2026-12-28
+
+### Merge and CI state
+- [x] All previously open integration PRs are merged; live GitHub reports zero open PRs.
+- [x] Integration PR #25, #27, #28, and #29 merged; their exact-head push and pull_request workflows passed.
+- [x] Integration PR #31 and #32 merged; PR #33 merged as 630fda813414bf1906730dcc25cd4689c08c7389 after exact-head push/pull_request runs 52352578695 / 52352589186 passed.
+- [x] Integration main push run 52352724878 passed Python syntax/unit tests, hassfest, and HACS validation.
+- [x] All previously open card PRs are merged; live GitHub reports zero open PRs.
+- [x] Card PR #22 expandable History and PR #23 documentation merged; card PR #24 Repair History, #25 status, and #26 reconciliation merged.
+- [x] Card main push run 52352271147 passed JavaScript syntax, all 63 Node tests, HACS metadata JSON, and HACS plugin validation.
+
+### Remaining release/live gates
+- [x] User confirmed beta.28 Repair History tab, both records, and correct statuses.
+- [ ] Do not publish an expandable-History card release without separate explicit approval.
+- [ ] After an approved release is installed, ask the user to validate tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws on their phone.
+- [ ] Perform a fresh integration beta.18 regression pass in live HA OS before the next integration release; last reported installed version is beta.18.
+- [ ] Continue the deep source/contract/privacy/persistence consistency audit and document any correction with tests and exact-head CI.
+- [x] No Home Assistant configuration/runtime changes were made.
+
+
+## Dashboard documentation regression correction — 2026-12-28
+- [x] Confirmed in current sensor.py that unavailable_investigation_groups belongs to sensor.unavailable_details and integration_attention_domains belongs to sensor.integration_details.
+- [x] Restored the detail-sensor references in docs/DASHBOARD.md. A later merge of the single-entity classification documentation from PR #29 had reintroduced a stale copy of docs/DASHBOARD.md and unintentionally reverted the earlier PR #30 removal and the detail-sensor references.
+- [x] Removed the standalone focused Repair History Markdown panel again; the native dashboard guide now directs users to the custom card's Repair History view, consistent with the user's preference.
+- [x] Added tests/test_dashboard_documentation.py to guard the data-source ownership and no-standalone-Repair-History contract.
+- [ ] Verify the new tests and full integration CI on the exact PR head; merge remains subject to the user's approval.
+- [ ] Continue the separate live registry check for sample entity IDs; do not rename entities based on documentation defaults.
+
+
+
+## Live entity-ID evidence reconciliation — 2026-12-28
+- [x] Record the five detail-sensor IDs explicitly observed live on 2026-11-24: sensor.unavailable_details, sensor.unknown_details, sensor.integration_details, sensor.investigation_details, and sensor.diagnostic_details.
+- [x] Record select.investigation_status as explicitly observed live on 2026-11-19.
+- [x] Record sensor.repair_investigations as explicitly observed live on 2026-11-25 and reconfirmed with attributes on 2026-12-28.
+- [x] Record sensor.diagnostic_report_verification as explicitly observed live on 2026-12-05 and reconfirmed on 2026-12-28.
+- [ ] Confirm sensor.unavailable_entity_history_events and remaining focused-investigation/classification control IDs in the live entity registry before treating dashboard examples or card defaults as installation-specific facts.
+- [ ] Correct only the documented sample IDs that are demonstrably wrong; never rename existing user entities merely to match examples.

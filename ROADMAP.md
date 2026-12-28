@@ -30,10 +30,10 @@ Continue to validate:
 
 Existing baseline: seven views, classification workflows, integration/investigation views, availability History event list, focused Repair History records, and scroll optimizations.
 
-Current active improvement:
-- PR #22 makes retained availability-history entries expandable.
-- CI for the PR head passed; review and explicit user merge approval remain.
-- After merge/release, user validation must confirm tap-to-expand behavior on the installed card.
+Completed source change; release/live gate remains:
+- Card PR #22 merged expandable retained availability-history entries into card main (merge commit 0a9a847091f8f166c8a56471170050f07474c2cd). Exact-head push and pull_request CI passed, including all 63 Node tests and HACS validation.
+- This change is not included in the published beta.28 release. It requires separate release approval, then live phone validation of tap-to-expand, one-at-a-time behavior, action explanations, and expansion persistence across redraws.
+- The user has live-confirmed the separate Repair History view in beta.28; this does not validate expandable availability History.
 
 Further usability opportunities (not commitments until prioritized):
 - Improve event readability and concise action descriptions.
@@ -64,3 +64,10 @@ Any move toward executing repairs is out of scope until separately designed and 
 - Live HA OS/card validation recorded where required.
 - Documentation/checklists updated in the same work cycle.
 - User explicitly approves merge and separately approves release.
+
+## Post-merge roadmap reconciliation — 2026-12-28
+- Both repositories have no open PRs; all previously approved merge work is complete.
+- Latest integration main 630fda813414bf1906730dcc25cd4689c08c7389 passed exact main push run 52352724878 (Python syntax/unit tests, hassfest, HACS).
+- Latest card main c87c9cf96ed222d305b6dc0b357dc2aae5226d05 passed exact main push run 52352271147 (JavaScript syntax, 63 Node tests, HACS metadata and plugin validation).
+- Published versions remain integration 0.1.0-beta.18 and card v0.1.0-beta.28; no release was published in the merge sequence.
+- Next focus: continue the deep consistency audit of source, tests, event/entity contracts, bounded collection and privacy behavior, persistence recovery, and card fallback/rendering states. Keep live HA OS validation separate from CI evidence.
