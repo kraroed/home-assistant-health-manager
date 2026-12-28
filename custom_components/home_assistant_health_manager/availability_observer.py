@@ -3,8 +3,6 @@ from datetime import datetime, timezone
 
 from .availability_storage import MAX_EVENTS
 
-MAX_OBSERVATIONS = 2000
-
 
 def _valid_entity_id(value):
     if not isinstance(value, str) or "." not in value:
