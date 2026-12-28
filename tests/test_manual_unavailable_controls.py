@@ -5,6 +5,7 @@ tests exercise the real validation and persistence ordering without importing
 Home Assistant's full runtime.
 """
 import ast
+from contextlib import contextmanager
 import asyncio
 import hashlib
 import importlib
@@ -24,6 +25,7 @@ PACKAGE_PATH = ROOT / "custom_components" / "home_assistant_health_manager"
 class FakeCoordinatorEntity:
     def __init__(self, coordinator):
         self.coordinator = coordinator
+        self.hass = coordinator.hass
 
 
 class FakeTextEntity:
@@ -66,6 +68,7 @@ class AsyncLock:
         return False
 
 
+@contextmanager
 def _load_platform_modules(monkeypatch):
     package_name = "manual_unavailable_test"
     package = types.ModuleType(package_name)
@@ -154,8 +157,8 @@ class FakeEntry:
 
 @pytest.fixture
 def harness(monkeypatch):
-    text_module, button_module = _load_platform_modules(monkeypatch)
-    coordinator_type = _coordinator_class()
+    with _load_platform_modules(monkeypatch) as (text_module, button_module):
+        coordinator_type = _coordinator_class()
     state_map = {"sensor.test": FakeState("unavailable")}
     coordinator = coordinator_type()
     coordinator.hass = types.SimpleNamespace(states=FakeStates(state_map))
