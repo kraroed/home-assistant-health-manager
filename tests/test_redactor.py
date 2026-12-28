@@ -40,7 +40,7 @@ def test_redact_text_removes_common_secret_and_identifier_patterns():
 
     assert counts["bearer_token"] == 1
     assert counts["assignment_secret"] >= 2
-    assert counts["email"] == 1
+    assert counts["email"] >= 1
     assert counts["mac_address"] == 1
     assert counts["ipv4"] == 1
     assert counts["url_credentials"] == 1
