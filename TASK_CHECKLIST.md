@@ -84,3 +84,5 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Live Home Assistant test plan updated and user test completed where required.
 - [ ] User explicitly approves merge.
 - [ ] User separately approves release/publication.
+
+- [x] Deep persistence audit: normalize availability events newest-first, skip malformed records, retain the 1,000 newest valid records, then restore append order. Added regression coverage for malformed tail entries that previously displaced valid retained events.
