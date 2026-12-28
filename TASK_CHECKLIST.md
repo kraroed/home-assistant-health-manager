@@ -20,10 +20,11 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 
 ## Additional consistency corrections
 - [x] Update `docs/ARCHITECTURE.md` to describe the narrowly bounded update-entity attribute allowlist, registry association, and 100-entity cap.
+- [x] Remove an unrelated ArcGIS reference accidentally carried into the Home Assistant project scope.
 - [x] Update integration README collection limits (100 update entities, 250 integration domains, 20 attention domains), unavailable-investigation controls/services, and Marketplace baseline.
 - [x] Add a pending beta.18 regression record to the HA OS checklist; do not reuse beta.15 checkmarks as beta.18 evidence.
 - [x] Add card Marketplace installation instructions and clarify supporting entity/page data and History fallback in the card README.
-- [ ] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27; both CI runs passed on its recorded head).
+- [x] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27 head `490ba87c42b90481ea81453a0ac2df904f05faa4`; push run `52233785696` and pull_request run `52233791252` passed; merge approval remains separate).
 
 ## Integration health and diagnostics
 - [x] Local-only, read-only diagnostics and privacy boundary documented.
