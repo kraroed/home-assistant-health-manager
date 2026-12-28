@@ -198,3 +198,10 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Updated the dashboard example to use the exact registry-confirmed ID instead of the legacy-prefixed `select.home_assistant_health_manager_investigation_to_update` example. This closes only this selector's entity-ID check; other legacy-prefixed controls remain unverified.
 - No Home Assistant entity rename, configuration change, or runtime behavior change was made.
 - PR #24 head `7f794e5505e74c0ea117e7736400dda48f853134` passed exact-head push run `52327469589` and pull_request run `52327479212`; the dashboard correction and status/checklist update now require fresh exact-head CI.
+
+
+## Investigation Status selector entity-registry confirmation — 2026-12-28
+- The user confirmed the live Home Assistant entity ID for **Investigation Status** is `select.investigation_status`.
+- Updated `docs/DASHBOARD.md` to use the exact registry-confirmed ID instead of the legacy-prefixed example. This closes only this selector's entity-ID check; remaining legacy-prefixed controls still require individual verification.
+- No Home Assistant entity rename, configuration change, or runtime behavior change was made.
+- Before this documentation correction, PR #24 head `464cb6ae270b1df42f7f04650d42d570f26d9d97` passed exact-head push run `52327755961` and pull_request run `52327763706`; the dashboard/status/checklist updates below require fresh exact-head CI.
