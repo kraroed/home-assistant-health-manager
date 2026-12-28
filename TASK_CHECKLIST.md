@@ -206,3 +206,10 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Updated `docs/DASHBOARD.md` to use the confirmed ID instead of the legacy-prefixed example.
 - [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
 - [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
+
+
+## Unknown Entity to Classify selector registry confirmation — 2026-12-28
+- [x] User confirmed **Unknown Entity to Classify** is `select.unknown_entity_to_classify` in the live Home Assistant entity registry.
+- [x] Updated `docs/DASHBOARD.md` to use the confirmed ID instead of the legacy-prefixed example.
+- [ ] Verify remaining legacy-prefixed dashboard entity IDs individually; do not infer registry IDs from source names.
+- [ ] Re-run exact-head push and pull_request CI after this dashboard/status/checklist update.
