@@ -35,7 +35,7 @@ from .repair_plan import build_repair_plan
 from .focused_repair_prompt import build_focused_repair_prompt
 from .investigation_history import record_investigation, set_investigation_status, summarize_investigations
 from .storage import normalize_schedule_data
-from .availability_storage import normalize_availability_data
+from .availability_storage import EVENT_LIST_LIMIT, normalize_availability_data
 from .availability_observer import observe_unavailable_entities
 from .availability_grouping import build_unavailable_groups
 from .availability_investigations import (
@@ -251,7 +251,7 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     if record.get("state") == "unavailable" and record.get("present") is True
                 ),
                 "availability_observation_event_count": len(self.availability_data["events"]),
-                "availability_observation_events": self.availability_data["events"][-100:],
+                "availability_observation_events": self.availability_data["events"][-EVENT_LIST_LIMIT:],
             }
 
     async def async_update_classification_observations(self, states):
