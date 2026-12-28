@@ -41,7 +41,7 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Classification review and missing-entity grace-period behavior implemented and documented.
 - [x] Availability history, grouping, and user-managed investigations implemented (existing project baseline).
 - [x] Report verification and Recorder-overflow preservation behavior exercised in user's live environment (last known verified report snapshot).
-- [x] Rechecked integration main CI and beta.18 tag target: main/tag commit `ed2d3f928cd795ff337ff548910085b809487631`; push run `52230239879` passed. Manifest/tag version mismatch remains a next-release correction.
+- [x] Rechecked integration main CI and beta.18 tag target: main/tag commit `ed2d3f928cd795ff337ff548910085b809487631`; main push run `47755712309` passed. Run `52230239879` was on the documentation branch at the same base commit, not main. Manifest/tag version mismatch remains a next-release correction.
 - [x] Confirmed beta.18 release notes and manifest: GitHub published beta.18 on 2026-12-07; its tag targets `ed2d3f928cd795ff337ff548910085b809487631`, but manifest version is beta.16.
 - [ ] Continue safe HA OS regression coverage; do not run destructive/fault-injection tests on production.
 
