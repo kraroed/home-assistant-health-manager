@@ -186,7 +186,7 @@ cards:
         name: Generate focused AI investigation prompt
       - entity: select.investigation_to_update
         name: Investigation to update
-      - entity: select.home_assistant_health_manager_investigation_status
+      - entity: select.investigation_status
         name: Investigation status
       - entity: sensor.classification_reviews_due
         name: Entity classifications needing review
