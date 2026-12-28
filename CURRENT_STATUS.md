@@ -447,3 +447,9 @@ This section supersedes earlier historical snapshots in this file that list alre
 1. Reconcile the project handbook/checklist against this final state (this documentation PR).
 2. Continue the deep consistency audit against current integration/card source and tests, prioritizing data-contract, privacy-boundary, persistence, and UI fallback discrepancies.
 3. Keep the expandable History release and live phone test as explicit gates; do not publish without separate approval.
+
+
+## Dashboard contract regression found and corrected in review — 2026-12-28
+- The current source confirms unavailable investigation groups are published by sensor.unavailable_details and integration attention-domain records by sensor.integration_details. The compact Health Overview/Health Status sensors do not own these collections.
+- A review of merge history found PR #30 correctly removed the standalone Repair History Markdown panel and corrected the detail-sensor data sources. The later PR #29 integration merge reintroduced a stale docs/DASHBOARD.md snapshot while applying its classification-control documentation change, silently reverting both corrections.
+- The correction is now included in the open documentation reconciliation PR #34: restore both detail-sensor paths, remove the standalone focused Repair History panel, and add regression tests. This does not change integration runtime behavior or Home Assistant configuration.
