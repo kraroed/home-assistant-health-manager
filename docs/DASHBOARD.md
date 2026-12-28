@@ -31,7 +31,7 @@ cards:
       **Diagnostic coverage:** {{ states('sensor.diagnostic_coverage') }}%
       **Compatibility:** {{ states('sensor.compatibility_status') | replace('_', ' ') | title }}
 
-      {% set groups = state_attr('sensor.health_overview', 'unavailable_investigation_groups') or [] %}
+      {% set groups = state_attr('sensor.unavailable_details', 'unavailable_investigation_groups') or [] %}
       **Unavailable entity groups needing review**
       {% for group in groups[:8] %}
       - **{{ group.title }}** ({{ group.confidence }}) — {{ group.entity_ids | join(', ') }}
@@ -40,7 +40,8 @@ cards:
       - No unavailable entity groups currently meet the grouping criteria
       {% endfor %}
 
-      {% set attention = state_attr('sensor.health_status', 'integration_attention_domains') or [] %}
+      {% set integration_inventory = state_attr('sensor.integration_details', 'integration_inventory') or {} %}
+      {% set attention = integration_inventory.get('attention_domains', []) %}
       **Integration attention areas**
       {% for item in attention[:5] %}
       - **{{ item.domain }}** ({{ item.severity | upper }}) — {{ item.unavailable_entity_count }} unavailable, {{ item.actionable_unknown_entity_count }} actionable unknown
