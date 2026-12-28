@@ -303,3 +303,9 @@ The exact-head PR #24 workflows include the current handbook/test/dashboard docu
 - Updated handbook branch `docs/project-handbook` head: `96ed6af627c93278bd43c4303577de2fe759e41c`.
 - Exact-head push workflow run `52346121088` completed successfully. All three jobs passed: Python syntax/unit tests, Home Assistant hassfest, and HACS validation. No new pull_request-event run was returned for this exact head; the earlier PR-event pass applies to its earlier commit only.
 - Live GitHub reports integration PR #24 open and not draft. Compared with current `main` at `c4fd6b441e313e03c36b9519fb0952804c61ef52`, the branch is one commit behind and diverged; PR metadata reports `mergeable_state: dirty`. Reconcile the merged PR #30 dashboard documentation change with this branch and recheck mergeability before any merge request. Do not merge without explicit approval.
+
+
+## PR #30 dashboard-documentation reconciliation — 2026-12-28
+- The PR #24 handbook branch previously still contained the obsolete standalone Markdown card for focused repair history, even though integration PR #30 had removed that example from `main` and directed users to the custom card's Repair History view.
+- Removed that standalone Markdown card from `docs/DASHBOARD.md` on the handbook branch at commit `466585bfb42d6594e95c784ac2ac615df966a067`. The dashboard guide now explicitly states that focused repair-prompt investigations are displayed in the custom card's Repair History view and no separate Markdown card is required.
+- This preserves the user's explicit dashboard preference and reconciles the substantive PR #30 change. Recheck PR #24 mergeability and exact-head CI after this correction; do not merge without explicit approval.
