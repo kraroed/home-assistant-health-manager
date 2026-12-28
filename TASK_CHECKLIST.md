@@ -7,10 +7,16 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Establish continuation and evidence rules in `AGENTS.md`.
 - [x] Record current repositories, installed versions, known state, and active PR in `CURRENT_STATUS.md`.
 - [x] Establish roadmap and development workflow.
-- [ ] Refresh integration README's beta/release references against current tags and actual installed beta.18.
-- [ ] Refresh `docs/HA_OS_TEST_CHECKLIST.md` so beta.15 historical notes cannot be mistaken for the current test candidate.
+- [x] Refresh integration README's release/status references: beta.18 is the latest published and last user-reported installed baseline; beta.15 results remain historical. Updated on the documentation branch; exact head/CI recorded in `CURRENT_STATUS.md`.
+- [x] Refresh `docs/HA_OS_TEST_CHECKLIST.md`: beta.15 installation evidence is explicitly historical; beta.18 is the current reported baseline; entity inventory now distinguishes 59 static sensors from dynamic detail-page sensors. A fresh beta.18 live regression pass remains open.
 - [ ] Add a clear handbook index to both repository READMEs and cross-link the repositories.
-- [ ] Reconcile current integration tests/CI/release tags and update exact references.
+- [ ] Reconcile current integration tests/CI/release tags and update exact references. The beta.18 tag/manifest mismatch is confirmed; future tag guard proposed in PR #25.
+
+## Consistency audit follow-ups
+- [ ] Confirm the actual report-verification entity ID in the user's Home Assistant entity registry before changing legacy references. Source friendly name and card default suggest `sensor.diagnostic_report_verification`; integration README and checklist still refer to `sensor.report_verification`, and entity-registry history may preserve an older ID.
+- [x] Correct integration README classification control wording to `Entity IDs to Classify (comma-separated)`.
+- [ ] Reconcile the integration Health Overview `detail_entities` reference for report verification after the live entity ID is confirmed.
+- [ ] Review and merge/release no changes without explicit user approval; PR #25 is a draft workflow-only guard proposal.
 
 ## Integration health and diagnostics
 - [x] Local-only, read-only diagnostics and privacy boundary documented.
