@@ -425,8 +425,9 @@ class HealthManagerSensor(CoordinatorEntity, SensorEntity):
                 "storage_retention_limit": AVAILABILITY_STORAGE_EVENT_LIMIT,
                 "retained_limit": AVAILABILITY_EVENT_LIST_LIMIT,
                 "note": (
-                    "The events attribute exposes the most recent 100 events; local storage "
-                    f"retains up to {AVAILABILITY_STORAGE_EVENT_LIMIT} events. "
+                    "The events attribute exposes the most recent "
+                    f"{AVAILABILITY_EVENT_LIST_LIMIT} events; local storage retains up to "
+                    f"{AVAILABILITY_STORAGE_EVENT_LIMIT} events. "
                     "A missing entity is not automatically treated as recovered. "
                     "retained_limit is a legacy alias for event_list_limit."
                 ),
