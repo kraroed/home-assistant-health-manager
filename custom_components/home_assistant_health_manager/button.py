@@ -40,9 +40,19 @@ class ApplyEntityClassificationButton(CoordinatorEntity, ButtonEntity):
             raise ValueError("Choose a valid classification first.")
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError("Enter a reason before applying the classification.")
-        await self.coordinator.async_set_entity_classifications(
-            entity_ids, classification, reason
-        )
+
+        if len(entity_ids) == 1:
+            # The single-entity coordinator path explicitly permits updating
+            # an existing saved classification. Bulk operations remain
+            # create-only so one accidental multi-select cannot overwrite
+            # previously reviewed records.
+            await self.coordinator.async_set_entity_classification(
+                entity_ids[0], classification, reason
+            )
+        else:
+            await self.coordinator.async_set_entity_classifications(
+                entity_ids, classification, reason
+            )
         self.coordinator.selected_entity_classification_ids = list(entity_ids)
         self.coordinator.selected_entity_classification_id = entity_ids[0]
         self.coordinator.selected_entity_classification_reason = reason.strip()
