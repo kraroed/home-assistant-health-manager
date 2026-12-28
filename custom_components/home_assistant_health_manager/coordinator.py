@@ -35,7 +35,11 @@ from .repair_plan import build_repair_plan
 from .focused_repair_prompt import build_focused_repair_prompt
 from .investigation_history import record_investigation, set_investigation_status, summarize_investigations
 from .storage import normalize_schedule_data
-from .availability_storage import EVENT_LIST_LIMIT, normalize_availability_data
+from .availability_storage import (
+    EVENT_LIST_LIMIT,
+    merge_availability_observations,
+    normalize_availability_data,
+)
 from .availability_observer import observe_unavailable_entities
 from .availability_grouping import build_unavailable_groups
 from .availability_investigations import (
@@ -230,12 +234,9 @@ class HealthManagerCoordinator(DataUpdateCoordinator):
                     DEFAULT_UNAVAILABLE_PERSISTENCE_MINUTES,
                 ),
             )
-            persisted = normalize_availability_data({
-                "schema_version": updated["schema_version"],
-                "observations": updated["observations"],
-                "investigations": self.availability_data.get("investigations", {}),
-                "events": updated["events"],
-            })
+            persisted = merge_availability_observations(
+                self.availability_data, updated
+            )
             if persisted != self.availability_data:
                 await self.availability_store.async_save(persisted)
                 self.availability_data = persisted

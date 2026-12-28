@@ -251,3 +251,51 @@ def test_store_retains_active_investigations_and_newest_closed_history():
     assert "active_new" in result["investigations"]
     assert len(result["investigations"]) == STORAGE.MAX_INVESTIGATIONS
     assert result["investigations"]["active_new"]["status"] == "investigating"
+
+
+
+def test_merging_observations_preserves_notification_deduplication_state():
+    stored = {
+        "investigations": {
+            "device:garage": {
+                "entity_ids": ["sensor.garage"],
+                "status": "needs_review",
+            }
+        },
+        "last_notification_fingerprint": "stable-fingerprint",
+        "last_notification_at": "2026-11-23T12:00:00+00:00",
+        "last_reminder_at": "2026-11-22T12:00:00+00:00",
+    }
+    observed = {
+        "schema_version": STORAGE.STORE_VERSION,
+        "observations": {
+            "sensor.garage": {
+                "state": "unavailable",
+                "last_seen": "2026-11-23T12:05:00+00:00",
+            }
+        },
+        "events": [],
+    }
+
+    result = STORAGE.merge_availability_observations(stored, observed)
+
+    assert result["investigations"]["device:garage"]["status"] == "needs_review"
+    assert result["last_notification_fingerprint"] == "stable-fingerprint"
+    assert result["last_notification_at"] == "2026-11-23T12:00:00+00:00"
+    assert result["last_reminder_at"] == "2026-11-22T12:00:00+00:00"
+    assert result["observations"]["sensor.garage"]["last_seen"] == "2026-11-23T12:05:00+00:00"
+
+
+def test_merging_observations_works_with_an_empty_or_malformed_existing_store():
+    result = STORAGE.merge_availability_observations(
+        None,
+        {
+            "observations": {
+                "sensor.garage": {"state": "unavailable"},
+            },
+            "events": [],
+        },
+    )
+
+    assert result["investigations"] == {}
+    assert "sensor.garage" in result["observations"]
