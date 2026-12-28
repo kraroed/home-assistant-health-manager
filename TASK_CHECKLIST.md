@@ -18,6 +18,13 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Reconcile the integration Health Overview `detail_entities` reference for report verification after the live entity ID is confirmed.
 - [ ] Review and merge/release no changes without explicit user approval; PR #25 is a draft workflow-only guard proposal.
 
+## Additional consistency corrections
+- [x] Update `docs/ARCHITECTURE.md` to describe the narrowly bounded update-entity attribute allowlist, registry association, and 100-entity cap.
+- [x] Update integration README collection limits (100 update entities, 250 integration domains, 20 attention domains), unavailable-investigation controls/services, and Marketplace baseline.
+- [x] Add a pending beta.18 regression record to the HA OS checklist; do not reuse beta.15 checkmarks as beta.18 evidence.
+- [x] Add card Marketplace installation instructions and clarify supporting entity/page data and History fallback in the card README.
+- [ ] Align `services.yaml` bulk-classification description with the actual multi-entity schema (PR #27; both CI runs passed on its recorded head).
+
 ## Integration health and diagnostics
 - [x] Local-only, read-only diagnostics and privacy boundary documented.
 - [x] Weekly/monthly report scheduling and local report storage implemented (existing project baseline).
