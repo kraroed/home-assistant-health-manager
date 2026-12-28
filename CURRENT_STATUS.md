@@ -461,3 +461,12 @@ This section supersedes earlier historical snapshots in this file that list alre
 - select.investigation_status was explicitly observed in Developer Tools on 2026-11-19.
 - sensor.repair_investigations was explicitly observed in Home Assistant on 2026-11-25 and reconfirmed with its current attributes on 2026-12-28. sensor.diagnostic_report_verification was confirmed on 2026-12-05 and reconfirmed on 2026-12-28.
 - Do not promote source-derived entity IDs to live-confirmed status. The card default sensor.unavailable_entity_history_events and remaining selected-investigation/classification IDs still need exact registry confirmation. The detailed ledger is in docs/HA_OS_TEST_CHECKLIST.md.
+
+
+
+## Newly opened post-merge follow-up PRs — 2026-12-28
+- Integration PR #34 (this documentation reconciliation) is open and contains the final merge/release state, dashboard contract regression correction, regression tests, and live entity-ID evidence ledger. Its exact current head and CI must be rechecked before any merge.
+- Integration PR #35: https://github.com/kraroed/home-assistant-health-manager/pull/35 upgrades actions/checkout v4→v7 and actions/setup-python v5→v7. Python 3.13 and test commands are unchanged. Exact-head push run 52354099325 and pull_request run 52354125245 both passed on head fac616b6e7df826dbed4d9f11a1fcad14bf2ac7b.
+- Card PR #27 (documentation status reconciliation) has exact-head push run 52353913956 and pull_request run 52353941322 passing after one HACS-only generic manifest failure was rerun successfully. Its current branch head must be rechecked after its latest documentation note.
+- Card PR #28: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/28 upgrades actions/checkout v4→v7 and actions/setup-node v4→v7; the card test runtime remains Node 20. Exact-head push run 52354107017 and pull_request run 52354132359 passed on head 15ef8c8d1a091abae414e9b15d9b695a9dbc1ce3.
+- These four PRs were opened after the earlier merge authorization and remain unmerged. Do not infer approval to merge them from the earlier merge sequence; obtain separate explicit approval.
