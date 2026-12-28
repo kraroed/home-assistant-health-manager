@@ -192,7 +192,7 @@ cards:
         name: Entity classifications needing review
       - entity: select.unknown_entity_to_classify
         name: Choose an unknown entity to classify
-      - entity: select.home_assistant_health_manager_entity_classification_to_review
+      - entity: select.entity_classification_to_review
         name: Entity classification to review
       - entity: select.home_assistant_health_manager_confirm_entity_classification_review
         name: Confirm selected classification review
