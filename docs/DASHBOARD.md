@@ -2,7 +2,7 @@
 
 This is an optional Lovelace dashboard built entirely from Home Assistant's native Markdown, Entities, and History Graph cards. It does not require a frontend resource, JavaScript module, external service, or additional HACS repository.
 
-Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs. Some examples retain the `home_assistant_health_manager_` prefix from earlier entity-registry naming; Home Assistant can preserve existing entity IDs across upgrades even when the current friendly name no longer derives that same ID. Do not rename registry entries just to match this example—replace the YAML references with the IDs actually shown in your entity picker.
+Add a **Manual card** to a dashboard and paste the YAML below. If Home Assistant assigned different entity IDs on your installation, select the matching entities from the entity picker and replace the example IDs. Some examples retain the `home_assistant_health_manager_` prefix from earlier entity-registry naming; Home Assistant can preserve existing entity IDs across upgrades even when the current friendly name no longer derives that same ID. The live registry-confirmed Selected Investigation entity is `sensor.selected_investigation`. Do not rename registry entries just to match this example—replace the YAML references with the IDs actually shown in your entity picker.
 
 ```yaml
 type: vertical-stack
@@ -180,7 +180,7 @@ cards:
         name: Prioritized repair plan items
       - entity: sensor.repair_investigations
         name: Focused repair investigations
-      - entity: sensor.home_assistant_health_manager_selected_investigation
+      - entity: sensor.selected_investigation
         name: Selected investigation details
       - entity: select.home_assistant_health_manager_generate_focused_repair_prompt
         name: Generate focused AI investigation prompt
@@ -217,8 +217,8 @@ cards:
   - type: markdown
     title: Selected investigation details
     content: |
-      {% set selected = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selected') %}
-      {% set finding = state_attr('sensor.home_assistant_health_manager_selected_investigation', 'finding') %}
+      {% set selected = state_attr('sensor.selected_investigation', 'selected') %}
+      {% set finding = state_attr('sensor.selected_investigation', 'finding') %}
       {% if selected %}
       ## {{ selected.title }}
 
@@ -254,7 +254,7 @@ cards:
       The investigation is in history, but its finding is not in the latest repair plan. The history and prompt file remain available.
       {% endif %}
       {% else %}
-      {% if state_attr('sensor.home_assistant_health_manager_selected_investigation', 'selection_stale') %}
+      {% if state_attr('sensor.selected_investigation', 'selection_stale') %}
       The previously selected investigation is no longer in the retained history. Choose a current investigation in the **Investigation to Update** dropdown.
       {% else %}
       Choose an investigation in the **Investigation to Update** dropdown to see its details here.
