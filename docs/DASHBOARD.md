@@ -184,7 +184,7 @@ cards:
         name: Selected investigation details
       - entity: select.generate_focused_repair_prompt
         name: Generate focused AI investigation prompt
-      - entity: select.home_assistant_health_manager_investigation_to_update
+      - entity: select.investigation_to_update
         name: Investigation to update
       - entity: select.home_assistant_health_manager_investigation_status
         name: Investigation status
