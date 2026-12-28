@@ -283,3 +283,9 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - Push run `52331197031`: all three jobs passed — Python syntax and unit tests, Home Assistant hassfest validation, and HACS validation. All steps completed successfully.
 - Pull-request run `52331200579`: all three jobs passed — Python syntax and unit tests, Home Assistant hassfest validation, and HACS validation. All steps completed successfully.
 - This validates repository syntax/tests and static integration/HACS checks at this exact commit. It does not validate live Home Assistant dashboard rendering, runtime attributes, or user workflows.
+
+
+## Dashboard live-validation contract review — 2026-12-28
+- Source review confirms `sensor.repair_investigations` reports the investigation count as its state and exposes `investigations`, `status_counts`, and `retained_limit` attributes; the retained limit is 50. The dashboard history template reads the `investigations` attribute, matching the source contract.
+- Source review confirms `select.classification_review_interval` offers `manual`, `30`, `60`, and `90`, with the saved review interval defaulting to `90` when no value is stored. The dashboard presents this selector as the cadence control.
+- These are source-derived expectations, not live-state observations. Phone-based validation of the sensor's actual attributes and the selector's displayed options/current value remains open.
