@@ -54,7 +54,7 @@ If the related changes are approved, merge integration PR #26 before integration
 - Integration README/HA OS checklist distinguish beta.18 current baseline from historical beta.15 evidence. A fresh beta.18 regression pass remains pending.
 - Integration README now records beta.18 publication date as 2026-12-07; 2026-12-27 is the handbook status snapshot date, not the release date.
 - The user confirmed the actual report-verification entity ID on 2026-12-05: `sensor.diagnostic_report_verification`. PR #24 documentation references are corrected; PR #26 fixes the Health Overview detail entity reference with regression coverage.
-- Current source inventory: 50 literal named sensor tuples (including Health Status and Health Overview) plus 10 generated repair-plan page sensors = 60 fixed sensor entities; 11 selects; 4 text entities; 4 buttons. Additional paginated detail-page sensors are dynamic. HA OS checklist lists the 11 select names and all four text/button names.
+- Current source inventory: 50 literal named sensor tuples (including Health Status and Health Overview) plus 10 generated repair-plan page sensors = 60 fixed sensor entities (59 excluding the primary Health Overview sensor); 11 selects; 4 text entities; 4 buttons. Additional paginated detail-page sensors are dynamic. HA OS checklist lists the 11 select names and all four text/button names.
 - Integration README documents the actual plural control name `Entity IDs to Classify (comma-separated)`, collection caps, and unavailable-investigation controls/services.
 - Architecture documentation describes the bounded update-entity attribute allowlist, registry association, and 100-entity cap.
 - Removed unrelated ArcGIS wording accidentally carried into the Home Assistant project scope.
