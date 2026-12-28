@@ -93,5 +93,5 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Identify and correct the single-record update path: PR #29 calls the explicit single-entity coordinator method for one selected entity while keeping multi-entity writes on the protected create-only bulk path.
 - [x] Synchronize the review selector's active target list and clear stale targets after removal; add regression tests for single/bulk routing, stale selection replacement, and removal cleanup.
 - [x] Update `docs/DASHBOARD.md` to distinguish editing one existing classification from create-only bulk classification.
-- [ ] Confirm all required CI jobs pass on exact PR #29 head `08e480ef9e504a668adef3a7a6226d37b33eb1c1`.
+- [x] Confirm all required CI jobs pass on exact PR #29 head `08e480ef9e504a668adef3a7a6226d37b33eb1c1`: push run `52247778353` passed Python syntax/unit tests, Home Assistant hassfest, and HACS validation.
 - [ ] After separately approved installation/release, verify on the live HA dashboard that a saved classification can be edited and that switching from a previous bulk target list affects only the newly selected entity.
