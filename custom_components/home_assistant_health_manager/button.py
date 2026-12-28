@@ -74,6 +74,7 @@ class RemoveEntityClassificationButton(CoordinatorEntity, ButtonEntity):
         if not entity_id:
             raise ValueError("Choose an entity classification record first.")
         await self.coordinator.async_remove_entity_classification(entity_id)
+        self.coordinator.selected_entity_classification_ids = []
         self.coordinator.selected_entity_classification_id = None
         self.coordinator.selected_entity_classification_reason = ""
         self.coordinator.async_update_listeners()
