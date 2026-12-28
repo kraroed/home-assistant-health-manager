@@ -100,7 +100,7 @@ Repository URL:
 
 This records only the installation/restart and the specific startup regression check. It does not mark backup, full log review, diagnostics, report artifacts, classifications, notifications, dashboard behavior, retention, or recovery testing complete.
 
-**Expected:** The existing beta.15 pre-release installs through the current Marketplace UI and imports without startup errors. Record the actual result; this checklist does not claim that the test has already passed. Confirm the release tag and exact commit on GitHub before installation; do not substitute the default-branch update or an older beta tag.
+**Historical outcome:** The user-reported beta.15 Marketplace installation and ordinary restart completed successfully, and the matching empty-text-helper startup errors were no longer observed. The pre-release toggle itself was not separately recorded, and the broader startup-log review remains incomplete. This is historical beta.15 evidence only; it does not validate beta.18 or later code. For any future installation, confirm the release tag and exact commit on GitHub before proceeding; do not substitute the default-branch update or an older beta tag.
 
 If the pre-release version does not appear immediately after publishing, refresh the repository information or allow time for Marketplace's release metadata to update. Do not install the default-branch commit as a substitute for verifying the tagged beta.
 
