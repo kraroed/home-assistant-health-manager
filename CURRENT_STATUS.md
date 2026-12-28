@@ -41,10 +41,19 @@
 - Recorder overflow: `diagnostic_details` was 22,148 bytes against a 12,000-byte budget; overflow keys included platform updates and diagnostic history. Full details were reported preserved in the verified report archive.
 - Classification counts at that snapshot: expected 12, actionable 1, seasonal 10, setup_in_progress 2. Preserve classifications; do not reinterpret without user approval.
 
-## Documentation PRs — live reconciliation 2026-12-27
-- Integration handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; branch `docs/project-handbook`; head `145e355978b5c40eac1bc85779367ca731760c27`; base `main` at `ed2d3f928cd795ff337ff548910085b809487631`. Push run `52231116481` and pull_request run `52231121684` both completed successfully on this exact head.
-- Card handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; branch `docs/project-handbook-links`; head `d584cc6c3edef15a17363a2638db6f891373e656`; base `main` at `518078d05f508bfd091e2de52394844aa8c4fcc3`. Push run `52231599166` and pull_request run `52231603830` both completed successfully on this exact head.
-- Card History expansion PR #22: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/22 — open, unmerged; branch `fix/expand-availability-history-events`; head `47c2434f19454e5d32d5b0fc3493c480d047c616`; base `main` at `518078d05f508bfd091e2de52394844aa8c4fcc3`. Push run `47938269344` and pull_request run `47938306446` both completed successfully on this exact head. These runs predate any future test additions and do not validate changes made afterward.
+## Pull requests — live reconciliation 2026-12-27
+
+### Integration repository
+- Main HEAD: `ed2d3f928cd795ff337ff548910085b809487631`.
+- Handbook PR #24: https://github.com/kraroed/home-assistant-health-manager/pull/24 — open, unmerged; branch `docs/project-handbook`; current head `92dc8d86758e7074de8145ec975313c974b2802b`. Push run `52233292527` and pull_request run `52233300193` were queued at this reconciliation.
+- Release-tag guard PR #25: https://github.com/kraroed/home-assistant-health-manager/pull/25 — open, draft, unmerged; branch `chore/release-tag-version-guard`; head `75fee6a2e71811a48793dbd89958aa36283c6580`. Push run `52233205108` and pull_request run `52233211027` passed on this exact head. This workflow-only change prevents future tag/manifest mismatches; it does not repair the published beta.18 tag.
+
+### Card repository
+- Main HEAD: `518078d05f508bfd091e2de52394844aa8c4fcc3`.
+- Handbook PR #23: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/23 — open, unmerged; branch `docs/project-handbook-links`; current head `d49e235fa3818e36684bd8e64007e4f1191a97e0`. Push run `52233237650` and pull_request run `52233246134` were in progress at this reconciliation.
+- History expansion/fallback PR #22: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/22 — open, unmerged; branch `fix/expand-availability-history-events`; current head `b80afc348fa357c28e945a73c4c3eee4dd5b6afb`. Push run `52233078496` and pull_request run `52233083714` passed on this exact head. Tests cover current event actions, explanations, collapsed/grouped details markup, absent/empty sensor fallback, malformed collections, and unknown actions. Live HA test remains outstanding.
+
+PR #23 links to handbook files proposed by PR #24 on integration `main`; preserve merge order #24 before #23 if both are approved. All PRs remain open and unmerged. Do not merge or publish without explicit user approval.
 
 ## Active consistency audit — confirmed findings
 - Integration README and `docs/HA_OS_TEST_CHECKLIST.md` still describe beta.15 as the current controlled candidate; current published/last user-reported installed integration is beta.18. Preserve beta.15 test results as historical evidence and establish a beta.18 validation baseline.
@@ -57,5 +66,5 @@
 - PR #23 links handbook files proposed by PR #24 on integration `main`; preserve merge order #24 before #23 if both are approved, or change links to a stable location.
 
 ## Current next action
-Continue the consistency audit and make focused, reviewable corrections on the existing PR branches. Reconcile source-derived entity IDs before editing references; refresh README and HA OS checklist release guidance and inventory; fix the incorrect `detail_entities` ID; update card History fallback behavior/documentation and add tests to PR #22 or a focused follow-up; add a future-release manifest consistency check. Keep PRs open and unmerged. Do not publish or merge without explicit user approval. Record exact commit and CI evidence after each change, and keep live Home Assistant checks separate from CI.
+Continue the consistency audit. Integration README and HA OS checklist now identify beta.18 as the current reported baseline, preserve beta.15 as historical evidence, and document the static/dynamic entity inventory; integration README classification wording is pluralized. Card README documents supporting detail entities and History fallback. PR #22 now implements empty-sensor fallback and adds targeted tests. A future release-tag/manifest guard is proposed in PR #25. Remaining work: confirm actual report-verification entity ID in the user's HA registry before changing legacy references or the Health Overview `detail_entities` value; complete remaining cross-repository schema checks; reconcile CI status after queued runs; and record fresh beta.18 live validation. Keep PRs open and unmerged. Do not publish or merge without explicit user approval.
 
