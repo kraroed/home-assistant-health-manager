@@ -149,7 +149,7 @@ data:
 
 The other diagnostic entry point is `home_assistant_health_manager.run_diagnostics`. The service definitions are in `services.yaml`.
 
-Search Developer Tools → States for entities belonging to the integration. The current source declares 50 ordinary sensors plus 10 fixed repair-plan page sensors (60 statically declared sensor entities total), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 59 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
+Search Developer Tools → States for entities belonging to the integration. The current source declares 50 ordinary sensors plus 10 fixed repair-plan page sensors (60 statically declared sensor entities total), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 60 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
 
 Sensor names to look for include:
 
@@ -171,9 +171,9 @@ Select entities:
 - Investigation Status
 
 - [ ] Expected sensor entities are created.
-- [ ] All seven select entities are created.
-- [ ] Both classification text entities are created.
-- [ ] Both classification action buttons are created.
+- [ ] All 11 select entities are created.
+- [ ] All four text entities are created (two classification helpers and two unavailable-investigation helpers).
+- [ ] All four action buttons are created (apply/remove classification and start grouped/manual unavailable investigations).
 - [ ] `sensor.health_overview` is created and mirrors the current overall health state.
 - [ ] Numeric sensors expose sensible numeric values.
 - [ ] Text sensors expose understandable states.
@@ -477,9 +477,9 @@ INSTALLATION
 
 DIAGNOSTICS
 [ ] Expected sensors created
-[ ] Seven select entities created
-[ ] Two text entities created
-[ ] Two button entities created
+[ ] Eleven select entities created
+[ ] Four text entities created
+[ ] Four button entities created
 [ ] Health Overview sensor verified
 [ ] First report generated
 [ ] JSON inspected
@@ -526,13 +526,13 @@ Next action:
 
 ## Beta testing release gate
 
-The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The card's report verification display is tracked in https://github.com/kraroed/lovelace-home-assistant-health-manager-card/pull/1.
+The beta exists specifically to enable controlled installation and live testing. Do not require live HA OS test results before publishing this clearly labeled pre-release; those results are the purpose of the beta. Before publishing, the integration and companion Lovelace card changes must both pass their respective automated checks. The companion card's report-verification display is included in published card beta.27. The integration Health Overview detail-entity reference correction is tracked separately in integration PR #26; its push and pull_request CI runs passed on head `fcc762136c9dc6d04ffb716b354c0793bea0f561`.
 
-Before preparing a future `0.1.0-beta.16` pre-release, verify:
+Before preparing any future beta pre-release, verify:
 
-1. The manifest version is exactly `0.1.0-beta.16` and the Git tag uses the same value.
+1. The manifest version and Git tag name are exactly identical. Use the exact no-prefix tag format expected by the release-version CI guard; do not add a leading `v`.
 2. The GitHub release is explicitly marked **pre-release**.
-3. The release notes identify this as a feature beta and state that live HA OS validation is outstanding.
+3. The release notes identify the exact beta version, summarize user-visible changes and fixes, and state which live HA OS validation remains outstanding.
 4. The latest GitHub Actions run passes Python syntax and unit tests, hassfest, and HACS validation on the exact tagged commit.
 5. The HACS brand icon, README, license, manifest, and `hacs.json` are present.
 6. The repository contains this installation checklist; create a full HA OS backup before installing the beta.
