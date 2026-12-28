@@ -325,3 +325,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [x] Reconfirm integration PR #26 exact-head push/pull_request checks passed; it is the source correction dependency for handbook PR #24.
 - [x] Reconfirm integration handbook PR #24 exact-head push/pull_request checks passed; PR #24 remains open and mergeable.
 - [ ] Obtain explicit user approval before each PR merge or new release. Do not change Home Assistant configuration/runtime state without separate approval.
+
+
+## Merge execution — 2026-12-28
+- [x] User authorized continuation of the documented merge sequence with “Continue to merge.”
+- [x] Integration PR #26 moved from draft to ready and was squash-merged after both exact-head workflows passed. Merge commit: `a040587caa925b1fbbca39e2d319ddadc040d239`.
+- [ ] Update PR #24 documentation to record #26 as merged; obtain fresh exact-head push and pull_request CI before merge.
+- [ ] Reconcile card PR #22 and #23 branch divergence before merge; both currently report `mergeable: false`.
+- [ ] After each branch synchronization, recheck exact-head push and pull_request workflows and live mergeability before merging.
+- [ ] Do not publish a new card release or change Home Assistant runtime/configuration as part of this merge sequence without separate approval.
