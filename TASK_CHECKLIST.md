@@ -44,14 +44,14 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 
 ## Card consistency audit
 - [x] Correct card README explanation of supporting detail/page entities, History fallback, and the 100-visible/1,000-retained event window (PR #23 README commit `c60c82439521e8188fb2013c6ba9a203e507d089`; push run `52236836405` and pull_request run `52236844104` passed).
-- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, empty-state alternate-source guidance, and total-retained versus visible-window wording. Latest head `f1ca70c71ffaf09660b76a58ebb350793f3e51bd`; push run `52236824273` and pull_request run `52236832161` both passed.
+- [x] Update PR #22 fixture to use `became_unavailable`; cover explanations, grouped expansion, absent/empty sensor fallback, malformed events, unknown actions, stable expanded-event identity, empty-state alternate-source guidance, and total-retained versus visible-window wording. Added a specific regression test reconstructing fallback events from actual paginated `detail_page_availability_observation_events` sensor attributes; exact-head CI is pending.
 - [ ] Live-test PR #22 after a separately approved release; do not infer phone behavior from CI.
 
 ## Lovelace card
 - [x] Six-view card installed and user-tested at beta.27.
 - [x] Previous card scrolling regression fixed and user-confirmed.
 - [x] Beta.27 validation workflow passed for release commit `518078d05f508bfd091e2de52394844aa8c4fcc3`.
-- [x] PR #22 latest-head validation: push run `52236824273` and pull_request run `52236832161` passed on `f1ca70c71ffaf09660b76a58ebb350793f3e51bd`.
+- [ ] PR #22 latest-head validation: new paginated History fallback regression test is committed; check push and pull_request CI on the new exact head.
 - [x] Review PR #22 event field handling against the integration's current `became_unavailable`, `recovered`, `availability_changed_to_unknown`, `entity_missing`, `entity_returned`, and `source_changed` actions; the PR uses the current event schema. Live representative-event validation remains open.
 - [ ] Obtain explicit user approval before merging PR #22.
 - [ ] After merge, decide separately whether to publish next beta.
