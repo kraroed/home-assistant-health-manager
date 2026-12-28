@@ -298,3 +298,12 @@ Update this checklist as work is completed. Link the relevant PR, commit, CI run
 - [ ] Validate classification review workflow behavior separately; selector state/options confirmation does not test review actions.
 - [x] Recheck PR #24 exact-head push and pull_request CI at `7b3bc347d37efe69ed787351a54711f53a3362ea`: runs `52331491861` and `52331494668` both passed all three jobs and all steps.
 - [ ] Keep PR #24 open and unmerged absent separate explicit approval.
+
+
+## Repair History beta.28 live validation — 2026-12-28
+- [x] Publish the approved card release `v0.1.0-beta.28` from merge commit `1ffb3c03597022bcc3b67be4b64804d665d3f373`; release URL: https://github.com/kraroed/lovelace-home-assistant-health-manager-card/releases/tag/v0.1.0-beta.28.
+- [x] Verify exact release-commit card CI run `52338073808` passed JavaScript syntax, Node tests, HACS metadata JSON, and HACS plugin validation.
+- [x] User installed card `0.1.0-beta.28` and confirmed the Repair History tab renders in the live Home Assistant dashboard.
+- [x] User confirmed both focused repair records are visible and statuses are correct: `integration_idaho_falls_snow` (`prompt_generated`) and `integration_home_assistant_health_manager` (`in_progress`).
+- [ ] Validate Repair History empty-sensor, empty-record, malformed-record, and long-list states separately; the live test above covers the two current records only.
+- [ ] Validate the separate availability History expandable-event behavior after card PR #22 is merged and a released build is explicitly approved.
