@@ -33,6 +33,21 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 
 For every new test, record the exact commit and installed version. Recheck the Actions page and confirm that the workflow run validates that exact commit; do not infer validation from a passing earlier run.
 
+## Current beta.18 regression pass — pending
+
+**Candidate:** Integration `0.1.0-beta.18`, tag commit `ed2d3f928cd795ff337ff548910085b809487631`. The user last reported this version installed. The beta.18 tag's manifest still declares beta.16; this metadata issue is tracked separately and does not change the recorded tag target. Do not treat the historical beta.15 checkmarks below as beta.18 test evidence.
+
+- [ ] Confirm Marketplace displays integration `0.1.0-beta.18` as installed.
+- [ ] Create and verify a current Home Assistant backup before regression testing.
+- [ ] Record current Core, Supervisor, and OS versions and the test date.
+- [ ] Review startup logs for new integration import/setup errors.
+- [ ] Repeat the report, entity inventory, report-verification, privacy, classification, investigation, and ordinary-restart checks in sections 3–12 and 14.
+- [ ] Confirm the actual report-verification entity remains `sensor.diagnostic_report_verification`.
+- [ ] Record the exact results in section 16; leave any untested item unchecked.
+- [ ] Separately confirm the installed companion card remains `0.1.0-beta.27` and its six views still render. The proposed expandable-history change in card PR #22 is not released or live-tested.
+
+**Status:** No fresh beta.18 regression pass has been recorded yet. CI results and the user's prior installed-version report do not substitute for this pass.
+
 ## 1. Pre-install backup and prerequisites
 
 **Test type:** Safe on production, provided a recovery backup is available.
