@@ -4,7 +4,7 @@
 Home Assistant in-process APIs and the default Core log file → bounded in-memory collection → redaction → sanitized analysis → local JSON/TXT/ZIP output.
 
 ## Collection boundaries
-The initial collector reads entity states for aggregate counts, config-entry domains and states, the Home Assistant version, and a bounded tail of `home-assistant.log` when readable. It does not read config-entry data/options, entity attributes, secrets files, unrestricted YAML, recorder databases, or original log exports.
+The collector reads Home Assistant entity states for aggregate counts and availability/classification views, config-entry domains and setup states, the Home Assistant version, and a bounded tail of `home-assistant.log` when readable. It also uses the entity registry to associate entities with provider integration domains and to resolve update-entity metadata. Entity attributes are not collected wholesale: the update-entity inventory reads only a bounded allowlist of fields (`title`, installed/latest versions, update progress, release summary, and release URL) from `update` entities, with text-length limits and a 100-entity cap. Config-entry IDs and entity IDs are used only for in-memory matching and are not included in the returned inventory. The collector does not read config-entry data/options, secrets files, unrestricted YAML, recorder databases, or original log exports.
 
 Supervisor/OS logs, host metrics, recorder internals, and automation traces are deferred until supported access paths and permissions can be validated.
 
