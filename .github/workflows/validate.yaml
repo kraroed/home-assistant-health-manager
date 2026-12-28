@@ -52,22 +52,4 @@ jobs:
       - name: Compare tag and integration manifest version
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          manifest_path = Path("custom_components/home_assistant_health_manager/manifest.json")
-          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-          manifest_version = manifest.get("version")
-          release_tag = os.environ["RELEASE_TAG"]
-          if not manifest_version:
-              raise SystemExit("Integration manifest is missing its version field.")
-          if release_tag != manifest_version:
-              raise SystemExit(
-                  f"Release tag {release_tag!r} does not match manifest version "
-                  f"{manifest_version!r}."
-              )
-          print(f"Release tag and manifest version both match: {release_tag}")
-          PY
+        run: python scripts/check_release_version.py
