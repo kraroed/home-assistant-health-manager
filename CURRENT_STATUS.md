@@ -143,7 +143,7 @@ If the related changes are approved, merge integration PR #26 before integration
 - Core implementation is present: the ZIP is checked for existence, regular-file status, archive integrity, required members, and expected JSON schema; statuses distinguish verified, missing, invalid_path, unreadable, corrupt, and incomplete. The sensor exposes path, byte size, UTC modification time, member checks, and error details. Overflow fallback only claims preservation when the report verification status is verified.
 - Existing tests cover complete report, missing file/path, outside-directory path rejection, incomplete archive, invalid JSON, corrupt ZIP, directory path, permission error, and verified/unverified Recorder overflow behavior.
 - Found a phone-usability/documentation gap: the native dashboard did not explicitly display or explain the dedicated Diagnostic Report Verification sensor. Updated `docs/DASHBOARD.md` to add a mobile-friendly Markdown status card with path, size, modified time, verification error, verified/missing members, and a clear warning unless the report is verified, exists, and is readable. The confirmed entity ID is `sensor.diagnostic_report_verification`.
-- This is a documentation/UI example improvement only; no runtime code or issue state changed. Issue #7 remains open until live HA OS acceptance is verified. New exact-head CI is required for this dashboard documentation commit.
+- This is a documentation/UI example improvement only; no runtime code or issue state changed. Issue #7 remains open until live HA OS acceptance is verified. The later exact-head validation checkpoint below records successful CI for the current handbook head.
 
 
 ## Exact-head CI and PR reconciliation — 2026-12-28 (latest check)
@@ -156,3 +156,12 @@ Live PR metadata and exact-head workflow lookup were rechecked. All four PRs rem
 - Card PR #23, branch `docs/project-handbook-links`, live PR head `14f644132e37e41213efcebdbee406ac4570a2cd`: push run `52322778107` and pull_request run `52322791558` both passed. PR remains open, ready, and mergeable. This live PR metadata supersedes older head references in this status file and stale head/run descriptions in the PR body; recheck before merge.
 
 The exact-head PR #24 workflows include the current handbook/test/dashboard documentation changes. Passing CI is not live Home Assistant validation and does not satisfy the outstanding HA OS/mobile acceptance gates. Preferred merge sequence remains #26 → #24 → #22 → #23, with separate explicit approval required for every merge and a separate approval for any release.
+
+
+## Exact-head continuation validation — 2026-12-28 (latest)
+- User reconfirmed in the live HA entity registry that the report-verification entity ID is exactly `sensor.diagnostic_report_verification`. This closes only that entity's registry check; the remaining legacy-prefixed dashboard IDs and the History sensor ID remain separate checks.
+- Integration PR #24 current head `77f1692e9d98be5b04ea4e9dfedc618e5bc56eea`: push run `52325256658` and pull_request run `52325262726` both completed successfully. Each workflow passed Python syntax/unit tests, Home Assistant hassfest, and HACS validation. All six jobs were inspected and passed.
+- Card PR #22 remains at `2b9b11f285006f1f5ba3a5aa3ad12c8f1e0b6590`; push `52243548129` and pull_request `52243557420` passed.
+- Card PR #23 remains at `14f644132e37e41213efcebdbee406ac4570a2cd`; push `52322778107` and pull_request `52322791558` passed. Its PR body contains stale historical validation references and should be reconciled before merge.
+- Integration PR #26 remains at `fcc762136c9dc6d04ffb716b354c0793bea0f561`; push `52233441492` and pull_request `52233455493` passed. It remains draft and is the source correction dependency ahead of PR #24.
+- All PRs remain open and unmerged. Passing CI does not complete live HA OS/mobile acceptance. Issue #7 remains open.
