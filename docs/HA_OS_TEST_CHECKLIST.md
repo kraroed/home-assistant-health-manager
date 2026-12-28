@@ -1,6 +1,8 @@
-# Controlled Home Assistant OS installation test
+# Home Assistant OS installation and regression checklist
 
 This checklist validates Home Assistant Health Manager on a running Home Assistant OS installation. Automated CI checks are not a substitute for a live runtime test.
+
+> **Current release baseline (2026-12-27):** The latest published integration release and the user's last reported installed version are `0.1.0-beta.18`, tag commit `ed2d3f928cd795ff337ff548910085b809487631`. The beta.15 installation record later in this document is historical evidence from 2026-11-26, not the current test candidate. A fresh beta.18 regression pass has not been recorded here. Note: the beta.18 tag's `manifest.json` currently declares beta.16; this release metadata inconsistency is tracked for correction in the next separately approved release. Do not rewrite the published tag.
 
 > **Runtime status:** The integration has passed the repository's Python syntax/unit tests, Home Assistant hassfest validation, and HACS validation in GitHub Actions. These checks do not establish that the integration has been tested on a live Home Assistant OS instance. Record the tested commit and actual HA OS results before declaring runtime validation complete.
 
@@ -27,9 +29,9 @@ This checklist validates Home Assistant Health Manager on a running Home Assista
 - Dashboard: https://github.com/kraroed/home-assistant-health-manager/blob/main/docs/DASHBOARD.md
 - Report transaction tests: https://github.com/kraroed/home-assistant-health-manager/blob/main/tests/test_report_transactions.py
 - Latest main-branch CI run: https://github.com/kraroed/home-assistant-health-manager/actions/runs/45895890388
-- Current beta.15 commit: `77d3b332f2dff1de881c2788cd07864bf08086b7`. Recheck the run and exact commit before release; a passing earlier commit does not validate later changes.
+- Historical beta.15 test commit: `77d3b332f2dff1de881c2788cd07864bf08086b7`. The linked historical push run validates that exact commit only. This is retained as evidence for the beta.15 installation record below; it does not validate beta.18 or any later revision.
 
-Record the exact commit tested. The current beta.15 tag resolves to `77d3b332f2dff1de881c2788cd07864bf08086b7`; the linked push run validates that exact commit. Recheck the Actions page if testing a later revision; do not assume the linked run validates a different commit.
+For every new test, record the exact commit and installed version. Recheck the Actions page and confirm that the workflow run validates that exact commit; do not infer validation from a passing earlier run.
 
 ## 1. Pre-install backup and prerequisites
 
@@ -46,9 +48,9 @@ Record the exact commit tested. The current beta.15 tag resolves to `77d3b332f2d
 
 Stop if backup creation fails or you cannot restore the system.
 
-## 2. Install from the Home Assistant Marketplace and restart
+## Historical test record: beta.15 Marketplace installation and restart
 
-> **Release gate:** The existing `0.1.0-beta.15` pre-release is the controlled HA OS test candidate. Its tag points to the recorded commit below. This checklist is for testing that already-published beta; do not create or publish a release as part of the test. Confirm the exact Marketplace version and tagged commit before installing. Do not substitute an untagged main-branch build or a different beta tag for this controlled test.
+> **Historical record — 2026-11-26:** The following steps and checked results document the beta.15 installation test. They are not current beta.18 validation evidence. For a new beta.18 regression pass, record the actual installed version and exact tested commit in a separate dated entry; do not overwrite these historical results.
 
 **Test type:** Safe on production with the backup above.
 
@@ -132,7 +134,7 @@ data:
 
 The other diagnostic entry point is `home_assistant_health_manager.run_diagnostics`. The service definitions are in `services.yaml`.
 
-Search Developer Tools → States for entities belonging to the integration. The current code defines 31 sensors, 7 select entities, 2 text entities, and 2 button entities. Verify the actual entities created by Home Assistant rather than assuming IDs. Entity IDs may be prefixed differently by Home Assistant; verify actual IDs rather than assuming dashboard examples are exact.
+Search Developer Tools → States for entities belonging to the integration. The current source declares 49 ordinary sensors plus 10 fixed repair-plan page sensors (59 statically declared sensor entities total), 11 select entities, 4 text entities, and 4 button entities. It can also create a variable number of detail-page sensors as paginated collections grow; those are dynamic and are not included in the 59 static sensor count. Verify the actual entities created by Home Assistant rather than assuming IDs. Home Assistant's entity registry can preserve an existing entity ID after a name change, so confirm actual IDs on the running installation before changing card or dashboard references.
 
 Sensor names to look for include:
 
