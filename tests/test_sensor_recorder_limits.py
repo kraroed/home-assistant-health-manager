@@ -41,7 +41,7 @@ def _load_sensor_module():
         "homeassistant.helpers.update_coordinator": helpers_module,
     })
 
-    for name in ("const", "investigation_history", "recorder_sizing"):
+    for name in ("const", "availability_storage", "investigation_history", "recorder_sizing"):
         spec = importlib.util.spec_from_file_location(
             f"{PACKAGE_NAME}.{name}", PACKAGE_PATH / f"{name}.py"
         )
@@ -131,6 +131,28 @@ def large_synthetic_data():
         "availability_observation_event_count": 500,
         "availability_observation_events": entities,
     }
+
+
+def test_history_sensor_distinguishes_exposed_list_limit_from_storage_retention():
+    data = large_synthetic_data()
+    data["availability_observation_events"] = [
+        {"action": "became_unavailable", "occurred_at": f"2026-11-23T09:{index % 60:02d}:00Z", "entity_ids": [f"sensor.item_{index}"]}
+        for index in range(100)
+    ]
+    coordinator = Coordinator(data)
+    entity = SENSOR_MODULE.HealthManagerSensor.__new__(SENSOR_MODULE.HealthManagerSensor)
+    entity.coordinator = coordinator
+    entity.key = "availability_observation_event_count"
+
+    attributes = entity.extra_state_attributes
+
+    assert attributes["event_list_limit"] == 100
+    assert attributes["storage_retention_limit"] == SENSOR_MODULE.AVAILABILITY_STORAGE_EVENT_LIMIT == 1000
+    assert attributes["retained_limit"] == attributes["event_list_limit"]
+    assert len(attributes["events"]) == 100
+    assert "most recent 100 events" in attributes["note"]
+    assert "retains up to 1000 events" in attributes["note"]
+    assert "legacy alias" in attributes["note"]
 
 
 def test_every_sensor_attribute_payload_is_recorder_safe_for_large_dataset():
